@@ -1,0 +1,21 @@
+[GENERATED OBJECT FILE]
+b__sparkdemo.o
+[PROJECT FILES]
+/home/he/ai/ada-lab/sparkdemo/sparkdemo.gpr
+20261126234950
+[BOUND OBJECT FILES]
+/home/he/ai/ada-lab/sparkdemo/obj/array_stats.o
+/home/he/ai/ada-lab/sparkdemo/obj/tmr_voter.o
+/home/he/ai/ada-lab/sparkdemo/obj/sparkdemo.o
+[GENERATED SOURCE FILES]
+b__sparkdemo.ads
+b__sparkdemo.adb
+b__sparkdemo.ali
+[RESULTING OPTIONS]
+-L/home/he/ai/ada-lab/sparkdemo/obj/
+-L/home/he/ai/ada-lab/sparkdemo/obj/
+-L/usr/lib/gcc/x86_64-redhat-linux/9/adalib/
+-static
+-static-libgcc
+/usr/lib/gcc/x86_64-redhat-linux/9/adalib/libgnat.a
+-ldl

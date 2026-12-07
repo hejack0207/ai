@@ -1,0 +1,69 @@
+V "GNAT Lib v15"
+A -O2
+A -O2
+A -fPIC
+A -fstack-clash-protection
+A -fzero-call-used-regs=used-gpr
+A -fstrict-flex-arrays=1
+A -fno-omit-frame-pointer
+A -mno-omit-leaf-frame-pointer
+A -mtls-dialect=gnu2
+A -gnatA
+A -gnat2012
+A -gnata
+A -gnatR2js
+A -gnatws
+A -gnatis
+A -frandom-seed=747nb600cr
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_IMPLICIT_CONDITIONALS
+RV NO_LONG_LONG_INTEGERS
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U array_stats%b		array_stats.adb		644e2d3d NE OO PK
+Z system.assertions%s	s-assert.adb		s-assert.ali
+
+U array_stats%s		array_stats.ads		5325bd88 EE NE OO PK
+
+D ada.ads		19700101000001 76789da1 ada%s
+D a-assert.ads		19700101000001 ba465f5c ada.assertions%s
+D a-unccon.ads		19700101000001 0e9b276f ada.unchecked_conversion%s
+D array_stats.ads	20261127004430 5325bd88 array_stats%s
+D array_stats.adb	20261127004430 376b90b5 array_stats%b
+D system.ads		19700101000001 14286b0f system%s
+D s-assert.ads		19700101000001 9c4520c7 system.assertions%s
+D s-exctab.ads		19700101000001 91bef6ef system.exception_table%s
+D s-stalib.ads		19700101000001 1c9580f6 system.standard_library%s
+G a e
+G c Z s b [max_element array_stats 10 13 none]
+G c Z s b [safe_div array_stats 16 13 none]
+G c Z s b [sum array_stats 21 13 none]
+G c Z s s [int_vectorIP array_stats 6 9 none]
+X 4 array_stats.ads
+4K9*Array_Stats 24l5 24e16 5|1b14 43l5 43t16
+6A9*Int_Vector(integer)<integer> 10r30 21r22 5|8r22 25r30
+10V13*Max_Element{integer} 10>26 12r44 13r54 5|25b13
+10a26 X{6A9} 11r19 12r33 12r66 13r43 13r75 5|25b26 26r25 26r28 28r16 32r27
+. 32r55 34r21 34r24 35r37 35r64 36r17 36r34 37r21
+12i28 I{integer} 12r69
+13i38 I{integer} 13r78
+16V13*Safe_Div{integer} 16>23 16>28 5|3b13 6l8 6t16
+16i23 Num{integer} 18r32 5|3b23 5r14
+16i28 Den{integer} 17r18 18r56 5|3b28 5r20
+21V13*Sum{long_long_integer} 21>18 5|8b13 23l8 23t11
+21a18 X{6A9} 22r18 5|8b18 11r16 16r45 18r43 20r42
+X 5 array_stats.adb
+9i7 Acc{long_long_integer} 16r13 18r13 20m10 20r17 22r14
+11i11 I{integer} 16r41 18r39 20r45
+26i7 Best{integer} 32r47 34r14 35r57 36r42 37m13 40r14
+28i11 I{integer} 32r38 35r48 36r13 36r37 37r24
+32i22 K{integer} 32r58
+35i32 J{integer} 35r67
+

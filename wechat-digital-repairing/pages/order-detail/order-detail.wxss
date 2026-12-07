@@ -1,0 +1,289 @@
+/* pages/order-detail/order-detail.wxss */
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 160rpx;
+}
+
+/* 状态卡片 */
+.status-card {
+  padding: 48rpx 32rpx;
+  display: flex;
+  align-items: center;
+}
+
+.status-card.status-待支付 {
+  background: linear-gradient(135deg, #fff7e6 0%, #ffe7ba 100%);
+}
+
+.status-card.status-维修中 {
+  background: linear-gradient(135deg, #e6f7ff 0%, #bae7ff 100%);
+}
+
+.status-card.status-已完成 {
+  background: linear-gradient(135deg, #f6ffed 0%, #d9f7be 100%);
+}
+
+.status-card.status-已取消 {
+  background: #f5f5f5;
+}
+
+.status-icon {
+  width: 120rpx;
+  height: 120rpx;
+  margin-right: 32rpx;
+}
+
+.status-image {
+  width: 100%;
+  height: 100%;
+}
+
+.status-info {
+  flex: 1;
+}
+
+.status-text {
+  display: block;
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.status-desc {
+  display: block;
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 进度条 */
+.progress-section {
+  background: white;
+  margin: 24rpx;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.progress-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 32rpx;
+}
+
+.progress-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.step-circle {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #f0f0f0;
+  color: #999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: bold;
+  margin-bottom: 12rpx;
+  border: 3rpx solid #e0e0e0;
+}
+
+.step-item.active .step-circle {
+  background: #07C160;
+  color: white;
+  border-color: #07C160;
+}
+
+.step-label {
+  font-size: 22rpx;
+  color: #666;
+  text-align: center;
+}
+
+.step-item.active .step-label {
+  color: #07C160;
+  font-weight: bold;
+}
+
+.step-line {
+  flex: 1;
+  height: 4rpx;
+  background: #e0e0e0;
+  margin: 0 8rpx;
+  position: relative;
+  top: -28rpx;
+}
+
+.step-line.active {
+  background: #07C160;
+}
+
+/* 信息卡片 */
+.info-section {
+  margin: 24rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+}
+
+.info-card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.info-row {
+  display: flex;
+  margin-bottom: 24rpx;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+  width: 160rpx;
+  flex-shrink: 0;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333;
+  flex: 1;
+}
+
+.value.price {
+  color: #ff4d4f;
+  font-weight: bold;
+  font-size: 32rpx;
+}
+
+.value.address {
+  line-height: 1.6;
+}
+
+/* 快递信息 */
+.express-card {
+  background: white;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.express-item {
+  display: flex;
+  position: relative;
+  padding-left: 48rpx;
+  margin-bottom: 32rpx;
+}
+
+.express-item:last-child {
+  margin-bottom: 0;
+}
+
+.express-item:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 11rpx;
+  top: 24rpx;
+  bottom: -32rpx;
+  width: 2rpx;
+  background: #e0e0e0;
+}
+
+.express-dot {
+  position: absolute;
+  left: 0;
+  top: 4rpx;
+  width: 24rpx;
+  height: 24rpx;
+  border-radius: 50%;
+  background: #e0e0e0;
+  border: 4rpx solid white;
+  box-shadow: 0 0 0 2rpx #e0e0e0;
+}
+
+.express-dot.active {
+  background: #07C160;
+  box-shadow: 0 0 0 2rpx #07C160;
+}
+
+.express-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.express-text {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+}
+
+.express-time {
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 操作按钮 */
+.action-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: white;
+  padding: 24rpx;
+  box-shadow: 0 -2rpx 12rpx rgba(0, 0, 0, 0.08);
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-section button {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-section button::after {
+  border: none;
+}
+
+.btn-contact {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.btn-pay {
+  background: linear-gradient(135deg, #07C160 0%, #05a34e 100%);
+  color: white;
+}
+
+.btn-confirm {
+  background: linear-gradient(135deg, #07C160 0%, #05a34e 100%);
+  color: white;
+}

@@ -1,0 +1,92 @@
+{
+  "id": "3a9616e6-6d5e-8094-8008-f109453c5924",
+  "name": "sidebar-right-alt-hdg",
+  "type": "frame",
+  "x": 0,
+  "y": 0,
+  "width": 180,
+  "height": 800,
+  "rotation": 0,
+  "selrect": {
+    "x": 0,
+    "y": 0,
+    "width": 180,
+    "height": 800,
+    "x1": 0,
+    "y1": 0,
+    "x2": 180,
+    "y2": 800
+  },
+  "points": [
+    {
+      "x": 0,
+      "y": 0
+    },
+    {
+      "x": 180,
+      "y": 0
+    },
+    {
+      "x": 180,
+      "y": 800
+    },
+    {
+      "x": 0,
+      "y": 800
+    }
+  ],
+  "transform": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "transformInverse": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "parentId": "00000000-0000-0000-0000-000000000000",
+  "frameId": "00000000-0000-0000-0000-000000000000",
+  "flipX": null,
+  "flipY": null,
+  "hideFillOnExport": false,
+  "layoutGapType": "multiple",
+  "layoutPadding": {
+    "p1": 0,
+    "p2": 0,
+    "p3": 0,
+    "p4": 0
+  },
+  "layoutWrapType": "nowrap",
+  "layout": "flex",
+  "layoutAlignItems": "stretch",
+  "layoutPaddingType": "simple",
+  "r2": 0,
+  "proportionLock": false,
+  "layoutGap": {
+    "rowGap": 0,
+    "columnGap": 0
+  },
+  "pageId": "3a9616e6-6d5e-8094-8008-f093ffe2fe3a",
+  "r3": 0,
+  "layoutJustifyContent": "center",
+  "r1": 0,
+  "layoutFlexDir": "column",
+  "layoutAlignContent": "stretch",
+  "strokes": [],
+  "proportion": 1,
+  "r4": 0,
+  "fills": [
+    {
+      "fillColor": "#020617",
+      "fillOpacity": 1
+    }
+  ],
+  "shapes": []
+}

@@ -1,0 +1,88 @@
+{
+  "id": "3a9616e6-6d5e-8094-8008-f0a9948b6733",
+  "name": "svg-path",
+  "type": "path",
+  "x": null,
+  "y": null,
+  "width": null,
+  "height": null,
+  "rotation": 0,
+  "selrect": {
+    "x": 795,
+    "y": 3376.5,
+    "width": 10,
+    "height": 10,
+    "x1": 795,
+    "y1": 3376.5,
+    "x2": 805,
+    "y2": 3386.5
+  },
+  "points": [
+    {
+      "x": 795,
+      "y": 3376.5
+    },
+    {
+      "x": 805,
+      "y": 3376.5
+    },
+    {
+      "x": 805,
+      "y": 3386.5
+    },
+    {
+      "x": 795,
+      "y": 3386.5
+    }
+  ],
+  "transform": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "transformInverse": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "parentId": "3a9616e6-6d5e-8094-8008-f0a9948aa300",
+  "frameId": "3a9616e6-6d5e-8094-8008-f0a9698d680c",
+  "flipX": null,
+  "flipY": null,
+  "content": "M800.0,3376.5L795.0,3386.5L805.0,3386.5Z",
+  "svgAttrs": {},
+  "proportionLock": false,
+  "pageId": "3a9616e6-6d5e-8094-8008-f093ffe2fe3a",
+  "svgTransform": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "svgViewbox": {
+    "x": 295,
+    "y": 20,
+    "width": 10,
+    "height": 10,
+    "x1": 295,
+    "y1": 20,
+    "x2": 305,
+    "y2": 30
+  },
+  "svgDefs": {},
+  "strokes": [],
+  "proportion": 1,
+  "fills": [
+    {
+      "fillColor": "#ffffff"
+    }
+  ]
+}

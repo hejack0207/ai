@@ -1,0 +1,10 @@
+name = "sparkdemo"
+description = "SPARK formal verification demo (avionics-style contracts)"
+version = "0.1.0"
+licenses = "GPL-3.0-or-later"
+authors = ["he"]
+maintainers = ["he <example@example.com>"]
+maintainers-logins = ["he"]
+
+[[depends-on]]
+gnatprove = "^16"

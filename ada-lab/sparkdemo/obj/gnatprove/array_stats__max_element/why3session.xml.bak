@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE why3session PUBLIC "-//Why3//proof session v5//EN"
+"https://www.why3.org/why3session.dtd">
+<why3session shape_version="6">
+<prover id="0" name="altergo" version="1.30-gnatprove" timelimit="5" steplimit="0" memlimit="1000"/>
+<prover id="1" name="Trivial" version="1.0" alternative="trivial" timelimit="1" steplimit="1" memlimit="1000"/>
+<prover id="2" name="CVC5" version="0.0.7-gnatprove" timelimit="5" steplimit="0" memlimit="1000"/>
+<prover id="3" name="Z3" version="4.5.1-gnatprove" timelimit="5" steplimit="0" memlimit="1000"/>
+<prover id="4" name="CVC5_CE" version="0.0.7-gnatprove" timelimit="5" steplimit="0" memlimit="1000"/>
+<file format="gnat-json">
+<path name=".."/><path name="array_stats__max_element.gnat-json"/>
+<theory name="Array_stats__max_element__subprogram_def">
+ <goal name="def&#39;vc">
+ <transf name="split_goal_wp_conj" >
+  <goal name="def&#39;vc.0" proved="true">
+  <proof prover="1"><result status="valid" steps="1"/></proof>
+  </goal>
+  <goal name="def&#39;vc.1" proved="true">
+  <proof prover="0"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="1756"/></proof>
+  </goal>
+  <goal name="def&#39;vc.2" proved="true">
+  <proof prover="2"><result status="valid" steps="2069"/></proof>
+  </goal>
+  <goal name="def&#39;vc.3" proved="true">
+  <proof prover="0" obsolete="true"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="2092"/></proof>
+  </goal>
+  <goal name="def&#39;vc.4" proved="true">
+  <proof prover="2"><result status="valid" steps="2110"/></proof>
+  </goal>
+  <goal name="def&#39;vc.5" proved="true">
+  <proof prover="0" obsolete="true"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="2195"/></proof>
+  </goal>
+  <goal name="def&#39;vc.6" proved="true">
+  <proof prover="2"><result status="valid" steps="2352"/></proof>
+  </goal>
+  <goal name="def&#39;vc.7" proved="true">
+  <proof prover="1"><result status="valid" steps="1"/></proof>
+  </goal>
+  <goal name="def&#39;vc.8" proved="true">
+  <proof prover="0" obsolete="true"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="2333"/></proof>
+  </goal>
+  <goal name="def&#39;vc.9" proved="true">
+  <proof prover="2"><result status="valid" steps="2351"/></proof>
+  </goal>
+  <goal name="def&#39;vc.10" proved="true">
+  <proof prover="0" obsolete="true"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="2391"/></proof>
+  </goal>
+  <goal name="def&#39;vc.11" proved="true">
+  <proof prover="2"><result status="valid" steps="2548"/></proof>
+  </goal>
+  <goal name="def&#39;vc.12" proved="true">
+  <proof prover="1"><result status="valid" steps="1"/></proof>
+  </goal>
+  <goal name="def&#39;vc.13" proved="true">
+  <proof prover="2"><result status="valid" steps="2545"/></proof>
+  </goal>
+  <goal name="def&#39;vc.14" proved="true">
+  <proof prover="2"><result status="valid" steps="5621"/></proof>
+  </goal>
+  <goal name="def&#39;vc.15" proved="true">
+  <proof prover="2"><result status="valid" steps="5645"/></proof>
+  </goal>
+  <goal name="def&#39;vc.16" proved="true">
+  <proof prover="2"><result status="valid" steps="3698"/></proof>
+  </goal>
+  <goal name="def&#39;vc.17" proved="true">
+  <proof prover="2"><result status="valid" steps="6596"/></proof>
+  </goal>
+  <goal name="def&#39;vc.18" proved="true">
+  <proof prover="1"><result status="valid" steps="1"/></proof>
+  </goal>
+  <goal name="def&#39;vc.19" proved="true">
+  <proof prover="2"><result status="valid" steps="3766"/></proof>
+  </goal>
+  <goal name="def&#39;vc.20" proved="true">
+  <proof prover="2"><result status="valid" steps="3784"/></proof>
+  </goal>
+  <goal name="def&#39;vc.21" proved="true">
+  <proof prover="2"><result status="valid" steps="3824"/></proof>
+  </goal>
+  <goal name="def&#39;vc.22" proved="true">
+  <proof prover="2"><result status="valid" steps="6866"/></proof>
+  </goal>
+  <goal name="def&#39;vc.23" proved="true">
+  <proof prover="1"><result status="valid" steps="1"/></proof>
+  </goal>
+  <goal name="def&#39;vc.24">
+  <proof prover="0"><result status="unknown"/></proof>
+  <proof prover="2"><result status="unknown" steps="7858"/></proof>
+  <proof prover="3"><result status="timeout"/></proof>
+  <transf name="introduce_premises" >
+   <goal name="def&#39;vc.24.0">
+   <proof prover="4"><result status="unknown" steps="19637"/></proof>
+   </goal>
+  </transf>
+  </goal>
+  <goal name="def&#39;vc.25" proved="true">
+  <proof prover="0" obsolete="true"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="4667"/></proof>
+  </goal>
+  <goal name="def&#39;vc.26" proved="true">
+  <proof prover="2"><result status="valid" steps="4670"/></proof>
+  </goal>
+  <goal name="def&#39;vc.27" proved="true">
+  <proof prover="1"><result status="valid" steps="1"/></proof>
+  </goal>
+  <goal name="def&#39;vc.28" proved="true">
+  <proof prover="0" obsolete="true"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="4806"/></proof>
+  </goal>
+  <goal name="def&#39;vc.29" proved="true">
+  <proof prover="2"><result status="valid" steps="4809"/></proof>
+  </goal>
+  <goal name="def&#39;vc.30" proved="true">
+  <proof prover="1"><result status="valid" steps="1"/></proof>
+  </goal>
+  <goal name="def&#39;vc.31" proved="true">
+  <proof prover="1"><result status="valid" steps="1"/></proof>
+  </goal>
+  <goal name="def&#39;vc.32">
+  <proof prover="0"><result status="unknown"/></proof>
+  <proof prover="2"><result status="unknown" steps="7039"/></proof>
+  <proof prover="3"><result status="timeout"/></proof>
+  <transf name="introduce_premises" >
+   <goal name="def&#39;vc.32.0">
+   <proof prover="4"><result status="unknown" steps="13109"/></proof>
+   </goal>
+  </transf>
+  </goal>
+  <goal name="def&#39;vc.33">
+  <proof prover="2" obsolete="true"><result status="valid" steps="8241"/></proof>
+  </goal>
+  <goal name="def&#39;vc.15">
+  <proof prover="0"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="3711"/></proof>
+  </goal>
+  <goal name="def&#39;vc.31">
+  <proof prover="0"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="8307"/></proof>
+  </goal>
+  <goal name="def&#39;vc.17">
+  <proof prover="0"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="4457"/></proof>
+  </goal>
+  <goal name="def&#39;vc.7">
+  <proof prover="0"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="2243"/></proof>
+  </goal>
+  <goal name="def&#39;vc.3">
+  <proof prover="0"><result status="unknown"/></proof>
+  <proof prover="2"><result status="valid" steps="2558"/></proof>
+  </goal>
+  <goal name="def&#39;vc.18">
+  <proof prover="2"><result status="valid" steps="2835"/></proof>
+  </goal>
+  <goal name="def&#39;vc.8">
+  <proof prover="2"><result status="valid" steps="3594"/></proof>
+  </goal>
+  <goal name="def&#39;vc.4">
+  <proof prover="0"><result status="unknown"/></proof>
+  <proof prover="2"><result status="unknown" steps="3123"/></proof>
+  <proof prover="3"><result status="timeout"/></proof>
+  <transf name="introduce_premises" >
+   <goal name="def&#39;vc.4.0">
+   <proof prover="4"><result status="unknown" steps="3894"/></proof>
+   </goal>
+  </transf>
+  </goal>
+ </transf>
+ </goal>
+</theory>
+</file>
+</why3session>

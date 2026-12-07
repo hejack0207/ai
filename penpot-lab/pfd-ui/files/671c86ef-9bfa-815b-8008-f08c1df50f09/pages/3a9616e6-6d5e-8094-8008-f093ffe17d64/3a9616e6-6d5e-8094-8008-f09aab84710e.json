@@ -1,0 +1,74 @@
+{
+  "id": "3a9616e6-6d5e-8094-8008-f09aab84710e",
+  "name": "adi-horizon",
+  "type": "rect",
+  "x": 20,
+  "y": 559.5,
+  "width": 560,
+  "height": 3,
+  "rotation": 0,
+  "selrect": {
+    "x": 20,
+    "y": 559.5,
+    "width": 560,
+    "height": 3,
+    "x1": 20,
+    "y1": 559.5,
+    "x2": 580,
+    "y2": 562.5
+  },
+  "points": [
+    {
+      "x": 20,
+      "y": 559.5
+    },
+    {
+      "x": 580,
+      "y": 559.5
+    },
+    {
+      "x": 580,
+      "y": 562.5
+    },
+    {
+      "x": 20,
+      "y": 562.5
+    }
+  ],
+  "transform": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "transformInverse": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "parentId": "3a9616e6-6d5e-8094-8008-f09aab6c5169",
+  "frameId": "3a9616e6-6d5e-8094-8008-f09aab6c5169",
+  "flipX": null,
+  "flipY": null,
+  "r2": 0,
+  "proportionLock": false,
+  "pageId": "3a9616e6-6d5e-8094-8008-f093ffe17d64",
+  "r3": 0,
+  "constraintsV": "top",
+  "constraintsH": "left",
+  "r1": 0,
+  "strokes": [],
+  "proportion": 1,
+  "r4": 0,
+  "fills": [
+    {
+      "fillColor": "#B1B2B5",
+      "fillOpacity": 1
+    }
+  ]
+}

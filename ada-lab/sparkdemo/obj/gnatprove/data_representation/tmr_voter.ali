@@ -1,0 +1,54 @@
+V "GNAT Lib v15"
+A -O2
+A -O2
+A -fPIC
+A -fstack-clash-protection
+A -fzero-call-used-regs=used-gpr
+A -fstrict-flex-arrays=1
+A -fno-omit-frame-pointer
+A -mno-omit-leaf-frame-pointer
+A -mtls-dialect=gnu2
+A -gnatA
+A -gnat2012
+A -gnata
+A -gnatR2js
+A -gnatws
+A -gnatis
+A -frandom-seed=1aj5zncima
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U tmr_voter%b		tmr_voter.adb		19208bf7 NE OO PK
+Z system.assertions%s	s-assert.adb		s-assert.ali
+
+U tmr_voter%s		tmr_voter.ads		6d3372e8 EE NE OO PK
+
+D ada.ads		19700101000001 76789da1 ada%s
+D a-assert.ads		19700101000001 ba465f5c ada.assertions%s
+D a-unccon.ads		19700101000001 0e9b276f ada.unchecked_conversion%s
+D system.ads		19700101000001 14286b0f system%s
+D s-assert.ads		19700101000001 9c4520c7 system.assertions%s
+D s-exctab.ads		19700101000001 91bef6ef system.exception_table%s
+D s-stalib.ads		19700101000001 1c9580f6 system.standard_library%s
+D tmr_voter.ads		20261126235811 6d3372e8 tmr_voter%s
+D tmr_voter.adb		20261126234903 7413f91f tmr_voter%b
+G a e
+G c Z s b [vote tmr_voter 6 13 none]
+G c Z s b [count tmr_voter 10 13 none]
+X 8 tmr_voter.ads
+3K9*TMR_Voter 14l5 14e14 9|1b14 13l5 13t14
+6V13*Vote{boolean} 6>19 6>22 6>25 7r19 9|8b13
+6b19 A{boolean} 7r35 7r48 9|8b19 10r21
+6b22 B{boolean} 7r41 7r61 9|8b22 10r24
+6b25 C{boolean} 7r54 7r67 9|8b25 10r27
+10V13*Count{natural} 10>20 10>23 10>26 11r19 9|3b13 10s14
+10b20 A{boolean} 11r47 9|3b20 5r27
+10b23 B{boolean} 11r65 9|3b23 5r45
+10b26 C{boolean} 12r34 9|3b26 5r63
+

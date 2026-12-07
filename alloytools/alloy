@@ -1,0 +1,5 @@
+#!/bin/sh
+# 启动 Alloy Analyzer GUI（需要图形界面 / X11 转发）
+# 用法: alloy [model.als]
+DIR="$(cd "$(dirname "$0")" && pwd)"
+exec java -jar "$DIR/alloy.jar" "$@"

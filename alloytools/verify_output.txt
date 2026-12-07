@@ -1,0 +1,30 @@
+############ ecommerce_buggy ############
+----- command: Run AtLeastOneVIP for 5 but 12 int  [RUN expect instance]
+RESULT: no instance (UNSATISFIABLE - rules contradictory)
+
+############ ecommerce_fixed ############
+----- command: Run Show for 5 but 12 int  [RUN expect instance]
+RESULT: instance found (SATISFIABLE)
+---INSTANCE---
+this/True={True$0}
+this/False={False$0}
+this/Bool={True$0, False$0}
+this/Order={}
+this/Order<:vip={}
+this/Order<:amount={}
+this/Order<:freeShip={}
+----- command: Check FreeShipConsistent for 5 but 12 int  [CHECK expect no cex]
+RESULT: no cex (assertion holds / UNSATISFIABLE)
+
+############ ecommerce_ambiguity ############
+----- command: Check FreeShipOnlyWhen500 for 5 but 12 int  [CHECK expect no cex]
+RESULT: cex found (assertion violated - logic bug in requirement)
+---INSTANCE---
+this/True={True$0}
+this/False={False$0}
+this/Bool={True$0, False$0}
+this/Order={Order$0}
+this/Order<:vip={Order$0->False$0}
+this/Order<:amount={Order$0->256}
+this/Order<:freeShip={Order$0->True$0}
+skolem $FreeShipOnlyWhen500_o={Order$0}

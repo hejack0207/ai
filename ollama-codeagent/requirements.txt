@@ -1,0 +1,3 @@
+ollama
+requests
+duckduckgo-search>=0.1.0

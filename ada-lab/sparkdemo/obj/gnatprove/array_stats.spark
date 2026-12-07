@@ -1,0 +1,1192 @@
+{
+  "assumptions": [
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 2,
+        "predicate": "CLAIM_POST"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 2,
+        "predicate": "CLAIM_EFFECTS"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 2,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 4,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_EFFECTS"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 1,
+        "predicate": "CLAIM_AORTE"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 3,
+        "predicate": "CLAIM_EFFECTS"
+      }
+    },
+    {
+      "assumptions": [
+      ],
+      "claim": {
+        "arg": 3,
+        "predicate": "CLAIM_AORTE"
+      }
+    }
+  ],
+  "entities": {
+    " 1": {
+      "name": "Array_Stats.Safe_Div",
+      "sloc": [
+        {
+          "file": "array_stats.ads",
+          "line": 16
+        }
+      ]
+    },
+    " 2": {
+      "name": "Array_Stats.Max_Element",
+      "sloc": [
+        {
+          "file": "array_stats.ads",
+          "line": 10
+        }
+      ]
+    },
+    " 3": {
+      "name": "Array_Stats.Sum",
+      "sloc": [
+        {
+          "file": "array_stats.ads",
+          "line": 21
+        }
+      ]
+    },
+    " 4": {
+      "name": "Array_Stats",
+      "sloc": [
+        {
+          "file": "array_stats.ads",
+          "line": 4
+        }
+      ]
+    }
+  },
+  "flow": [
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 1,
+      "file": "array_stats.ads",
+      "how_proved": "flow",
+      "line": 16,
+      "rule": "SUBPROGRAM_TERMINATION",
+      "severity": "info"
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 2,
+      "file": "array_stats.ads",
+      "how_proved": "flow",
+      "line": 10,
+      "rule": "SUBPROGRAM_TERMINATION",
+      "severity": "info"
+    },
+    {
+      "check_tree": {
+      },
+      "col": 13,
+      "entity": 3,
+      "file": "array_stats.ads",
+      "how_proved": "flow",
+      "line": 21,
+      "rule": "SUBPROGRAM_TERMINATION",
+      "severity": "info"
+    }
+  ],
+  "pragma_assume": [
+  ],
+  "progress": "PROGRESS_PROOF",
+  "proof": [
+    {
+      "check_col": 29,
+      "check_file": "array_stats.adb",
+      "check_line": 26,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            },
+            "altergo": {
+              "result": "Unknown\n()",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 29,
+      "entity": 2,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 26,
+      "rule": "VC_INDEX_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 40,
+      "check_file": "array_stats.adb",
+      "check_line": 32,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 40,
+      "entity": 2,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 32,
+      "rule": "VC_OVERFLOW_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 4,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 58,
+      "check_file": "array_stats.adb",
+      "check_line": 32,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 58,
+      "entity": 2,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 32,
+      "rule": "VC_INDEX_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 4,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 25,
+      "check_file": "array_stats.adb",
+      "check_line": 34,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 7.45300000000000E-03
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                },
+                "transformations": {
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "col": 25,
+      "entity": 2,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 34,
+      "rule": "VC_INDEX_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 4,
+          "max_steps": 1,
+          "max_time": 7.45300017297268E-03
+        }
+      }
+    },
+    {
+      "check_col": 50,
+      "check_file": "array_stats.adb",
+      "check_line": 35,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 50,
+      "entity": 2,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 35,
+      "rule": "VC_OVERFLOW_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 4,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 67,
+      "check_file": "array_stats.adb",
+      "check_line": 35,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 67,
+      "entity": 2,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 35,
+      "rule": "VC_INDEX_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 4,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 13,
+      "check_file": "array_stats.adb",
+      "check_line": 32,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.56560000000000E-02
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                },
+                "transformations": {
+                }
+              }
+            ]
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 13,
+      "entity": 2,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 32,
+      "rule": "VC_LOOP_INVARIANT_PRESERV",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 1.56560000032187E-02
+        }
+      }
+    },
+    {
+      "check_col": 13,
+      "check_file": "array_stats.adb",
+      "check_line": 32,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 13,
+      "entity": 2,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 32,
+      "rule": "VC_LOOP_INVARIANT_INIT",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 69,
+      "check_file": "array_stats.ads",
+      "check_line": 12,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 69,
+      "entity": 2,
+      "file": "array_stats.ads",
+      "how_proved": "prover",
+      "line": 12,
+      "rule": "VC_INDEX_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 78,
+      "check_file": "array_stats.ads",
+      "check_line": 13,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 78,
+      "entity": 2,
+      "file": "array_stats.ads",
+      "how_proved": "prover",
+      "line": 13,
+      "rule": "VC_INDEX_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 19,
+      "check_file": "array_stats.ads",
+      "check_line": 12,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 2.00660000000000E-02
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                },
+                "transformations": {
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "col": 19,
+      "entity": 2,
+      "file": "array_stats.ads",
+      "how_proved": "prover",
+      "line": 12,
+      "rule": "VC_POSTCONDITION",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 2.00660005211830E-02
+        }
+      }
+    },
+    {
+      "check_col": 18,
+      "check_file": "array_stats.adb",
+      "check_line": 5,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 18,
+      "entity": 1,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 5,
+      "rule": "VC_DIVISION_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 1,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 18,
+      "check_file": "array_stats.adb",
+      "check_line": 5,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 1.57980000000000E-02
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                },
+                "transformations": {
+                }
+              }
+            ]
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 18,
+      "entity": 1,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 5,
+      "rule": "VC_OVERFLOW_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 1.57980006188154E-02
+        }
+      }
+    },
+    {
+      "check_col": 21,
+      "check_file": "array_stats.adb",
+      "check_line": 20,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 21,
+      "entity": 3,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 20,
+      "rule": "VC_OVERFLOW_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 43,
+      "check_file": "array_stats.adb",
+      "check_line": 16,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 43,
+      "entity": 3,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 16,
+      "rule": "VC_OVERFLOW_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 4,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 41,
+      "check_file": "array_stats.adb",
+      "check_line": 18,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 41,
+      "entity": 3,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 18,
+      "rule": "VC_OVERFLOW_CHECK",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 4,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 13,
+      "check_file": "array_stats.adb",
+      "check_line": 16,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+            "introduce_premises": [
+              {
+                "proof_attempts": {
+                },
+                "transformations": {
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "col": 13,
+      "entity": 3,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 16,
+      "rule": "VC_LOOP_INVARIANT_PRESERV",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    },
+    {
+      "check_col": 13,
+      "check_file": "array_stats.adb",
+      "check_line": 16,
+      "check_tree": [
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        },
+        {
+          "proof_attempts": {
+            "CVC5": {
+              "result": "Valid",
+              "steps": 1,
+              "time": 0
+            }
+          },
+          "transformations": {
+          }
+        }
+      ],
+      "col": 13,
+      "entity": 3,
+      "file": "array_stats.adb",
+      "how_proved": "prover",
+      "line": 16,
+      "rule": "VC_LOOP_INVARIANT_INIT",
+      "severity": "info",
+      "stats": {
+        "CVC5": {
+          "count": 2,
+          "max_steps": 1,
+          "max_time": 0.00000000000000E+00
+        }
+      }
+    }
+  ],
+  "skip_flow_proof": [
+  ],
+  "skip_proof": [
+  ],
+  "spark": {
+    " 1": "all",
+    " 2": "all",
+    " 3": "all",
+    " 4": "all"
+  },
+  "stop_reason": "STOP_REASON_NONE",
+  "timings": {
+    " 1": {
+      "gnat2why.vc_generation": 8.22400022298098E-03,
+      "gnatwhy3.init": 2.89510995149612E-01,
+      "gnatwhy3.register_vcs": 1.29990003188141E-05,
+      "gnatwhy3.run_vcs": 3.99900000047637E-06,
+      "gnatwhy3.save_session": 6.32998999208212E-04,
+      "gnatwhy3.schedule_vcs": 5.48399891704321E-03,
+      "gnatwhy3.transformations.counterexamples_dependent_intros": 1.28399895038456E-03,
+      "gnatwhy3.transformations.detect_polymorphism": 3.60000012733508E-05,
+      "gnatwhy3.transformations.discriminate_if_poly": 1.99900000552589E-06,
+      "gnatwhy3.transformations.eliminate_algebraic_if_poly": 7.89990008343011E-05,
+      "gnatwhy3.transformations.eliminate_builtin": 2.78999010333791E-04,
+      "gnatwhy3.transformations.eliminate_definition_conditionally": 7.20000025467016E-05,
+      "gnatwhy3.transformations.eliminate_epsilon": 7.69990001572296E-05,
+      "gnatwhy3.transformations.eliminate_gnatprove_guard_epsilon": 9.30000023799948E-05,
+      "gnatwhy3.transformations.eliminate_inductive": 1.11000001197681E-04,
+      "gnatwhy3.transformations.eliminate_literal": 7.99990011728369E-05,
+      "gnatwhy3.transformations.eliminate_projections_sums": 3.76000010874122E-04,
+      "gnatwhy3.transformations.encoding_smt_if_poly": 0.00000000000000E+00,
+      "gnatwhy3.transformations.inline_trivial": 3.02099902182817E-03,
+      "gnatwhy3.transformations.introduce_premises": 4.60000010207295E-05,
+      "gnatwhy3.transformations.prepare_for_counterexmp": 1.99900000552589E-06,
+      "gnatwhy3.transformations.remove_unused": 7.60000024456531E-04,
+      "gnatwhy3.transformations.simplify_formula": 1.02999001683202E-04,
+      "gnatwhy3.transformations.split_goal_wp_conj": 1.04200001806021E-03
+    },
+    " 2": {
+      "gnat2why.vc_generation": 7.81230032444000E-02,
+      "gnatwhy3.init": 3.62343013286591E-01,
+      "gnatwhy3.register_vcs": 1.95900001563132E-03,
+      "gnatwhy3.run_vcs": 2.59989992628107E-05,
+      "gnatwhy3.save_session": 1.20510002598166E-02,
+      "gnatwhy3.schedule_vcs": 4.67679984867573E-02,
+      "gnatwhy3.transformations.counterexamples_dependent_intros": 9.95699875056744E-03,
+      "gnatwhy3.transformations.detect_polymorphism": 2.45100003667176E-03,
+      "gnatwhy3.transformations.discriminate_if_poly": 2.40000008489005E-05,
+      "gnatwhy3.transformations.eliminate_algebraic_if_poly": 4.67099901288748E-03,
+      "gnatwhy3.transformations.eliminate_builtin": 2.43599899113178E-03,
+      "gnatwhy3.transformations.eliminate_definition_conditionally": 2.42700008675456E-03,
+      "gnatwhy3.transformations.eliminate_epsilon": 4.11099893972278E-03,
+      "gnatwhy3.transformations.eliminate_gnatprove_guard_epsilon": 3.02499905228615E-03,
+      "gnatwhy3.transformations.eliminate_inductive": 1.94300001021475E-03,
+      "gnatwhy3.transformations.eliminate_literal": 3.22300009429455E-03,
+      "gnatwhy3.transformations.eliminate_projections_sums": 3.02199902944267E-03,
+      "gnatwhy3.transformations.encoding_smt_if_poly": 1.70000002981396E-05,
+      "gnatwhy3.transformations.inline_trivial": 6.08399994671345E-02,
+      "gnatwhy3.transformations.introduce_premises": 2.89999903179705E-03,
+      "gnatwhy3.transformations.prepare_for_counterexmp": 3.09989991365001E-05,
+      "gnatwhy3.transformations.remove_unused": 1.83889996260405E-02,
+      "gnatwhy3.transformations.simplify_formula": 3.72799905017018E-03,
+      "gnatwhy3.transformations.split_goal_wp_conj": 2.00599990785122E-02
+    },
+    " 3": {
+      "gnat2why.vc_generation": 1.53590003028512E-02,
+      "gnatwhy3.init": 3.75553011894226E-01,
+      "gnatwhy3.register_vcs": 7.16998998541385E-04,
+      "gnatwhy3.run_vcs": 6.00000021222513E-06,
+      "gnatwhy3.save_session": 2.98000010661781E-03,
+      "gnatwhy3.schedule_vcs": 4.99899988426478E-06,
+      "gnatwhy3.transformations.introduce_premises": 7.73000007029623E-04,
+      "gnatwhy3.transformations.split_goal_wp_conj": 5.82299893721938E-03
+    },
+    "global": {
+      "flow analysis": 6.58799987286329E-03,
+      "globals (advanced)": 3.65999992936850E-04,
+      "globals (basic)": 4.28699981421232E-03,
+      "init_why_sections": 4.91099990904331E-03,
+      "marking": 2.57600005716085E-03,
+      "properties (advanced)": 7.40000032237731E-05,
+      "translation of standard": 5.46009987592697E-02
+    }
+  }
+}

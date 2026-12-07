@@ -1,0 +1,76 @@
+<!--pages/create-order/create-order.wxml-->
+<view class="container">
+  <!-- 物品类型 -->
+  <view class="form-section">
+    <view class="section-title">物品信息</view>
+    <view class="form-item">
+      <text class="label">物品类型 *</text>
+      <picker class="picker" bindchange="onTypeChange" value="{{typeIndex}}" range="{{types}}">
+        <view class="picker-text">{{types[typeIndex] || '请选择'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="label">品牌型号 *</text>
+      <input class="input" placeholder="例如: iPhone 13 Pro" value="{{model}}" bindinput="onModelInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">故障描述 *</text>
+      <textarea class="textarea" placeholder="请详细描述故障情况" value="{{description}}" bindinput="onDescriptionInput" maxlength="500" />
+    </view>
+  </view>
+
+  <!-- 维修类型 -->
+  <view class="form-section">
+    <view class="section-title">维修类型</view>
+    <view class="repair-types">
+      <view class="type-tag {{selectedRepairType === item ? 'active' : ''}}" wx:for="{{repairTypes}}" wx:key="index" bindtap="selectRepairType" data-type="{{item}}">
+        {{item}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系信息 -->
+  <view class="form-section">
+    <view class="section-title">联系信息</view>
+    <view class="form-item">
+      <text class="label">联系人 *</text>
+      <input class="input" placeholder="请输入联系人姓名" value="{{contactName}}" bindinput="onContactNameInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">联系电话 *</text>
+      <input class="input" type="number" placeholder="请输入联系电话" value="{{contactPhone}}" bindinput="onContactPhoneInput" />
+    </view>
+  </view>
+
+  <!-- 收货地址 -->
+  <view class="form-section">
+    <view class="section-title">收货地址</view>
+    <view class="form-item">
+      <text class="label">收货人 *</text>
+      <input class="input" placeholder="请输入收货人姓名" value="{{receiverName}}" bindinput="onReceiverNameInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">联系电话 *</text>
+      <input class="input" type="number" placeholder="请输入收货人电话" value="{{receiverPhone}}" bindinput="onReceiverPhoneInput" />
+    </view>
+    <view class="form-item">
+      <text class="label">详细地址 *</text>
+      <textarea class="textarea" placeholder="省/市/区/街道/门牌号" value="{{address}}" bindinput="onAddressInput" maxlength="200" />
+    </view>
+  </view>
+
+  <!-- 预估费用 -->
+  <view class="form-section">
+    <view class="section-title">费用预估</view>
+    <view class="estimate-info">
+      <text class="estimate-label">预估维修费用:</text>
+      <text class="estimate-price">¥{{estimatedPrice}}</text>
+    </view>
+    <text class="estimate-tip">* 最终费用以实际检测为准</text>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button class="btn-submit" bindtap="submitOrder" loading="{{submitting}}">提交订单</button>
+  </view>
+</view>

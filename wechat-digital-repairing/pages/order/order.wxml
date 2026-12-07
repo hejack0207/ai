@@ -1,0 +1,60 @@
+<!--pages/order/order.wxml-->
+<view class="container">
+  <!-- 订单状态筛选 -->
+  <view class="tabs">
+    <view class="tab-item {{currentTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-index="0">
+      全部
+    </view>
+    <view class="tab-item {{currentTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-index="1">
+      待支付
+    </view>
+    <view class="tab-item {{currentTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-index="2">
+      维修中
+    </view>
+    <view class="tab-item {{currentTab === 3 ? 'active' : ''}}" bindtap="switchTab" data-index="3">
+      已完成
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list">
+    <view class="order-item" wx:for="{{filteredOrders}}" wx:key="orderId" bindtap="goToDetail" data-id="{{item.orderId}}">
+      <view class="order-header">
+        <text class="order-type">{{item.type}} - {{item.repairType}}</text>
+        <text class="order-status status-{{item.status}}">{{item.status}}</text>
+      </view>
+      <view class="order-content">
+        <view class="order-info">
+          <text class="info-label">订单号:</text>
+          <text class="info-value">{{item.orderId}}</text>
+        </view>
+        <view class="order-info">
+          <text class="info-label">型号:</text>
+          <text class="info-value">{{item.model}}</text>
+        </view>
+        <view class="order-info">
+          <text class="info-label">创建时间:</text>
+          <text class="info-value">{{item.createTime}}</text>
+        </view>
+        <view class="order-info">
+          <text class="info-label">预估费用:</text>
+          <text class="info-value price">¥{{item.estimatedPrice}}</text>
+        </view>
+      </view>
+      <view class="order-footer">
+        <text class="order-time">{{item.createTime}}</text>
+        <view class="order-actions">
+          <button class="btn-action btn-cancel" wx:if="{{item.status === '待支付'}}" catchtap="cancelOrder" data-id="{{item.orderId}}">取消订单</button>
+          <button class="btn-action btn-pay" wx:if="{{item.status === '待支付'}}" catchtap="goToPay" data-id="{{item.orderId}}">去支付</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredOrders.length === 0}}">
+      <image class="empty-icon" src="/images/empty-order.png"></image>
+      <text class="empty-text">暂无订单</text>
+      <button class="btn-create" bindtap="goToCreateOrder">立即下单</button>
+    </view>
+  </view>
+</view>

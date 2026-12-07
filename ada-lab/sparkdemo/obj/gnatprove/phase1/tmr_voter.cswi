@@ -1,0 +1,11 @@
+20261127003641
+-c
+-x
+ada
+-gnatA
+-gnat2012
+-O2
+-gnata
+-gnatc
+-gnates=/home/he/ai/ada-lab/sparkdemo/obj/gnatprove/b77a6d5c.tmp
+-gnatis

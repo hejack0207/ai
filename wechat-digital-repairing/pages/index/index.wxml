@@ -1,0 +1,84 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部横幅 -->
+  <view class="banner">
+    <image class="banner-image" src="/images/banner.jpg" mode="aspectFill"></image>
+    <view class="banner-text">
+      <text class="banner-title">专业数码维修</text>
+      <text class="banner-subtitle">快速上门 · 品质保证</text>
+    </view>
+  </view>
+
+  <!-- 服务分类 -->
+  <view class="service-section">
+    <view class="section-title">
+      <text>维修服务</text>
+    </view>
+    <view class="service-grid">
+      <view class="service-item" bindtap="goToCreateOrder" data-type="手机">
+        <image class="service-icon" src="/images/phone.png"></image>
+        <text class="service-name">手机维修</text>
+      </view>
+      <view class="service-item" bindtap="goToCreateOrder" data-type="平板">
+        <image class="service-icon" src="/images/tablet.png"></image>
+        <text class="service-name">平板维修</text>
+      </view>
+      <view class="service-item" bindtap="goToCreateOrder" data-type="电脑">
+        <image class="service-icon" src="/images/laptop.png"></image>
+        <text class="service-name">电脑维修</text>
+      </view>
+      <view class="service-item" bindtap="goToCreateOrder" data-type="其他">
+        <image class="service-icon" src="/images/other.png"></image>
+        <text class="service-name">其他数码</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goToOrder">
+      <image class="action-icon" src="/images/my-order.png"></image>
+      <text class="action-text">我的订单</text>
+    </view>
+    <view class="action-item" bindtap="goToPriceList">
+      <image class="action-icon" src="/images/price.png"></image>
+      <text class="action-text">价格表</text>
+    </view>
+    <view class="action-item" bindtap="goToHelp">
+      <image class="action-icon" src="/images/help.png"></image>
+      <text class="action-text">帮助中心</text>
+    </view>
+    <view class="action-item" bindtap="contactService">
+      <image class="action-icon" src="/images/contact.png"></image>
+      <text class="action-text">联系客服</text>
+    </view>
+  </view>
+
+  <!-- 服务流程 -->
+  <view class="process-section">
+    <view class="section-title">
+      <text>服务流程</text>
+    </view>
+    <view class="process-steps">
+      <view class="step-item">
+        <view class="step-number">1</view>
+        <text class="step-text">在线下单</text>
+      </view>
+      <view class="step-arrow">→</view>
+      <view class="step-item">
+        <view class="step-number">2</view>
+        <text class="step-text">快递寄送</text>
+      </view>
+      <view class="step-arrow">→</view>
+      <view class="step-item">
+        <view class="step-number">3</view>
+        <text class="step-text">专业维修</text>
+      </view>
+      <view class="step-arrow">→</view>
+      <view class="step-item">
+        <view class="step-number">4</view>
+        <text class="step-text">快递返回</text>
+      </view>
+    </view>
+  </view>
+</view>

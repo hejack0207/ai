@@ -1,0 +1,74 @@
+{
+  "id": "3a9616e6-6d5e-8094-8008-f09c4d103a25",
+  "name": "adi-roll-40",
+  "type": "group",
+  "x": 500,
+  "y": 1648.5,
+  "width": 600,
+  "height": 600,
+  "rotation": 0,
+  "selrect": {
+    "x": 500,
+    "y": 1648.5,
+    "width": 600,
+    "height": 600,
+    "x1": 500,
+    "y1": 1648.5,
+    "x2": 1100,
+    "y2": 2248.5
+  },
+  "points": [
+    {
+      "x": 500,
+      "y": 1648.5
+    },
+    {
+      "x": 1100,
+      "y": 1648.5
+    },
+    {
+      "x": 1100,
+      "y": 2248.5
+    },
+    {
+      "x": 500,
+      "y": 2248.5
+    }
+  ],
+  "transform": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "transformInverse": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "parentId": "3a9616e6-6d5e-8094-8008-f09c4bbe9f90",
+  "frameId": "3a9616e6-6d5e-8094-8008-f09c4bbe9f90",
+  "flipX": false,
+  "flipY": false,
+  "svgAttrs": {
+    "width": "600",
+    "height": "600"
+  },
+  "proportionLock": false,
+  "pageId": "3a9616e6-6d5e-8094-8008-f093ffe17d64",
+  "constraintsV": "top",
+  "constraintsH": "left",
+  "svgDefs": {},
+  "strokes": [],
+  "proportion": 1,
+  "fills": [],
+  "shapes": [
+    "3a9616e6-6d5e-8094-8008-f09c4d10eb8f",
+    "3a9616e6-6d5e-8094-8008-f09c4d10eb90"
+  ]
+}

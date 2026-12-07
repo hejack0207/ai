@@ -1,0 +1,66 @@
+V "GNAT Lib v15"
+A -x
+A ada
+A -gnatA
+A -gnat2012
+A -O2
+A -gnata
+A -gnatc
+A -gnatis
+P GP
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_LONG_LONG_INTEGERS
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_ELABORATION_CODE
+
+U array_stats%b		array_stats.adb		644e2d3d OO PK
+
+U array_stats%s		array_stats.ads		5325bd88 OO PK
+
+D array_stats.ads	20261127004430 5325bd88 array_stats%s
+D array_stats.adb	20261127004430 376b90b5 array_stats%b
+D system.ads		19700101000001 14286b0f system%s
+G a Z
+X 1 array_stats.ads
+4K9*Array_Stats 24l5 24e16 2|1b14 43l5 43t16
+6A9*Int_Vector(integer)<integer> 10r30 21r22 2|8r22 25r30
+10V13*Max_Element{integer} 10>26 12r44 13r54 2|25b13 41l8 41t19
+10a26 X{6A9} 11r19 12r33 12r66 13r43 13r75 2|25b26 26r25 26r28 28r16 32r27
+. 32r55 34r21 34r24 35r37 35r64 36r17 36r34 37r21
+12i28 I{integer} 12r69
+13i38 I{integer} 13r78
+16V13*Safe_Div{integer} 16>23 16>28 2|3b13 6l8 6t16
+16i23 Num{integer} 18r32 2|3b23 5r14
+16i28 Den{integer} 17r18 18r56 2|3b28 5r20
+21V13*Sum{long_long_integer} 21>18 2|8b13 23l8 23t11
+21a18 X{6A9} 22r18 2|8b18 11r16 16r45 18r43 20r42
+X 2 array_stats.adb
+9i7 Acc{long_long_integer} 16r13 18r13 20m10 20r17 22r14
+11i11 I{integer} 16r41 18r39 20r45
+26i7 Best{integer} 32r47 34r14 35r57 36r42 37m13 40r14
+28i11 I{integer} 32r38 35r48 36r13 36r37 37r24
+32i22 K{integer} 32r58
+35i32 J{integer} 35r67
+
+QQ SPARKVERSION FSF 15.0
+GG EK_DIRECT_CALLS array_stats__max_element 0
+GG EK_PROOF_DEPENDENCIES array_stats__max_element 0
+GG EK_GLOBALS array_stats__max_element local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 array_stats proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 TRUE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS array_stats__safe_div 0
+GG EK_PROOF_DEPENDENCIES array_stats__safe_div 0
+GG EK_GLOBALS array_stats__safe_div local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 array_stats proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 TRUE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS array_stats__sum 0
+GG EK_PROOF_DEPENDENCIES array_stats__sum 0
+GG EK_GLOBALS array_stats__sum local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 array_stats proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 TRUE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS array_stats 0
+GG EK_PROOF_DEPENDENCIES array_stats 0
+GG EK_GLOBALS array_stats local FALSE E_PACKAGE TRUE ORIGIN_FLOW 0 proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 initializes 0 refined_initializes 0 calls_proof 0 calls 0 calls_conditional 0 local_packages 0 local_var 0 TRUE FALSE FALSE FALSE FALSE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_FLOW_SCOPE array_stats TRUE FALSE FALSE FALSE FALSE __standard
+GG EK_FLOW_SCOPE array_stats__safe_div FALSE FALSE FALSE FALSE TRUE array_stats VISIBLE_PART
+GG EK_FLOW_SCOPE array_stats__max_element FALSE FALSE FALSE FALSE TRUE array_stats VISIBLE_PART
+GG EK_FLOW_SCOPE array_stats__sum FALSE FALSE FALSE FALSE TRUE array_stats VISIBLE_PART
+GG EK_END_MARKER

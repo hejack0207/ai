@@ -1,0 +1,78 @@
+V "GNAT Lib v9"
+M P W=b
+A -O2
+A -gnatA
+A -gnat2012
+A -gnata
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_IO
+RV NO_LONG_LONG_INTEGERS
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV SPARK_05
+
+U sparkdemo%b		sparkdemo.adb		9e502610 NE OO SU
+W ada%s			ada.ads			ada.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+W array_stats%s		array_stats.adb		array_stats.ali
+Z system.img_bool%s	s-imgboo.adb		s-imgboo.ali
+Z system.img_int%s	s-imgint.adb		s-imgint.ali
+Z system.img_lli%s	s-imglli.adb		s-imglli.ali
+W tmr_voter%s		tmr_voter.adb		tmr_voter.ali
+
+D ada.ads		20200408124609 76789da1 ada%s
+D a-except.ads		20200408124609 291912d5 ada.exceptions%s
+D a-ioexce.ads		20200408124609 e4a01f64 ada.io_exceptions%s
+D a-stream.ads		20200408124609 119b8fb3 ada.streams%s
+D a-tags.ads		20200408124609 491b781d ada.tags%s
+D a-textio.ads		20200408124609 881db35a ada.text_io%s
+D a-unccon.ads		20200408124609 0e9b276f ada.unchecked_conversion%s
+D array_stats.ads	20261127004430 5325bd88 array_stats%s
+D interfac.ads		20200408124609 5ab55268 interfaces%s
+D i-cstrea.ads		20200408124609 e53d8b8e interfaces.c_streams%s
+D sparkdemo.adb		20261126235033 285b5a2a sparkdemo%b
+D system.ads		20200408124609 4635ec04 system%s
+D s-crtl.ads		20200408124609 0ebbdb71 system.crtl%s
+D s-exctab.ads		20200408124609 54135002 system.exception_table%s
+D s-ficobl.ads		20200408124609 078245e4 system.file_control_block%s
+D s-imgboo.ads		20200408124609 f5d971eb system.img_bool%s
+D s-imgint.ads		20200408124609 02dbe0c2 system.img_int%s
+D s-imglli.ads		20200408124609 114f55d1 system.img_lli%s
+D s-parame.ads		20200408124609 48ec542b system.parameters%s
+D s-secsta.ads		20200408124609 20bbe636 system.secondary_stack%s
+D s-soflin.ads		20200408124609 a7318a92 system.soft_links%s
+D s-stache.ads		20200408124609 a37c21ec system.stack_checking%s
+D s-stalib.ads		20200408124609 09bd3940 system.standard_library%s
+D s-stoele.ads		20200408124609 2dc34a04 system.storage_elements%s
+D s-traent.ads		20200408124609 005bf670 system.traceback_entries%s
+D s-unstyp.ads		20200408124609 34867c83 system.unsigned_types%s
+D s-wchcon.ads		20200408124609 1b7d22d2 system.wch_con%s
+D tmr_voter.ads		20261126235811 6d3372e8 tmr_voter%s
+X 1 ada.ads
+16K9*Ada 20e8 11|1r6 1r25
+X 6 a-textio.ads
+49K13*Text_IO 471e16 11|1w10 1r29
+263U14*Put_Line 11|13s4 16s4 22s4 23s4 24s4 26s4
+X 8 array_stats.ads
+4K9*Array_Stats 24e16 11|3w6 3r26
+6A9*Int_Vector(integer)<integer> 11|6r24
+10V13*Max_Element{integer} 11|20s13
+16V13*Safe_Div{integer} 11|24s41
+21V13*Sum{long_long_integer} 11|21s13
+X 11 sparkdemo.adb
+5U11*Sparkdemo 5b11 27l5 27t14
+6a4 Samples{8|6A9} 20r26 21r18
+7i4 M{integer} 20m4 22r41
+8i4 Total{long_long_integer} 21m4 23r51
+9b4 Ch1{boolean} 12m4 13r59 14r64 16r59 17r64
+9b9 Ch2{boolean} 12m18 13r64 14r69 15m4 16r64 17r69
+9b14 Ch3{boolean} 12m32 13r69 14r74 16r69 17r74
+X 28 tmr_voter.ads
+3K9*TMR_Voter 11|2w6 2r26 14r47 17r47 28|14e14
+6V13*Vote{boolean} 11|13s53 16s53
+10V13*Count{natural} 11|14s57 17s57
+

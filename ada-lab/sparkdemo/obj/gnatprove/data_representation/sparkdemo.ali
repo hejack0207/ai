@@ -1,0 +1,108 @@
+V "GNAT Lib v15"
+M P W=b
+A -O2
+A -O2
+A -fPIC
+A -fstack-clash-protection
+A -fzero-call-used-regs=used-gpr
+A -fstrict-flex-arrays=1
+A -fno-omit-frame-pointer
+A -mno-omit-leaf-frame-pointer
+A -mtls-dialect=gnu2
+A -gnatA
+A -gnat2012
+A -gnata
+A -gnatR2js
+A -gnatws
+A -gnatis
+A -frandom-seed=747nb600cr
+A -mtune=generic
+A -march=x86-64
+P ZX
+
+RN
+RV NO_ENUMERATION_MAPS
+RV NO_IO
+RV NO_LONG_LONG_INTEGERS
+RV NO_DYNAMIC_SIZED_OBJECTS
+RV NO_IMPLEMENTATION_PRAGMAS
+
+U sparkdemo%b		sparkdemo.adb		22a2d294 NE OO SU
+W ada%s			ada.ads			ada.ali
+Z ada.strings.text_buffers%s  a-sttebu.adb	a-sttebu.ali
+W ada.text_io%s		a-textio.adb		a-textio.ali
+W array_stats%s		array_stats.adb		array_stats.ali
+Z system.img_int%s	s-imgint.ads		s-imgint.ali
+Z system.img_lli%s	s-imglli.ads		s-imglli.ali
+W tmr_voter%s		tmr_voter.adb		tmr_voter.ali
+
+D ada.ads		19700101000001 76789da1 ada%s
+D a-except.ads		19700101000001 e7970cd9 ada.exceptions%s
+D a-ioexce.ads		19700101000001 40018c65 ada.io_exceptions%s
+D a-stream.ads		19700101000001 17477cbd ada.streams%s
+D a-string.ads		19700101000001 90ac6797 ada.strings%s
+D a-sttebu.ads		19700101000001 f1ad67a2 ada.strings.text_buffers%s
+D a-stuten.ads		19700101000001 c6ced0ae ada.strings.utf_encoding%s
+D a-tags.ads		19700101000001 fbca0ad5 ada.tags%s
+D a-textio.ads		19700101000001 34ef47de ada.text_io%s
+D a-unccon.ads		19700101000001 0e9b276f ada.unchecked_conversion%s
+D array_stats.ads	20261127004430 5325bd88 array_stats%s
+D interfac.ads		19700101000001 9111f9c1 interfaces%s
+D i-cstrea.ads		19700101000001 ffd01b9d interfaces.c_streams%s
+D sparkdemo.adb		20261126235033 285b5a2a sparkdemo%b
+D system.ads		19700101000001 14286b0f system%s
+D s-crtl.ads		19700101000001 beb39b9e system.crtl%s
+D s-exctab.ads		19700101000001 91bef6ef system.exception_table%s
+D s-ficobl.ads		19700101000001 dc5161d4 system.file_control_block%s
+D s-imagei.ads		19700101000001 5e131ce0 system.image_i%s
+D s-imgint.ads		19700101000001 67e4edfb system.img_int%s
+D s-imglli.ads		19700101000001 d88f4f3b system.img_lli%s
+D s-parame.ads		19700101000001 3597fc11 system.parameters%s
+D s-putima.ads		19700101000001 17291fe4 system.put_images%s
+D s-secsta.ads		19700101000001 578279f5 system.secondary_stack%s
+D s-soflin.ads		19700101000001 5d88fdea system.soft_links%s
+D s-stache.ads		19700101000001 0b81c1fe system.stack_checking%s
+D s-stalib.ads		19700101000001 1c9580f6 system.standard_library%s
+D s-stoele.ads		19700101000001 ccded4e8 system.storage_elements%s
+D s-traent.ads		19700101000001 c81cbf8c system.traceback_entries%s
+D s-unstyp.ads		19700101000001 fa2a7f59 system.unsigned_types%s
+D s-valspe.ads		19700101000001 f810d31c system.val_spec%s
+D s-vaispe.ads		19700101000001 8280550e system.value_i_spec%s
+D s-vauspe.ads		19700101000001 89269ba5 system.value_u_spec%s
+D s-vs_int.ads		19700101000001 06b6b724 system.vs_int%s
+D s-vs_lli.ads		19700101000001 b945cf7d system.vs_lli%s
+D s-vs_llu.ads		19700101000001 8f3536c5 system.vs_llu%s
+D s-vs_uns.ads		19700101000001 e7f47a27 system.vs_uns%s
+D s-wchcon.ads		19700101000001 d9032363 system.wch_con%s
+D tmr_voter.ads		20261126235811 6d3372e8 tmr_voter%s
+G a e
+G c Z b b [sparkdemo standard 5 11 none]
+G r c none [sparkdemo standard 5 11 none] [vote tmr_voter 6 13 none]
+G r c none [sparkdemo standard 5 11 none] [count tmr_voter 10 13 none]
+G r c none [sparkdemo standard 5 11 none] [max_element array_stats 10 13 none]
+G r c none [sparkdemo standard 5 11 none] [sum array_stats 21 13 none]
+G r c none [sparkdemo standard 5 11 none] [safe_div array_stats 16 13 none]
+X 1 ada.ads
+18K9*Ada 22e8 14|1r6 1r25
+X 9 a-textio.ads
+58K13*Text_IO 785e16 14|1w10 1r29
+565U14*Put_Line 14|13s4 16s4 22s4 23s4 24s4 26s4
+X 11 array_stats.ads
+4K9*Array_Stats 24e16 14|3w6 3r26
+6A9*Int_Vector(integer)<integer> 14|6r24
+10V13*Max_Element{integer} 14|20s13
+16V13*Safe_Div{integer} 14|24s41
+21V13*Sum{long_long_integer} 14|21s13
+X 14 sparkdemo.adb
+5U11*Sparkdemo 5b11 27l5 27t14
+6a4 Samples{11|6A9} 20r26 21r18
+7i4 M{integer} 20m4 22r41
+8i4 Total{long_long_integer} 21m4 23r51
+9b4 Ch1{boolean} 12m4 13r59 14r64 16r59 17r64
+9b9 Ch2{boolean} 12m18 13r64 14r69 15m4 16r64 17r69
+9b14 Ch3{boolean} 12m32 13r69 14r74 16r69 17r74
+X 39 tmr_voter.ads
+3K9*TMR_Voter 14|2w6 2r26 14r47 17r47 39|14e14
+6V13*Vote{boolean} 14|13s53 16s53
+10V13*Count{natural} 14|14s57 17s57
+

@@ -1,0 +1,147 @@
+{
+  "id": "3a9616e6-6d5e-8094-8008-f09e65257571",
+  "name": "params",
+  "type": "text",
+  "x": 341,
+  "y": 1021.5,
+  "width": 218,
+  "height": 11,
+  "rotation": 0,
+  "selrect": {
+    "x": 341,
+    "y": 1021.5,
+    "width": 218,
+    "height": 11,
+    "x1": 341,
+    "y1": 1021.5,
+    "x2": 559,
+    "y2": 1032.5
+  },
+  "points": [
+    {
+      "x": 341,
+      "y": 1021.5
+    },
+    {
+      "x": 559,
+      "y": 1021.5
+    },
+    {
+      "x": 559,
+      "y": 1032.5
+    },
+    {
+      "x": 341,
+      "y": 1032.5
+    }
+  ],
+  "transform": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "transformInverse": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "parentId": "3a9616e6-6d5e-8094-8008-f09e6518b599",
+  "frameId": "3a9616e6-6d5e-8094-8008-f09e6518b599",
+  "flipX": null,
+  "flipY": null,
+  "growType": "auto-width",
+  "content": {
+    "type": "root",
+    "children": [
+      {
+        "type": "paragraph-set",
+        "children": [
+          {
+            "lineHeight": "1.2",
+            "fontStyle": "normal",
+            "children": [
+              {
+                "lineHeight": "1.2",
+                "fontStyle": "normal",
+                "typographyRefId": null,
+                "textTransform": "none",
+                "textAlign": "left",
+                "fontId": "gfont-inter",
+                "fontSize": "9",
+                "fontWeight": "400",
+                "typographyRefFile": null,
+                "textDirection": "ltr",
+                "fontVariantId": "regular",
+                "textDecoration": "none",
+                "letterSpacing": "0",
+                "fills": [
+                  {
+                    "fillColor": "#94a3b8",
+                    "fillOpacity": 1
+                  }
+                ],
+                "fontFamily": "Inter",
+                "text": "N1 98.2%  N2 95.0%  EGT 842\u00b0C  FF 2830  VIB 0.2"
+              }
+            ],
+            "typographyRefId": null,
+            "textTransform": "none",
+            "textAlign": "center",
+            "fontId": "gfont-inter",
+            "fontSize": "9",
+            "fontWeight": "400",
+            "typographyRefFile": null,
+            "textDirection": "ltr",
+            "type": "paragraph",
+            "fontVariantId": "regular",
+            "textDecoration": "none",
+            "letterSpacing": "0",
+            "fills": [
+              {
+                "fillColor": "#94a3b8",
+                "fillOpacity": 1
+              }
+            ],
+            "fontFamily": "Inter"
+          }
+        ]
+      }
+    ]
+  },
+  "constraintsV": "top",
+  "constraintsH": "left",
+  "positionData": [
+    {
+      "x": 341,
+      "y": 1031.5,
+      "width": 217.125,
+      "height": 11,
+      "x1": 0,
+      "y1": -1,
+      "x2": 217.125,
+      "y2": 10,
+      "fontStyle": "normal",
+      "textTransform": "none",
+      "fontSize": "9px",
+      "fontWeight": "400",
+      "textDecoration": "none",
+      "letterSpacing": "normal",
+      "fills": [
+        {
+          "fillColor": "#94a3b8",
+          "fillOpacity": 1
+        }
+      ],
+      "direction": "ltr",
+      "fontFamily": "Inter",
+      "text": "N1 98.2%  N2 95.0%  EGT 842\u00b0C  FF 2830  VIB 0.2"
+    }
+  ],
+  "pageId": "3a9616e6-6d5e-8094-8008-f093ffe23604"
+}

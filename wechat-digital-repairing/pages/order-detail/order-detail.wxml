@@ -1,0 +1,160 @@
+<!--pages/order-detail/order-detail.wxml-->
+<view class="container">
+  <!-- 订单状态 -->
+  <view class="status-card status-{{orderInfo.status}}">
+    <view class="status-icon">
+      <image src="/images/status-{{orderInfo.status}}.png" class="status-image"></image>
+    </view>
+    <view class="status-info">
+      <text class="status-text">{{orderInfo.status}}</text>
+      <text class="status-desc">{{getStatusDesc(orderInfo.status)}}</text>
+    </view>
+  </view>
+
+  <!-- 订单进度 -->
+  <view class="progress-section" wx:if="{{orderInfo.status !== '已取消'}}">
+    <view class="progress-title">订单进度</view>
+    <view class="progress-steps">
+      <view class="step-item {{step >= 1 ? 'active' : ''}}">
+        <view class="step-circle">
+          <text wx:if="{{step >= 1}}">✓</text>
+          <text wx:else>1</text>
+        </view>
+        <text class="step-label">订单创建</text>
+      </view>
+      <view class="step-line {{step >= 2 ? 'active' : ''}}"></view>
+      <view class="step-item {{step >= 2 ? 'active' : ''}}">
+        <view class="step-circle">
+          <text wx:if="{{step >= 2}}">✓</text>
+          <text wx:else>2</text>
+        </view>
+        <text class="step-label">支付预付款</text>
+      </view>
+      <view class="step-line {{step >= 3 ? 'active' : ''}}"></view>
+      <view class="step-item {{step >= 3 ? 'active' : ''}}">
+        <view class="step-circle">
+          <text wx:if="{{step >= 3}}">✓</text>
+          <text wx:else>3</text>
+        </view>
+        <text class="step-label">快递寄送</text>
+      </view>
+      <view class="step-line {{step >= 4 ? 'active' : ''}}"></view>
+      <view class="step-item {{step >= 4 ? 'active' : ''}}">
+        <view class="step-circle">
+          <text wx:if="{{step >= 4}}">✓</text>
+          <text wx:else>4</text>
+        </view>
+        <text class="step-label">维修中</text>
+      </view>
+      <view class="step-line {{step >= 5 ? 'active' : ''}}"></view>
+      <view class="step-item {{step >= 5 ? 'active' : ''}}">
+        <view class="step-circle">
+          <text wx:if="{{step >= 5}}">✓</text>
+          <text wx:else>5</text>
+        </view>
+        <text class="step-label">快递返回</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单信息 -->
+  <view class="info-section">
+    <view class="section-title">订单信息</view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="label">订单号</text>
+        <text class="value">{{orderInfo.orderId}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">物品类型</text>
+        <text class="value">{{orderInfo.type}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">品牌型号</text>
+        <text class="value">{{orderInfo.model}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">维修类型</text>
+        <text class="value">{{orderInfo.repairType}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">故障描述</text>
+        <text class="value">{{orderInfo.description}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">创建时间</text>
+        <text class="value">{{orderInfo.createTime}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">预估费用</text>
+        <text class="value price">¥{{orderInfo.estimatedPrice}}</text>
+      </view>
+      <view class="info-row" wx:if="{{orderInfo.prePayment}}">
+        <text class="label">已付预付款</text>
+        <text class="value price">¥{{orderInfo.prePayment}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 联系信息 -->
+  <view class="info-section">
+    <view class="section-title">联系信息</view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="label">联系人</text>
+        <text class="value">{{orderInfo.contactName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">联系电话</text>
+        <text class="value">{{orderInfo.contactPhone}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 收货地址 -->
+  <view class="info-section">
+    <view class="section-title">收货地址</view>
+    <view class="info-card">
+      <view class="info-row">
+        <text class="label">收货人</text>
+        <text class="value">{{orderInfo.receiverName}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">联系电话</text>
+        <text class="value">{{orderInfo.receiverPhone}}</text>
+      </view>
+      <view class="info-row">
+        <text class="label">详细地址</text>
+        <text class="value address">{{orderInfo.address}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快递信息 -->
+  <view class="info-section" wx:if="{{orderInfo.status === '维修中' || orderInfo.status === '已完成'}}">
+    <view class="section-title">快递信息</view>
+    <view class="express-card">
+      <view class="express-item">
+        <view class="express-dot"></view>
+        <view class="express-content">
+          <text class="express-text">快递已揽收，正在发往维修中心</text>
+          <text class="express-time">2024-01-20 10:30</text>
+        </view>
+      </view>
+      <view class="express-item" wx:if="{{orderInfo.status === '已完成'}}">
+        <view class="express-dot active"></view>
+        <view class="express-content">
+          <text class="express-text">维修完成，快递已发出</text>
+          <text class="express-time">2024-01-22 14:20</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="action-section">
+    <button class="btn-contact" bindtap="contactService" wx:if="{{orderInfo.status === '维修中'}}">联系客服</button>
+    <button class="btn-pay" bindtap="goToPay" wx:if="{{orderInfo.status === '待支付'}}">去支付</button>
+    <button class="btn-confirm" bindtap="confirmOrder" wx:if="{{orderInfo.status === '已完成'}}">确认收货</button>
+  </view>
+</view>

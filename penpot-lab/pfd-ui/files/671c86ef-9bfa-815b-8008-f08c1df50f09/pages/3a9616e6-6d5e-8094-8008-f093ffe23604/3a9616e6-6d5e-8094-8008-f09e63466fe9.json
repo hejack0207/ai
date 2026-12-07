@@ -1,0 +1,131 @@
+{
+  "id": "3a9616e6-6d5e-8094-8008-f09e63466fe9",
+  "name": "adi-core",
+  "type": "frame",
+  "x": 500,
+  "y": 260,
+  "width": 600,
+  "height": 600,
+  "rotation": 0,
+  "selrect": {
+    "x": 500,
+    "y": 260,
+    "width": 600,
+    "height": 600,
+    "x1": 500,
+    "y1": 260,
+    "x2": 1100,
+    "y2": 860
+  },
+  "points": [
+    {
+      "x": 500,
+      "y": 260
+    },
+    {
+      "x": 1100,
+      "y": 260
+    },
+    {
+      "x": 1100,
+      "y": 860
+    },
+    {
+      "x": 500,
+      "y": 860
+    }
+  ],
+  "transform": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "transformInverse": {
+    "a": 1.0,
+    "b": 0.0,
+    "c": 0.0,
+    "d": 1.0,
+    "e": 0.0,
+    "f": 0.0
+  },
+  "parentId": "3a9616e6-6d5e-8094-8008-f09e63417c51",
+  "frameId": "3a9616e6-6d5e-8094-8008-f09e63417c51",
+  "flipX": null,
+  "flipY": null,
+  "hideFillOnExport": false,
+  "layoutGapType": "multiple",
+  "layoutPadding": {
+    "p1": 0,
+    "p2": 0,
+    "p3": 0,
+    "p4": 0
+  },
+  "layoutWrapType": "nowrap",
+  "layout": "flex",
+  "hideInViewer": true,
+  "layoutAlignItems": "center",
+  "layoutPaddingType": "simple",
+  "r2": 0,
+  "proportionLock": false,
+  "layoutGap": {
+    "rowGap": 0,
+    "columnGap": 0
+  },
+  "pageId": "3a9616e6-6d5e-8094-8008-f093ffe23604",
+  "r3": 0,
+  "layoutJustifyContent": "center",
+  "constraintsV": "top",
+  "constraintsH": "left",
+  "r1": 0,
+  "layoutFlexDir": "column",
+  "layoutAlignContent": "stretch",
+  "strokes": [],
+  "proportion": 1,
+  "r4": 0,
+  "fills": [
+    {
+      "fillColor": "#FFFFFF",
+      "fillOpacity": 1
+    }
+  ],
+  "shapes": [
+    "3a9616e6-6d5e-8094-8008-f09e64704137",
+    "3a9616e6-6d5e-8094-8008-f09e64613b2c",
+    "3a9616e6-6d5e-8094-8008-f09e645261df",
+    "3a9616e6-6d5e-8094-8008-f09e6444feef",
+    "3a9616e6-6d5e-8094-8008-f09e643b1e24",
+    "3a9616e6-6d5e-8094-8008-f09e642df4f2",
+    "3a9616e6-6d5e-8094-8008-f09e6421e065",
+    "3a9616e6-6d5e-8094-8008-f09e641676d5",
+    "3a9616e6-6d5e-8094-8008-f09e640e1f8c",
+    "3a9616e6-6d5e-8094-8008-f09e64032f2f",
+    "3a9616e6-6d5e-8094-8008-f09e63f821a0",
+    "3a9616e6-6d5e-8094-8008-f09e63ee7f3b",
+    "3a9616e6-6d5e-8094-8008-f09e63e4e123",
+    "3a9616e6-6d5e-8094-8008-f09e63d92460",
+    "3a9616e6-6d5e-8094-8008-f09e63cf7c3c",
+    "3a9616e6-6d5e-8094-8008-f09e63c6f05a",
+    "3a9616e6-6d5e-8094-8008-f09e63bf5cf4",
+    "3a9616e6-6d5e-8094-8008-f09e63b727e6",
+    "3a9616e6-6d5e-8094-8008-f09e63ae4146",
+    "3a9616e6-6d5e-8094-8008-f09e63a76712",
+    "3a9616e6-6d5e-8094-8008-f09e639f17b0",
+    "3a9616e6-6d5e-8094-8008-f09e639a2453",
+    "3a9616e6-6d5e-8094-8008-f09e6392395d",
+    "3a9616e6-6d5e-8094-8008-f09e638d6987",
+    "3a9616e6-6d5e-8094-8008-f09e63854777",
+    "3a9616e6-6d5e-8094-8008-f09e63809874",
+    "3a9616e6-6d5e-8094-8008-f09e6377c117",
+    "3a9616e6-6d5e-8094-8008-f09e63730fb4",
+    "3a9616e6-6d5e-8094-8008-f09e636b4b4a",
+    "3a9616e6-6d5e-8094-8008-f09e6366dff2",
+    "3a9616e6-6d5e-8094-8008-f09e635ea503",
+    "3a9616e6-6d5e-8094-8008-f09e6359419b",
+    "3a9616e6-6d5e-8094-8008-f09e63545f3d",
+    "3a9616e6-6d5e-8094-8008-f09e634ff0a3",
+    "3a9616e6-6d5e-8094-8008-f09e634b8500"
+  ]
+}

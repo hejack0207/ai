@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "penpot": {
+      "url": "http://localhost:9001/mcp/stream?userToken=eyJhbGciOiJBMjU2S1ciLCJlbmMiOiJBMjU2R0NNIn0.-r5xNnu479-esJbKAOVogxHYL6bJwvUuVS6yZVVtq1i_c1IeXWvfvQ.l6-qW6eFLgf_aimq.7M-p1qc99Lb8zch1IPSn3xwzN2ABUM29aBRFIy6X5ES7geroKv_B5CDAoi675OfdFZkQnHfcmdQi_wWq6jL7WB1hU_vOBQdPCJHDPZIquakXi5splHbRfZp1UVpGJGA1fOWqK0fBqveXqDOxXmq5bYVOWMpgvRfAqRQv_NeZR0vGDmmQS_JrDPwwsf_oA2CltBUwwjYPJrPN.x4V6NqDiCzmjIx-zQ0mKjg"
+    }
+  }
+}

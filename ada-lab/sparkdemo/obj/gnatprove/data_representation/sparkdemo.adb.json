@@ -1,0 +1,43 @@
+[
+{
+  "name": "Sparkdemo.Samples",
+  "location": "sparkdemo.adb:6:4",
+  "Size": 224,
+  "Alignment": 4
+}
+,
+{
+  "name": "Sparkdemo.M",
+  "location": "sparkdemo.adb:7:4",
+  "Size": 32,
+  "Alignment": 4
+}
+,
+{
+  "name": "Sparkdemo.Total",
+  "location": "sparkdemo.adb:8:4",
+  "Size": 64,
+  "Alignment": 8
+}
+,
+{
+  "name": "Sparkdemo.Ch1",
+  "location": "sparkdemo.adb:9:4",
+  "Size": 8,
+  "Alignment": 1
+}
+,
+{
+  "name": "Sparkdemo.Ch2",
+  "location": "sparkdemo.adb:9:9",
+  "Size": 8,
+  "Alignment": 1
+}
+,
+{
+  "name": "Sparkdemo.Ch3",
+  "location": "sparkdemo.adb:9:14",
+  "Size": 8,
+  "Alignment": 1
+}
+]

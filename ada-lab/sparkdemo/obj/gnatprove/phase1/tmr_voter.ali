@@ -1,0 +1,50 @@
+V "GNAT Lib v15"
+A -x
+A ada
+A -gnatA
+A -gnat2012
+A -O2
+A -gnata
+A -gnatc
+A -gnatis
+P GP
+
+RN
+RV NO_DIRECT_BOOLEAN_OPERATORS
+RV NO_IMPLEMENTATION_ASPECT_SPECIFICATIONS
+RV NO_IMPLEMENTATION_PRAGMAS
+RV NO_ELABORATION_CODE
+
+U tmr_voter%b		tmr_voter.adb		19208bf7 OO PK
+
+U tmr_voter%s		tmr_voter.ads		6d3372e8 OO PK
+
+D system.ads		19700101000001 14286b0f system%s
+D tmr_voter.ads		20261126235811 6d3372e8 tmr_voter%s
+D tmr_voter.adb		20261126234903 7413f91f tmr_voter%b
+G a Z
+X 2 tmr_voter.ads
+3K9*TMR_Voter 14l5 14e14 3|1b14 13l5 13t14
+6V13*Vote{boolean} 6>19 6>22 6>25 7r19 3|8b13 11l8 11t12
+6b19 A{boolean} 7r35 7r48 3|8b19 10r21
+6b22 B{boolean} 7r41 7r61 3|8b22 10r24
+6b25 C{boolean} 7r54 7r67 3|8b25 10r27
+10V13*Count{natural} 10>20 10>23 10>26 11r19 3|3b13 6l8 6t13 10s14
+10b20 A{boolean} 11r47 3|3b20 5r27
+10b23 B{boolean} 11r65 3|3b23 5r45
+10b26 C{boolean} 12r34 3|3b26 5r63
+
+QQ SPARKVERSION FSF 15.0
+GG EK_DIRECT_CALLS tmr_voter__vote 1 tmr_voter__count
+GG EK_PROOF_DEPENDENCIES tmr_voter__vote 0
+GG EK_GLOBALS tmr_voter__vote local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 tmr_voter proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 TRUE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS tmr_voter__count 0
+GG EK_PROOF_DEPENDENCIES tmr_voter__count 0
+GG EK_GLOBALS tmr_voter__count local FALSE E_FUNCTION FALSE ORIGIN_FLOW 1 tmr_voter proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 calls_proof 0 calls 0 calls_conditional 0 TRUE FALSE FALSE FALSE TRUE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_DIRECT_CALLS tmr_voter 0
+GG EK_PROOF_DEPENDENCIES tmr_voter 0
+GG EK_GLOBALS tmr_voter local FALSE E_PACKAGE TRUE ORIGIN_FLOW 0 proper_proof_in 0 proper_input 0 proper_output 0 refined_proof_in 0 refined_input 0 refined_output 0 initializes 0 refined_initializes 0 calls_proof 0 calls 0 calls_conditional 0 local_packages 0 local_var 0 TRUE FALSE FALSE FALSE FALSE ENTRY_CALLS 0 SUSPENDS_ON 0 UNSYNCH_ACCESSES 0 LOCKS 0
+GG EK_FLOW_SCOPE tmr_voter__vote FALSE FALSE FALSE FALSE TRUE tmr_voter VISIBLE_PART
+GG EK_FLOW_SCOPE tmr_voter__count FALSE FALSE FALSE FALSE TRUE tmr_voter VISIBLE_PART
+GG EK_FLOW_SCOPE tmr_voter TRUE FALSE FALSE FALSE FALSE __standard
+GG EK_END_MARKER

@@ -1,0 +1,129 @@
+esphome:
+  name: s3
+  on_boot:
+    priority: 600
+    then:
+      - light.turn_on:
+          id: onboard_rgb
+          state: true
+          brightness: 30%
+          red: 100%
+          green: 0%
+          blue: 100%
+
+esp32:
+  board: esp32-s3-devkitc1-n16r8
+  framework:
+    type: esp-idf
+
+logger:
+  level: DEBUG
+
+api:
+  encryption:
+    key: "CUnsqu7I7FNJy0S9V1ZfmK25YP5LkdvO8nVuf/xzUmA="
+
+web_server:
+  port: 80
+  auth:
+    username: admin
+    password: "123qwe!@#"
+
+ota:
+  - platform: esphome
+
+
+wifi:
+  ssid: "TP-LINK_2040"
+  password: "tk123qwe"
+
+  ap:
+    ssid: "S3 Fallback Hotspot"
+    password: "QhEQlXTCpQGb"
+
+substitutions:
+  rgb_led_pin: GPIO48
+
+light:
+  - platform: esp32_rmt_led_strip
+    id: onboard_rgb
+    name: "Onboard RGB LED"
+    channel_colors: GRB
+    pin: ${rgb_led_pin}
+    num_leds: 1
+    rmt_symbols: 48
+    chipset: ws2812
+    # initial_state:
+    #   state: true
+    #   brightness: 30%
+    #   red: 0
+    #   green: 1
+    #   blue: 1
+    restore_mode: RESTORE_AND_ON
+    effects:
+      - strobe:
+          name: "Fast Blink"
+          colors:
+            - state: True
+              duration: 500ms
+            - state: False
+              duration: 500ms
+      - strobe:
+          name: "Slow Blink"
+          colors:
+            - state: True
+              duration: 1000ms
+            - state: False
+              duration: 1000ms
+      - pulse:
+          name: "Pulse"
+          transition_length: 1s
+          update_interval: 1s
+
+captive_portal:
+
+# IR receiver #
+
+globals:
+  - id: last_ir_text
+    type: std::string
+    initial_value: '""'
+
+remote_receiver:
+  id: ir_receiver
+  pin:
+    number: GPIO40
+    inverted: true
+    mode:
+      input: true
+      pullup: true
+  # dump: [nec, sony, rc5, rc6]
+  dump: all
+  idle: 30ms
+
+text_sensor:
+  - platform: template
+    name: "ESP32 IR Receiver Last IR Code"
+    id: ir_text_sensor
+    icon: "mdi:remote"
+    update_interval: never  # 仅在收到红外信号时更新
+
+# remote_receiver.on_nec:
+#   then:
+#     - lambda: |-
+#         char buf[64];
+#         sprintf(buf, "NEC | Addr: 0x%04X | Cmd: 0x%04X", x.address, x.command);
+#         id(last_ir_text) = buf;
+#         id(ir_text_sensor).publish_state(id(last_ir_text));
+#         ESP_LOGD("ir", "Received: %s", buf);
+# 
+# remote_receiver.on_raw:
+#   then:
+#     - lambda: |-
+#         std::string codes = "RAW: ";
+#         for (auto val : x) {
+#           codes += std::to_string(val) + " ";
+#         }
+#         id(last_ir_text) = codes;
+#         id(ir_text_sensor).publish_state(id(last_ir_text));
+#         ESP_LOGD("ir", "Received: %s", codes.c_str());

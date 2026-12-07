@@ -1,0 +1,45 @@
+=========================
+Summary of SPARK analysis
+=========================
+
+----------------------------------------------------------------------------------
+SPARK Analysis results        Total       Flow      Provers   Justified   Unproved
+----------------------------------------------------------------------------------
+Data Dependencies                 .          .            .           .          .
+Flow Dependencies                 .          .            .           .          .
+Initialization                    .          .            .           .          .
+Non-Aliasing                      .          .            .           .          .
+Run-time Checks                  13          .    13 (CVC5)           .          .
+Assertions                        4          .     4 (CVC5)           .          .
+Functional Contracts              3          .     3 (CVC5)           .          .
+LSP Verification                  .          .            .           .          .
+Termination                       5          5            .           .          .
+Concurrency                       .          .            .           .          .
+----------------------------------------------------------------------------------
+Total                            25    5 (20%)     20 (80%)           .          .
+
+
+max steps used for successful proof: 1
+
+============================
+Most difficult proved checks
+============================
+
+No check found with max time greater than 1 second
+
+========================
+Detailed analysis report
+========================
+
+Analyzed 3 units
+in unit array_stats, 4 subprograms and packages out of 4 analyzed
+  Array_Stats at array_stats.ads:4 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  Array_Stats.Max_Element at array_stats.ads:10 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (11 checks)
+  Array_Stats.Safe_Div at array_stats.ads:16 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (2 checks)
+  Array_Stats.Sum at array_stats.ads:21 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (5 checks)
+in unit sparkdemo, 0 subprograms and packages out of 1 analyzed
+  Sparkdemo at sparkdemo.adb:5 skipped; SPARK_Mode => Off
+in unit tmr_voter, 3 subprograms and packages out of 3 analyzed
+  TMR_Voter at tmr_voter.ads:3 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (0 checks)
+  TMR_Voter.Count at tmr_voter.ads:10 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
+  TMR_Voter.Vote at tmr_voter.ads:6 flow analyzed (0 errors, 0 checks, 0 warnings and 0 pragma Assume statements) and proved (1 checks)
