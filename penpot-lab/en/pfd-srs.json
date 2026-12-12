@@ -13,31 +13,31 @@
   "assumptions": [
     {
       "id": "ASM-001",
-      "description": "Display hardware provides 1600x1200 ARGB8888 at 60Hz minimum refresh"
+      "description": "Display hardware shall provide 1600x1200 ARGB8888 at 60Hz minimum refresh rate"
     },
     {
       "id": "ASM-002",
-      "description": "ADIRU provides pitch/roll/heading/airspeed/altitude at >= 50Hz with integrity flags"
+      "description": "ADIRU shall provide pitch, roll, heading, airspeed, altitude at >= 50Hz with integrity flags"
     },
     {
       "id": "ASM-003",
-      "description": "FCU provides mode selections and target values via ARINC 429/664"
+      "description": "FCU shall provide mode selections and target values via ARINC 429/664"
     },
     {
       "id": "ASM-004",
-      "description": "EICAS provides engine parameters at >= 10Hz"
+      "description": "EICAS shall provide engine parameters at >= 10Hz"
     },
     {
       "id": "ASM-005",
-      "description": "TCAS/TAWS provide alerts per DO-185/ED-140 and DO-161/ED-130"
+      "description": "TCAS/TAWS shall provide alerts per DO-185/ED-140 and DO-161/ED-130"
     },
     {
       "id": "ASM-006",
-      "description": "Ambient light sensor provides illuminance in lux at >= 1Hz"
+      "description": "Ambient light sensor shall provide illuminance in lux at >= 1Hz"
     },
     {
       "id": "ASM-007",
-      "description": "Underlying OS provides deterministic scheduling with <= 1ms jitter"
+      "description": "Underlying OS shall provide deterministic scheduling with <= 1ms jitter"
     }
   ],
   "constraints": [
@@ -79,7 +79,8 @@
       "title": "PFD Display Function",
       "description": "The PFD software shall continuously render the Primary Flight Display on the assigned display unit.",
       "rationale": "Loss of PFD displays results in loss of primary flight reference (FHA-PFD-01: Hazardous).",
-      "verification_criteria": "Display renders within 500ms of power-up. All mandatory elements present per ARINC 661 SVD.",
+      "verification_criteria": "The display shall render the first complete frame within 500ms of power-up stabilization. All mandatory PFD elements per ARINC 661 SVD shall be present and correctly positioned.",
+      "test_cases": ["TC-SRS-001", "TC-SRS-002"],
       "trace_fha": ["FHA-PFD-01"],
       "trace_ssa": ["SSA-PFD-001"],
       "derived": false
@@ -92,7 +93,8 @@
       "title": "Attitude Display",
       "description": "The PFD shall display aircraft attitude (pitch and roll) derived from ADIRU data.",
       "rationale": "Incorrect attitude display leads to spatial disorientation (FHA-PFD-01).",
-      "verification_criteria": "Pitch accuracy <= 0.1 deg. Roll accuracy <= 0.1 deg. Update rate >= 50Hz. Latency <= 50ms from ADIRU input.",
+      "verification_criteria": "Pitch accuracy shall not exceed 0.1 degrees. Roll accuracy shall not exceed 0.1 degrees. Update rate shall be at least 50Hz. Latency from ADIRU data valid to pixel change shall not exceed 50ms.",
+      "test_cases": ["TC-SRS-003", "TC-SRS-004"],
       "trace_fha": ["FHA-PFD-01"],
       "trace_ssa": ["SSA-PFD-002"],
       "derived": true
@@ -103,9 +105,10 @@
       "dal": "A",
       "type": "functional",
       "title": "Attitude Validity Monitoring",
-      "description": "The PFD shall monitor ADIRU validity flags and declare attitude data invalid when flags indicate failure.",
+      "description": "The PFD shall monitor ADIRU validity flags and shall declare attitude data invalid when flags indicate failure.",
       "rationale": "Displaying invalid attitude data is misleading (FHA-PFD-01).",
-      "verification_criteria": "Invalid data detected within 200ms of flag change. ATT FAIL annunciation displayed. Attitude display removed or flagged per ARINC 661.",
+      "verification_criteria": "Invalid data shall be detected within 200ms of flag change. ATT FAIL annunciation shall be displayed. Attitude display shall be removed or flagged per ARINC 661.",
+      "test_cases": ["TC-SRS-005", "TC-SRS-006"],
       "trace_fha": ["FHA-PFD-01"],
       "trace_ssa": ["SSA-PFD-003"],
       "derived": true
@@ -116,9 +119,10 @@
       "dal": "A",
       "type": "functional",
       "title": "Unusual Attitude Protection",
-      "description": "When pitch exceeds +/-30 deg or roll exceeds +/-60 deg, the PFD shall modify attitude display to enhance recovery recognition.",
+      "description": "When pitch exceeds +/-30 degrees or roll exceeds +/-60 degrees, the PFD shall modify attitude display to enhance recovery recognition.",
       "rationale": "Unusual attitudes require enhanced visual cues for recovery (FHA-PFD-01).",
-      "verification_criteria": "Protection activates within 100ms of threshold crossing. Sky/ground saturation reduced. Aircraft symbol enlarged. No false activation in normal envelope.",
+      "verification_criteria": "Protection shall activate within 100ms of threshold crossing. Sky/ground saturation shall be reduced by 50%. Aircraft symbol shall be enlarged by 20%. No false activation shall occur within normal flight envelope (pitch < 25 deg, roll < 55 deg).",
+      "test_cases": ["TC-SRS-007", "TC-SRS-008"],
       "trace_fha": ["FHA-PFD-01"],
       "trace_ssa": ["SSA-PFD-004"],
       "derived": true
@@ -129,9 +133,10 @@
       "dal": "A",
       "type": "functional",
       "title": "Airspeed Display",
-      "description": "The PFD shall display indicated airspeed, Mach, and speed trend from ADIRU/FMC data.",
+      "description": "The PFD shall display indicated airspeed, Mach number, and speed trend derived from ADIRU and FMC data.",
       "rationale": "Incorrect airspeed leads to stall or overspeed (FHA-PFD-02: Hazardous).",
-      "verification_criteria": "IAS accuracy <= 1 kt. Mach accuracy <= 0.01. Trend vector updates at >= 10Hz. Color bands correspond to current configuration per FMC.",
+      "verification_criteria": "IAS accuracy shall not exceed 1 kt. Mach accuracy shall not exceed 0.01. Trend vector shall update at >= 10Hz. Color bands shall correspond to current configuration per FMC data.",
+      "test_cases": ["TC-SRS-009", "TC-SRS-010"],
       "trace_fha": ["FHA-PFD-02"],
       "trace_ssa": ["SSA-PFD-005"],
       "derived": true
@@ -142,9 +147,10 @@
       "dal": "A",
       "type": "functional",
       "title": "Speed Limit Indications",
-      "description": "The PFD shall display V-speed markers (V1, VR, V2, Vref, Vls, Vfe, Vle) and color-coded speed bands (red/amber/green/white) per current aircraft configuration and weight.",
+      "description": "The PFD shall display V-speed markers (V1, VR, V2, Vref, Vls, Vfe, Vle) and color-coded speed bands (red upper, amber upper, white, green, amber lower, red lower) per current aircraft configuration and weight.",
       "rationale": "Exceeding structural or aerodynamic limits is hazardous (FHA-PFD-02).",
-      "verification_criteria": "All V-speeds displayed per FMC data. Band boundaries update within 200ms of configuration/weight change. PLI indicated when approaching stall.",
+      "verification_criteria": "All applicable V-speeds shall be displayed per FMC data. Band boundaries shall update within 200ms of configuration or weight change. PLI shall be indicated when IAS is within 5 kt of stall speed.",
+      "test_cases": ["TC-SRS-011", "TC-SRS-012"],
       "trace_fha": ["FHA-PFD-02"],
       "trace_ssa": ["SSA-PFD-006"],
       "derived": true
@@ -157,7 +163,8 @@
       "title": "Altitude Display",
       "description": "The PFD shall display barometric altitude, radio altitude, selected altitude, and vertical speed.",
       "rationale": "Incorrect altitude leads to CFIT or separation loss (FHA-PFD-03: Hazardous).",
-      "verification_criteria": "Baro altitude accuracy <= 20 ft. Radio altitude accuracy <= 2 ft (<500ft). Selected altitude captured from FCU. VS accuracy <= 100 fpm.",
+      "verification_criteria": "Barometric altitude accuracy shall not exceed 20 ft. Radio altitude accuracy shall not exceed 2 ft below 500 ft. Selected altitude shall be captured from FCU within 100ms. Vertical speed accuracy shall not exceed 100 fpm.",
+      "test_cases": ["TC-SRS-013", "TC-SRS-014"],
       "trace_fha": ["FHA-PFD-03"],
       "trace_ssa": ["SSA-PFD-007"],
       "derived": true
@@ -168,9 +175,10 @@
       "dal": "A",
       "type": "functional",
       "title": "Altitude Alerting",
-      "description": "The PFD shall generate altitude alerts per CS-25.1322: deviation > 900ft from selected, deviation > 300ft with VS toward deviation, approach to DH/MDA.",
+      "description": "The PFD shall generate altitude alerts per CS-25.1322: deviation > 900ft from selected altitude, deviation > 300ft with vertical speed toward deviation, approach to DH/MDA.",
       "rationale": "Failure to alert on altitude deviation is hazardous (FHA-PFD-03).",
-      "verification_criteria": "Alerts triggered at defined thresholds. Visual indication <= 500ms. Aural \"ALTITUDE\" for deviation > 300ft with VS toward deviation. \"MINIMUMS\" at DH-100ft. \"DECIDE\" at DH crossing without visual.",
+      "verification_criteria": "Alerts shall trigger at defined thresholds. Visual indication shall appear within 500ms. Aural \"ALTITUDE\" shall sound for deviation > 300ft with VS toward deviation. \"MINIMUMS\" aural shall sound at DH-100ft. \"DECIDE\" aural shall sound at DH crossing without visual reference.",
+      "test_cases": ["TC-SRS-015", "TC-SRS-016"],
       "trace_fha": ["FHA-PFD-03"],
       "trace_ssa": ["SSA-PFD-008"],
       "derived": true
@@ -183,7 +191,8 @@
       "title": "Heading Display",
       "description": "The PFD shall display magnetic heading, true heading, selected heading, and navigation source deviation.",
       "rationale": "Incorrect heading leads to navigation errors (FHA-PFD-04: Major).",
-      "verification_criteria": "Heading accuracy <= 1 deg. Selected heading from FCU. HCDI deviation per ILS/VOR source.",
+      "verification_criteria": "Heading accuracy shall not exceed 1 degree. Selected heading shall be captured from FCU within 100ms. HCDI deviation shall correspond to ILS/VOR source per ARINC 429 labels.",
+      "test_cases": ["TC-SRS-017", "TC-SRS-018"],
       "trace_fha": ["FHA-PFD-04"],
       "trace_ssa": ["SSA-PFD-009"],
       "derived": true
@@ -196,7 +205,8 @@
       "title": "Flight Mode Annunciation",
       "description": "The PFD shall display active, armed, and capture lateral, vertical, thrust, approach, and landing modes from AFDS.",
       "rationale": "Mode confusion leads to inappropriate control inputs (FHA-PFD-05: Hazardous).",
-      "verification_criteria": "All 5 mode columns displayed. Mode transitions: armed->capture<=500ms, capture->active<=1s. Color coding: green=active, white=armed, cyan=capture, amber=degraded, red=failed. Total transition <= 1.5s.",
+      "verification_criteria": "All 5 mode columns shall be displayed. Mode transitions: armed->capture <= 500ms, capture->active <= 1s. Color coding: green=active, white=armed, cyan=capture, amber=degraded, red=failed. Total transition duration shall not exceed 1.5s.",
+      "test_cases": ["TC-SRS-019", "TC-SRS-020"],
       "trace_fha": ["FHA-PFD-05"],
       "trace_ssa": ["SSA-PFD-010"],
       "derived": true
@@ -209,7 +219,8 @@
       "title": "Navigation Display Function",
       "description": "The PFD software shall provide Navigation Display modes: ROSE NAV, ROSE VOR, ROSE ILS, PLAN, MAP.",
       "rationale": "Loss of ND reduces situational awareness (FHA-PFD-04: Major).",
-      "verification_criteria": "Mode selection via DCP. Each mode displays correct layers per visibility rules. Range scales: 10/20/40/80/160/320/640 NM.",
+      "verification_criteria": "Mode selection via DCP shall change ND mode within 100ms. Each mode shall display correct layers per visibility rules. Range scales shall be selectable: 10, 20, 40, 80, 160, 320, 640 NM.",
+      "test_cases": ["TC-SRS-021", "TC-SRS-022"],
       "trace_fha": ["FHA-PFD-04"],
       "trace_ssa": ["SSA-PFD-011"],
       "derived": false
@@ -222,7 +233,8 @@
       "title": "ND Symbol Display",
       "description": "The ND shall display ownship, waypoints, navaids, airports, runways, TCAS targets, terrain, and weather per ARINC 661 symbol definitions.",
       "rationale": "Missing or incorrect symbols reduce navigation safety (FHA-PFD-04).",
-      "verification_criteria": "All symbols rendered per ARINC 661 SVD. Ownship 24x24px. Waypoint 16x16px. TCAS TA/RA distinct symbols. Terrain red/amber per altitude.",
+      "verification_criteria": "All symbols shall be rendered per ARINC 661 SVD. Ownship symbol: 24x24px. Waypoint: 16x16px. TCAS TA/RA distinct symbols. Terrain red/amber per altitude threshold. Weather four-level color coding.",
+      "test_cases": ["TC-SRS-023", "TC-SRS-024"],
       "trace_fha": ["FHA-PFD-04"],
       "trace_ssa": ["SSA-PFD-012"],
       "derived": true
@@ -235,7 +247,8 @@
       "title": "TCAS RA Priority Preemption",
       "description": "Upon TCAS RA, the ND shall automatically switch to ROSE NAV 10NM and display RA target with vertical speed guidance.",
       "rationale": "TCAS RA requires immediate pilot response (FHA-PFD-06: Hazardous).",
-      "verification_criteria": "Mode switch <= 200ms. RA target displayed with vertical arrow. VS tape shows red no-fly arc. Aural annunciation synchronized.",
+      "verification_criteria": "Mode switch shall complete within 200ms of RA reception. RA target shall be displayed with vertical arrow. VS tape shall show red no-fly arc. Aural annunciation shall be synchronized.",
+      "test_cases": ["TC-SRS-025", "TC-SRS-026"],
       "trace_fha": ["FHA-PFD-06"],
       "trace_ssa": ["SSA-PFD-013"],
       "derived": true
@@ -248,7 +261,8 @@
       "title": "EICAS Engine Display",
       "description": "The PFD shall display N1, N2, EGT, fuel flow, oil pressure/temperature/quantity, and vibration for each engine.",
       "rationale": "Loss of engine parameters delays failure recognition (FHA-PFD-07: Major).",
-      "verification_criteria": "All parameters updated at >= 10Hz. N1/EGT circular gauges with redline/amber/green arcs. Trend vectors shown when rate exceeds threshold.",
+      "verification_criteria": "All parameters shall update at >= 10Hz. N1/EGT circular gauges shall have redline/amber/green arcs per engine type. Trend vectors shall be displayed when rate exceeds threshold (N1>0.5%/30s, EGT>10degC/30s, FF>100pph/30s).",
+      "test_cases": ["TC-SRS-027", "TC-SRS-028"],
       "trace_fha": ["FHA-PFD-07"],
       "trace_ssa": ["SSA-PFD-014"],
       "derived": true
@@ -261,7 +275,8 @@
       "title": "Alert Display and Prioritization",
       "description": "The PFD shall display warnings (red), cautions (amber), advisories (white), and status (green) per priority: warning > caution > advisory > status.",
       "rationale": "Incorrect alert prioritization delays critical response (FHA-PFD-08: Hazardous).",
-      "verification_criteria": "Max 11 messages displayed. Warning: red flash 2Hz + master warning + aural. Caution: amber flash + master caution + chime. Advisory: white steady. Status: green steady. MASTER buttons acknowledge.",
+      "verification_criteria": "Maximum 11 messages shall be displayed simultaneously. Warning: red flash 2Hz + master warning + aural. Caution: amber flash + master caution + chime. Advisory: white steady. Status: green steady. MASTER buttons shall acknowledge.",
+      "test_cases": ["TC-SRS-029", "TC-SRS-030"],
       "trace_fha": ["FHA-PFD-08"],
       "trace_ssa": ["SSA-PFD-015"],
       "derived": true
@@ -274,7 +289,8 @@
       "title": "Stall Warning Display",
       "description": "Upon stall warning trigger (AOA > threshold or PLI contact), the PFD shall display full-screen red flash, STALL modal, and thrust command.",
       "rationale": "Stall requires immediate recognition and recovery (FHA-PFD-09: Hazardous).",
-      "verification_criteria": "Display activates <= 200ms from trigger. Red border flash 2Hz. Modal with \"STALL\", \"PUSH FORWARD\", \"THRUST MAX\". Stick shaker and aural synchronized.",
+      "verification_criteria": "Display shall activate within 200ms of trigger. Red border shall flash at 2Hz. Modal shall display \"STALL\", \"PUSH FORWARD\", \"THRUST MAX\". Stick shaker and aural \"STALL STALL\" shall be synchronized within 50ms.",
+      "test_cases": ["TC-SRS-031", "TC-SRS-032"],
       "trace_fha": ["FHA-PFD-09"],
       "trace_ssa": ["SSA-PFD-016"],
       "derived": true
@@ -287,7 +303,8 @@
       "title": "TAWS Display",
       "description": "The PFD shall display terrain caution (amber fill + TERRAIN) and warning (red fill + TERRAIN + PULL UP) with corresponding aural.",
       "rationale": "CFIT prevention requires terrain awareness (FHA-PFD-10: Hazardous).",
-      "verification_criteria": "Caution: terrain > AC+1000ft. Warning: terrain > AC+2000ft. Aural: \"TERRAIN TERRAIN\" / \"PULL UP PULL UP\". Display latency <= 200ms.",
+      "verification_criteria": "Caution: terrain altitude > aircraft altitude + 1000ft. Warning: terrain altitude > aircraft altitude + 2000ft. Aural: \"TERRAIN TERRAIN\" / \"PULL UP PULL UP\". Display latency <= 200ms.",
+      "test_cases": ["TC-SRS-033", "TC-SRS-034"],
       "trace_fha": ["FHA-PFD-10"],
       "trace_ssa": ["SSA-PFD-017"],
       "derived": true
@@ -300,7 +317,8 @@
       "title": "Windshear Display",
       "description": "The PFD shall display windshear caution (amber WINDSHEAR AHEAD) and warning (red WINDSHEAR + TO/GA) with aural.",
       "rationale": "Windshear encounter requires immediate action (FHA-PFD-11: Hazardous).",
-      "verification_criteria": "Caution: predictive detection. Warning: reactive detection. Aural synchronized. TO/GA prompt displayed with warning.",
+      "verification_criteria": "Caution: predictive detection. Warning: reactive detection. Aural synchronized with visual. TO/GA prompt displayed with warning. Aural: \"WINDSHEAR WINDSHEAR WINDSHEAR\".",
+      "test_cases": ["TC-SRS-035", "TC-SRS-036"],
       "trace_fha": ["FHA-PFD-11"],
       "trace_ssa": ["SSA-PFD-018"],
       "derived": true
@@ -313,7 +331,8 @@
       "title": "ADIRU Interface",
       "description": "The PFD shall receive attitude, airspeed, altitude, heading from ADIRU via ARINC 429/664 at >= 50Hz with validity flags.",
       "rationale": "ADIRU is primary source for flight parameters.",
-      "verification_criteria": "Data received and parsed within 10ms of bus arrival. Invalid flag handled per SRS-PFD-003.",
+      "verification_criteria": "Data shall be received and parsed within 10ms of bus arrival. Invalid flag shall be handled per SRS-PFD-003. Data age shall not exceed 40ms.",
+      "test_cases": ["TC-SRS-037", "TC-SRS-038"],
       "trace_fha": ["FHA-PFD-01", "FHA-PFD-02", "FHA-PFD-03"],
       "trace_ssa": ["SSA-PFD-019"],
       "derived": false
@@ -326,7 +345,8 @@
       "title": "FCU Interface",
       "description": "The PFD shall receive mode selections, targets (SPD, HDG, ALT, VS) from FCU via ARINC 429/664.",
       "rationale": "FCU is pilot interface for autoflight targets.",
-      "verification_criteria": "Target values displayed <= 100ms from FCU input. Mode changes reflected in FMA.",
+      "verification_criteria": "Target values shall be displayed within 100ms of FCU input. Mode changes shall be reflected in FMA within 100ms. Target values shall be echoed back to FCU for display confirmation.",
+      "test_cases": ["TC-SRS-039", "TC-SRS-040"],
       "trace_fha": ["FHA-PFD-05"],
       "trace_ssa": ["SSA-PFD-020"],
       "derived": false
@@ -339,7 +359,8 @@
       "title": "FMC Interface",
       "description": "The PFD shall receive V-speeds, flight plan, performance data from FMC via ARINC 429/664.",
       "rationale": "FMC provides speed bands and navigation data.",
-      "verification_criteria": "V-speed updates <= 200ms. Flight plan waypoints displayed on ND.",
+      "verification_criteria": "V-speed updates shall be processed within 200ms of FMC transmission. Flight plan waypoints shall be displayed on ND within 500ms. Performance data shall be validated before use.",
+      "test_cases": ["TC-SRS-041", "TC-SRS-042"],
       "trace_fha": ["FHA-PFD-02", "FHA-PFD-04"],
       "trace_ssa": ["SSA-PFD-021"],
       "derived": false
@@ -352,7 +373,8 @@
       "title": "EICAS Interface",
       "description": "The PFD shall receive engine parameters from EICAS via ARINC 429/664 at >= 10Hz.",
       "rationale": "Engine parameters displayed on PFD.",
-      "verification_criteria": "All engine parameters updated per EICAS rate. Redline exceedance flagged.",
+      "verification_criteria": "All engine parameters shall update per EICAS rate. Redline exceedance shall be flagged within 100ms. Data validity flags shall be checked.",
+      "test_cases": ["TC-SRS-043", "TC-SRS-044"],
       "trace_fha": ["FHA-PFD-07"],
       "trace_ssa": ["SSA-PFD-022"],
       "derived": false
@@ -365,7 +387,8 @@
       "title": "TCAS/TAWS Interface",
       "description": "The PFD shall receive TCAS TA/RA and TAWS alerts via ARINC 429/664.",
       "rationale": "Survival alerts require dedicated interfaces.",
-      "verification_criteria": "RA triggers ND preemption per SRS-PFD-013. TAWS triggers display per SRS-PFD-017. Latency <= 100ms.",
+      "verification_criteria": "RA shall trigger ND preemption per SRS-PFD-013. TAWS shall trigger display per SRS-PFD-017. Latency from bus to alert processing shall not exceed 100ms.",
+      "test_cases": ["TC-SRS-045", "TC-SRS-046"],
       "trace_fha": ["FHA-PFD-06", "FHA-PFD-10"],
       "trace_ssa": ["SSA-PFD-023"],
       "derived": false
@@ -378,7 +401,8 @@
       "title": "Display Hardware Interface",
       "description": "The PFD shall drive display via ARINC 661 server at 60Hz with ARGB8888 format.",
       "rationale": "Display interface must meet hardware timing.",
-      "verification_criteria": "Frame delivered <= 16.67ms. VSYNC synchronized. No tearing. Brightness control 0.3-1000 cd/m².",
+      "verification_criteria": "Frame shall be delivered within 16.67ms. VSYNC synchronization shall be maintained. No tearing shall be visible. Brightness control range: 0.3 to 1000 cd/m².",
+      "test_cases": ["TC-SRS-047", "TC-SRS-048"],
       "trace_fha": ["FHA-PFD-01"],
       "trace_ssa": ["SSA-PFD-024"],
       "derived": false
@@ -391,7 +415,8 @@
       "title": "DCP Interface",
       "description": "The PFD shall receive DCP inputs: range knob, mode buttons, cursor trackball, brightness/contrast/color-temp controls.",
       "rationale": "DCP is pilot control interface for display.",
-      "verification_criteria": "Cursor latency <= 20ms. Range change <= 100ms. Mode button cycle <= 200ms. Brightness change immediate.",
+      "verification_criteria": "Cursor latency shall not exceed 20ms. Range change shall complete within 100ms. Mode button cycle shall complete within 200ms. Brightness change shall be immediate.",
+      "test_cases": ["TC-SRS-049", "TC-SRS-050"],
       "trace_fha": ["FHA-PFD-05"],
       "trace_ssa": ["SSA-PFD-025"],
       "derived": false
@@ -404,7 +429,8 @@
       "title": "Display Mode Management",
       "description": "The PFD shall support Day, Night, Twilight modes with automatic transition based on ambient light sensor.",
       "rationale": "Visibility in all lighting conditions (FHA-PFD-12: Major).",
-      "verification_criteria": "Auto transition per defined lux thresholds. Manual override locks 30s. Brightness change 500ms ease. Color temp 2s linear.",
+      "verification_criteria": "Auto transition shall occur at defined lux thresholds with 10% hysteresis. Manual override shall lock for 30 seconds. Brightness transition: 500ms ease. Color temperature transition: 2s linear.",
+      "test_cases": ["TC-SRS-051", "TC-SRS-052"],
       "trace_fha": ["FHA-PFD-12"],
       "trace_ssa": ["SSA-PFD-026"],
       "derived": true
@@ -417,7 +443,8 @@
       "title": "Color Vision Deficiency Mode",
       "description": "The PFD shall provide alternative color mappings for protan/deutan (red->dark red+hatch, green->teal+dots), tritan (cyan->blue-violet+dashed), and achromatopsia (amber->orange+bold).",
       "rationale": "Colorblind pilots must distinguish alerts (FHA-PFD-12).",
-      "verification_criteria": "Mode activated via DCP long-press. Persisted in NVRAM. Simulation filter verification: identification accuracy >= 95%.",
+      "verification_criteria": "Mode shall be activated via DCP long-press (5s). Configuration shall persist in NVRAM across power cycles. Simulation filter verification: identification accuracy >= 95%.",
+      "test_cases": ["TC-SRS-053", "TC-SRS-054"],
       "trace_fha": ["FHA-PFD-12"],
       "trace_ssa": ["SSA-PFD-027"],
       "derived": true
@@ -430,7 +457,8 @@
       "title": "High Contrast Mode",
       "description": "The PFD shall provide high contrast mode (white->#FFFFFF, black->#000000, saturation +20%, borders +1px) triggered when ambient < 0.5 lux in night mode.",
       "rationale": "Low ambient light requires enhanced contrast (FHA-PFD-12).",
-      "verification_criteria": "Trigger automatic. Manual override available. Contrast ratio >= 15:1.",
+      "verification_criteria": "Trigger shall be automatic. Manual override shall be available. Contrast ratio shall be >= 15:1.",
+      "test_cases": ["TC-SRS-055", "TC-SRS-056"],
       "trace_fha": ["FHA-PFD-12"],
       "trace_ssa": ["SSA-PFD-028"],
       "derived": true
@@ -443,7 +471,8 @@
       "title": "End-to-End Latency",
       "description": "The PFD shall update display within 100ms of any safety-critical sensor input change.",
       "rationale": "Excessive latency degrades pilot control (FHA-PFD-01 through FHA-PFD-11).",
-      "verification_criteria": "Measured with high-speed camera: sensor input to pixel change <= 100ms for attitude, airspeed, altitude, alerts.",
+      "verification_criteria": "Measured with high-speed camera: sensor input to pixel change <= 100ms for attitude, airspeed, altitude, alerts. Worst-case latency distribution: mean <= 60ms, P99 <= 90ms.",
+      "test_cases": ["TC-SRS-057", "TC-SRS-058"],
       "trace_fha": ["FHA-PFD-01", "FHA-PFD-02", "FHA-PFD-03", "FHA-PFD-05", "FHA-PFD-06", "FHA-PFD-09", "FHA-PFD-10", "FHA-PFD-11"],
       "trace_ssa": ["SSA-PFD-029"],
       "derived": false
@@ -456,7 +485,8 @@
       "title": "Display Refresh Determinism",
       "description": "The PFD shall render frames at 60Hz synchronized to VSYNC with <= 1 frame jitter.",
       "rationale": "Jitter causes visual artifacts and increased pilot workload.",
-      "verification_criteria": "Frame timestamps logged over 1 hour. Max frame interval <= 18ms. No missed frames.",
+      "verification_criteria": "Frame timestamps logged over 1 hour. Max frame interval <= 18ms. No missed frames. Jitter (max-min) <= 16.67ms.",
+      "test_cases": ["TC-SRS-059", "TC-SRS-060"],
       "trace_fha": ["FHA-PFD-01"],
       "trace_ssa": ["SSA-PFD-030"],
       "derived": false
@@ -469,7 +499,8 @@
       "title": "Built-In Test",
       "description": "The PFD shall perform Power-Up BIT (PBIT) and Continuous BIT (CBIT) with failure reporting to crew and maintenance.",
       "rationale": "Undetected display failures are hazardous (FHA-PFD-01).",
-      "verification_criteria": "PBIT completes <= 30s. CBIT detects: display memory errors, symbol rendering errors, interface communication loss, timing overruns. Failures reported via EICAS and maintenance bus.",
+      "verification_criteria": "PBIT shall complete within 30s. CBIT shall detect: display memory errors, symbol rendering errors, interface communication loss, timing overruns. Failures shall be reported via EICAS and maintenance bus within 1s.",
+      "test_cases": ["TC-SRS-061", "TC-SRS-062"],
       "trace_fha": ["FHA-PFD-01"],
       "trace_ssa": ["SSA-PFD-031"],
       "derived": false
@@ -482,7 +513,8 @@
       "title": "Graceful Degradation",
       "description": "Upon single ADIRU loss, single bus loss, or single display channel loss, the PFD shall continue operating with reduced functionality and annunciate degradation.",
       "rationale": "Single failures shall not cause total PFD loss (FHA-PFD-01).",
-      "verification_criteria": "Single ADIRU loss: attitude from remaining ADIRU, amber DEGRADED. Single bus: data from alternate bus. Display channel loss: PFD/ND reversion. All within 1s.",
+      "verification_criteria": "Single ADIRU loss: attitude from remaining ADIRU, amber DEGRADED advisory. Single bus: data from alternate bus. Display channel loss: PFD/ND reversion. All transitions within 1s. DEGRADED advisory shall be displayed.",
+      "test_cases": ["TC-SRS-063", "TC-SRS-064"],
       "trace_fha": ["FHA-PFD-01"],
       "trace_ssa": ["SSA-PFD-032"],
       "derived": false
@@ -499,27 +531,43 @@
       "FHA-PFD-07": ["SRS-PFD-014", "SRS-PFD-022", "SRS-PFD-029"],
       "FHA-PFD-08": ["SRS-PFD-015", "SRS-PFD-029"],
       "FHA-PFD-09": ["SRS-PFD-016", "SRS-PFD-029"],
-      "FHA-PFD-10": ["SRS-PFD-017", "SRS-PFD-023", "SRS-PFD-029"],
+      "FHA-PFD-10": ["SRS-PFD-017", "SRS-PFD-029"],
       "FHA-PFD-11": ["SRS-PFD-018", "SRS-PFD-029"],
-      "FHA-PFD-12": ["SRS-PFD-026", "SRS-PFD-027", "SRS-PFD-028"]
+      "FHA-PFD-12": ["SRS-PFD-024", "SRS-PFD-026", "SRS-PFD-027", "SRS-PFD-028"]
     },
     "srs_to_test": {
-      "SRS-PFD-002": ["TC-ADI-001"],
-      "SRS-PFD-003": ["TC-ADI-002"],
-      "SRS-PFD-004": ["TC-ADI-003"],
-      "SRS-PFD-005": ["TC-ASP-001"],
-      "SRS-PFD-006": ["TC-ASP-002"],
-      "SRS-PFD-007": ["TC-ALT-001"],
-      "SRS-PFD-008": ["TC-ALT-002"],
-      "SRS-PFD-010": ["TC-FMA-001"],
-      "SRS-PFD-012": ["TC-ND-001"],
-      "SRS-PFD-013": ["TC-ND-002"],
-      "SRS-PFD-015": ["TC-ALERT-001"],
-      "SRS-PFD-016": ["TC-ALERT-002"],
-      "SRS-PFD-017": ["TC-ALERT-003"],
-      "SRS-PFD-018": ["TC-ALERT-004"],
-      "SRS-PFD-029": ["TC-LAT-001"],
-      "SRS-PFD-030": ["TC-LAT-002"]
+      "SRS-PFD-001": ["TC-SRS-001", "TC-SRS-002"],
+      "SRS-PFD-002": ["TC-SRS-003", "TC-SRS-004"],
+      "SRS-PFD-003": ["TC-SRS-005", "TC-SRS-006"],
+      "SRS-PFD-004": ["TC-SRS-007", "TC-SRS-008"],
+      "SRS-PFD-005": ["TC-SRS-009", "TC-SRS-010"],
+      "SRS-PFD-006": ["TC-SRS-011", "TC-SRS-012"],
+      "SRS-PFD-007": ["TC-SRS-013", "TC-SRS-014"],
+      "SRS-PFD-008": ["TC-SRS-015", "TC-SRS-016"],
+      "SRS-PFD-009": ["TC-SRS-017", "TC-SRS-018"],
+      "SRS-PFD-010": ["TC-SRS-019", "TC-SRS-020"],
+      "SRS-PFD-011": ["TC-SRS-021", "TC-SRS-022"],
+      "SRS-PFD-012": ["TC-SRS-023", "TC-SRS-024"],
+      "SRS-PFD-013": ["TC-SRS-025", "TC-SRS-026"],
+      "SRS-PFD-014": ["TC-SRS-027", "TC-SRS-028"],
+      "SRS-PFD-015": ["TC-SRS-029", "TC-SRS-030"],
+      "SRS-PFD-016": ["TC-SRS-031", "TC-SRS-032"],
+      "SRS-PFD-017": ["TC-SRS-033", "TC-SRS-034"],
+      "SRS-PFD-018": ["TC-SRS-035", "TC-SRS-036"],
+      "SRS-PFD-019": ["TC-SRS-037", "TC-SRS-038"],
+      "SRS-PFD-020": ["TC-SRS-039", "TC-SRS-040"],
+      "SRS-PFD-021": ["TC-SRS-041", "TC-SRS-042"],
+      "SRS-PFD-022": ["TC-SRS-043", "TC-SRS-044"],
+      "SRS-PFD-023": ["TC-SRS-045", "TC-SRS-046"],
+      "SRS-PFD-024": ["TC-SRS-047", "TC-SRS-048"],
+      "SRS-PFD-025": ["TC-SRS-049", "TC-SRS-050"],
+      "SRS-PFD-026": ["TC-SRS-051", "TC-SRS-052"],
+      "SRS-PFD-027": ["TC-SRS-053", "TC-SRS-054"],
+      "SRS-PFD-028": ["TC-SRS-055", "TC-SRS-056"],
+      "SRS-PFD-029": ["TC-SRS-057", "TC-SRS-058"],
+      "SRS-PFD-030": ["TC-SRS-059", "TC-SRS-060"],
+      "SRS-PFD-031": ["TC-SRS-061", "TC-SRS-062"],
+      "SRS-PFD-032": ["TC-SRS-063", "TC-SRS-064"]
     }
   }
 }
