@@ -1,0 +1,209 @@
+{
+  "document": {
+    "id": "PFD-SAD-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "PFD Primary Flight Display System Architecture Design",
+    "dal": "A",
+    "standard": "ARP4754A / DO-178C / DO-254 / ARINC 653 / ARINC 661",
+    "related_srd": "PFD-SRD-2024-001",
+    "related_srs": "PFD-SRS-2024-001",
+    "related_llr": "PFD-LLR-2024-001"
+  },
+  "architecture_overview": {
+    "style": "Partitioned, time-triggered, ARINC 653 spatial/temporal partitioning",
+    "platform": "Multi-core ARM (e.g., i.MX8 / LS1046A) with DAL A RTOS (VxWorks 653 / LynxOS-178)",
+    "partitions": 8,
+    "major_frame": "16.67ms (60Hz)",
+    "minor_frames": 4,
+    "memory_architecture": "Physical memory partitioned per ARINC 653: Code 16MB, RO Data 16MB, RW Data 16MB, Stack 1MB/partition, Framebuffer 16MB double-buffered, Shared 16MB, NVRAM 64KB",
+    "communication": "ARINC 653 ports (sampling/queuing) for inter-partition, ARINC 429/664 for external, ARINC 661 for display"
+  },
+  "partition_allocation": [
+    {
+      "name": "Display Management",
+      "dal": "A",
+      "identifier": 1,
+      "budget_ms": 6,
+      "frequency": "60Hz",
+      "components": ["ARINC 661 Server", "Symbol Rendering", "Frame Composition", "VSYNC Sync", "Brightness/Color Control", "Color Vision Modes"],
+      "memory_mb": {"code": 4, "ro_data": 8, "rw_data": 4, "stack": 1},
+      "interfaces": ["ARINC 661 Server API (display)", "Sampling Ports (all partitions -> symbols)", "Queuing Port (DCP -> brightness/color)", "Discrete (Master Warn/Caut)"]
+    },
+    {
+      "name": "Flight Data Processing",
+      "dal": "A",
+      "identifier": 2,
+      "budget_ms": 4,
+      "frequency": "50Hz",
+      "components": ["ADIRU Interface", "Attitude Computation", "Airspeed Computation", "Altitude Computation", "Heading Computation", "Validity Monitoring", "Unusual Attitude Protection"],
+      "memory_mb": {"code": 6, "ro_data": 4, "rw_data": 4, "stack": 1},
+      "interfaces": ["Sampling Ports (ADIRU demux -> attitude/airspeed/altitude/heading)", "Queuing Port (FMC -> V-speeds/flight phase)", "Sampling Port (-> Display: attitude/airspeed/altitude/heading PDUs)"]
+    },
+    {
+      "name": "Navigation Display",
+      "dal": "A",
+      "identifier": 3,
+      "budget_ms": 3,
+      "frequency": "30Hz",
+      "components": ["ND Mode Manager", "Layer Manager", "Symbol Manager", "Map Projection", "TCAS/TAWS Overlay", "Cursor Interaction"],
+      "memory_mb": {"code": 8, "ro_data": 6, "rw_data": 4, "stack": 1},
+      "interfaces": ["Sampling Port (Attitude -> heading)", "Sampling Port (FMC -> flight plan)", "Sampling Port (TCAS/TAWS -> threats)", "Queuing Port (DCP -> mode/range/cursor)", "Sampling Port (-> Display: ND PDU)"]
+    },
+    {
+      "name": "Engine Indication",
+      "dal": "B",
+      "identifier": 4,
+      "budget_ms": 1,
+      "frequency": "10Hz",
+      "components": ["EICAS Interface", "Engine Parameter Processing", "Trend Computation", "Limit Monitoring", "Thrust Mode"],
+      "memory_mb": {"code": 4, "ro_data": 2, "rw_data": 2, "stack": 1},
+      "interfaces": ["Sampling Port (EICAS demux -> engine params)", "Sampling Port (-> Display: EICAS PDU)"]
+    },
+    {
+      "name": "Alerting System",
+      "dal": "A",
+      "identifier": 5,
+      "budget_ms": 1,
+      "frequency": "60Hz",
+      "components": ["Alert Manager", "Priority Arbiter", "Aural Interface", "Visual Annunciation", "BIT Manager", "Master Lights"],
+      "memory_mb": {"code": 4, "ro_data": 2, "rw_data": 2, "stack": 1},
+      "interfaces": ["Queuing Port (All partitions -> alerts)", "Sampling Port (TCAS/TAWS -> threats)", "Discrete Output (Master Warn/Caut, Stick Shaker)", "ARINC 429 Tx (Aural label 350)", "Queuing Port (-> Display: Alert PDU)"]
+    },
+    {
+      "name": "Mode Management",
+      "dal": "A",
+      "identifier": 6,
+      "budget_ms": 1,
+      "frequency": "20Hz",
+      "components": ["FCU Interface", "FMA Processor", "AFDS Mode Logic", "Reversion Logic", "Display Mode State Machine"],
+      "memory_mb": {"code": 4, "ro_data": 2, "rw_data": 2, "stack": 1},
+      "interfaces": ["Sampling Port (FCU demux -> targets/modes)", "Sampling Port (AFDS -> mode status)", "Queuing Port (DCP -> mode buttons)", "Sampling Port (-> Display: FMA PDU)", "Discrete (Reversion Ctrl+Shift+R)"]
+    },
+    {
+      "name": "Display Control",
+      "dal": "B",
+      "identifier": 7,
+      "budget_ms": 0.5,
+      "frequency": "10Hz",
+      "components": ["DCP Interface", "Brightness Control", "Color Mode Manager", "Contrast Control", "Color Vision Activation", "Large Font Scaling", "High Contrast Auto"],
+      "memory_mb": {"code": 2, "ro_data": 1, "rw_data": 1, "stack": 1},
+      "interfaces": ["Queuing Port (DCP -> brightness/contrast/color-temp)", "Sampling Port (Ambient Light -> lux)", "Queuing Port (-> Display: brightness/color PDU)"]
+    },
+    {
+      "name": "Platform Services",
+      "dal": "A",
+      "identifier": 8,
+      "budget_ms": 0.5,
+      "frequency": "60Hz",
+      "components": ["RTOS Abstraction", "Time Services", "Memory Management", "Communication Services", "Health Monitoring", "CBIT", "Scheduler"],
+      "memory_mb": {"code": 2, "ro_data": 1, "rw_data": 1, "stack": 1},
+      "interfaces": ["All partitions (system services)", "Discrete (Watchdog, Maintenance Pin)", "ARINC 429/664 Drivers", "Maintenance Bus (ARINC 429 label 350, Ethernet)"]
+    }
+  ],
+  "inter_partition_communication": {
+    "mechanism": "ARINC 653 Sampling Ports (periodic, no blocking) and Queuing Ports (event-driven)",
+    "sampling_ports": [
+      {"name": "Attitude_PDU", "source": "Flight Data", "destinations": ["Display Management", "Navigation Display", "Mode Management"], "refresh": "50Hz", "size_bytes": 128},
+      {"name": "Airspeed_PDU", "source": "Flight Data", "destinations": ["Display Management", "Alerting System"], "refresh": "50Hz", "size_bytes": 256},
+      {"name": "Altitude_PDU", "source": "Flight Data", "destinations": ["Display Management", "Alerting System"], "refresh": "50Hz", "size_bytes": 256},
+      {"name": "Heading_PDU", "source": "Flight Data", "destinations": ["Display Management", "Navigation Display", "Mode Management"], "refresh": "50Hz", "size_bytes": 128},
+      {"name": "Engine_PDU", "source": "Engine Indication", "destinations": ["Display Management", "Alerting System"], "refresh": "10Hz", "size_bytes": 512},
+      {"name": "ND_PDU", "source": "Navigation Display", "destinations": ["Display Management"], "refresh": "30Hz", "size_bytes": 2048},
+      {"name": "FMA_PDU", "source": "Mode Management", "destinations": ["Display Management"], "refresh": "20Hz", "size_bytes": 256},
+      {"name": "Alert_PDU", "source": "Alerting System", "destinations": ["Display Management"], "refresh": "60Hz", "size_bytes": 512},
+      {"name": "Brightness_PDU", "source": "Display Control", "destinations": ["Display Management"], "refresh": "10Hz", "size_bytes": 64}
+    ],
+    "queuing_ports": [
+      {"name": "FCU_Targets", "source": "Platform Services (FCU Driver)", "destination": "Mode Management", "max_messages": 16, "message_size": 64},
+      {"name": "FMC_Data", "source": "Platform Services (FMC Driver)", "destination": "Flight Data", "max_messages": 32, "message_size": 512},
+      {"name": "DCP_Input", "source": "Platform Services (DCP Driver)", "destination": ["Mode Management", "Display Control", "Navigation Display"], "max_messages": 32, "message_size": 32},
+      {"name": "Alert_Input", "source": ["Flight Data", "Engine Indication", "Navigation Display", "Platform Services"], "destination": "Alerting System", "max_messages": 64, "message_size": 128},
+      {"name": "TCAS_RA", "source": "Platform Services (TCAS Driver)", "destination": ["Alerting System", "Navigation Display"], "max_messages": 4, "message_size": 256},
+      {"name": "TAWS_Threat", "source": "Platform Services (TAWS Driver)", "destination": "Alerting System", "max_messages": 4, "message_size": 256},
+      {"name": "BIT_Report", "source": "Platform Services (CBIT)", "destination": "Alerting System", "max_messages": 16, "message_size": 64}
+    ]
+  },
+  "external_interfaces": {
+    "ADIRU": {"protocol": "ARINC 429/664", "channels": 4, "rate": "50Hz", "labels": ["320", "321", "324", "325", "203", "204", "205", "206", "210", "211", "212", "213", "214", "215", "314", "315"], "partition": "Platform Services -> Demux -> Flight Data"},
+    "FCU": {"protocol": "ARINC 429/664", "channels": 2, "rate": "100ms", "labels_rx": ["320", "321", "322", "323", "324", "325"], "labels_tx": ["320", "321", "322", "323", "324"], "partition": "Platform Services -> Mode Management"},
+    "FMC": {"protocol": "ARINC 429/664", "channels": 2, "rate": "variable", "labels": ["220-230", "300-310"], "partition": "Platform Services -> Flight Data / Navigation Display"},
+    "EICAS": {"protocol": "ARINC 429/664", "channels": 2, "rate": "10Hz", "labels": ["210", "211", "212", "213", "214", "215", "216", "217"], "partition": "Platform Services -> Engine Indication / Alerting"},
+    "TCAS": {"protocol": "ARINC 429", "channels": 2, "rate": "1Hz/Event", "labels": ["330"], "partition": "Platform Services -> Alerting / Navigation Display"},
+    "TAWS": {"protocol": "ARINC 429", "channels": 2, "rate": "1Hz/Event", "labels": ["340", "341", "342"], "partition": "Platform Services -> Alerting"},
+    "Display": {"protocol": "ARINC 661", "rate": "60Hz", "format": "ARGB8888 1600x1200", "partition": "Display Management"},
+    "DCP": {"protocol": "Discrete + ARINC 429", "rate": "100Hz/Event", "partition": "Platform Services -> Mode Mgmt / Display Ctrl / Nav Display"},
+    "Aural": {"protocol": "ARINC 429 label 350 + Discrete", "partition": "Alerting System"},
+    "Maintenance": {"protocol": "ARINC 429 label 350 + Ethernet", "partition": "Platform Services"}
+  },
+  "scheduling": {
+    "major_frame_ms": 16.67,
+    "minor_frames": 4,
+    "minor_frame_ms": 4.167,
+    "partition_schedule": [
+      {"minor_frame": 0, "partitions": ["Display Management (6ms)", "Flight Data (4ms)", "Platform Services (0.5ms)"]},
+      {"minor_frame": 1, "partitions": ["Display Management (6ms)", "Flight Data (4ms)", "Navigation Display (3ms)", "Alerting System (1ms)"]},
+      {"minor_frame": 2, "partitions": ["Display Management (6ms)", "Flight Data (4ms)", "Engine Indication (1ms)", "Mode Management (1ms)", "Display Control (0.5ms)"]},
+      {"minor_frame": 3, "partitions": ["Display Management (6ms)", "Flight Data (4ms)", "Navigation Display (3ms)", "Alerting System (1ms)", "Platform Services (0.5ms)"]}
+    ],
+    "health_monitoring": "Partition overrun -> Alerting System (CAUTION), 3 consecutive overruns -> DEGRADED mode, Watchdog per partition at 95% budget"
+  },
+  "memory_map": {
+    "physical": {
+      "0x00000000-0x00FFFFFF": "Code (16MB, read-only, execute)",
+      "0x01000000-0x01FFFFFF": "RO Data (16MB, read-only)",
+      "0x02000000-0x02FFFFFF": "RW Data (16MB, partition-isolated)",
+      "0x03000000-0x030FFFFF": "Stack (1MB per partition, guard pages)",
+      "0x04000000-0x0400FFFF": "NVRAM (64KB, CRC protected, maintenance config)",
+      "0x05000000-0x05FFFFFF": "Framebuffer (16MB, double-buffered, Display partition)",
+      "0x06000000-0x06FFFFFF": "Shared Memory (16MB, inter-partition sampling ports)",
+      "0x07000000-0x07FFFFFF": "Peripheral Registers (memory-mapped I/O)",
+      "0x08000000-0xFFFFFFFF": "Reserved / External Memory"
+    },
+    "partition_allocation": {
+      "Display Management": {"code": "0x00000000-0x003FFFFF", "ro_data": "0x01000000-0x017FFFFF", "rw_data": "0x02000000-0x023FFFFF", "stack": "0x03000000-0x030FFFFF"},
+      "Flight Data": {"code": "0x00400000-0x009FFFFF", "ro_data": "0x01800000-0x01BFFFFF", "rw_data": "0x02400000-0x027FFFFF", "stack": "0x03100000-0x031FFFFF"},
+      "Navigation Display": {"code": "0x00A00000-0x00FFFFFF", "ro_data": "0x01C00000-0x01FFFFFF", "rw_data": "0x02800000-0x02BFFFFF", "stack": "0x03200000-0x032FFFFF"},
+      "Engine Indication": {"code": "0x00E00000-0x00EFFFFF", "ro_data": "0x01E00000-0x01E1FFFF", "rw_data": "0x02C00000-0x02C1FFFF", "stack": "0x03300000-0x033FFFFF"},
+      "Alerting System": {"code": "0x00F00000-0x00F3FFFF", "ro_data": "0x01E20000-0x01E3FFFF", "rw_data": "0x02C20000-0x02C3FFFF", "stack": "0x03400000-0x034FFFFF"},
+      "Mode Management": {"code": "0x00F40000-0x00F7FFFF", "ro_data": "0x01E40000-0x01E5FFFF", "rw_data": "0x02C40000-0x02C5FFFF", "stack": "0x03500000-0x035FFFFF"},
+      "Display Control": {"code": "0x00F80000-0x00F8FFFF", "ro_data": "0x01E60000-0x01E63FFF", "rw_data": "0x02C60000-0x02C63FFF", "stack": "0x03600000-0x036FFFFF"},
+      "Platform Services": {"code": "0x00F90000-0x00F9FFFF", "ro_data": "0x01E70000-0x01E73FFF", "rw_data": "0x02C70000-0x02C73FFF", "stack": "0x03700000-0x037FFFFF"}
+    }
+  },
+  "arinc_661_architecture": {
+    "server": "Custom ARINC 661 Server (DAL A) integrated in Display Management partition",
+    "widgets": [
+      {"name": "PFD_Attitude", "type": "Custom", "layer": "Application", "description": "Sky/ground, horizon, pitch scale, roll scale, aircraft symbol, flight director"},
+      {"name": "PFD_SpeedTape", "type": "Custom", "layer": "Application", "description": "Vertical tape with color bands, V-speeds, trend vector"},
+      {"name": "PFD_AltitudeTape", "type": "Custom", "layer": "Application", "description": "Vertical tape with pointers, SEL ALT, DH/MDA, VS"},
+      {"name": "PFD_Heading", "type": "Custom", "layer": "Application", "description": "Arc/Full compass, pointers, wind, track"},
+      {"name": "PFD_FMA", "type": "Custom", "layer": "Application", "description": "3x5 mode matrix with color semantics"},
+      {"name": "ND_Map", "type": "Custom", "layer": "Application", "description": "Plan/Rose modes, layers, symbols, cursor"},
+      {"name": "EICAS_Engine", "type": "Custom", "layer": "Application", "description": "Circular gauges, digital readouts, trends"},
+      {"name": "Alert_Annunciator", "type": "Custom", "layer": "Application", "description": "Prioritized message list, master lights"}
+    ],
+    "symbol_definition": "All symbols in SVD (Server Definition File). Vector graphics (SVG source) with raster fallback. State variants: normal, highlighted, failed, dimmed. Total ~200 symbols.",
+    "animation": "Declarative animations in SVD: transitions, flashing, pulsing. Max 60fps. GPU accelerated via OpenVG/OpenGL ES."
+  },
+  "fault_tolerance": {
+    "partition_isolation": "ARINC 653 spatial (memory protection) + temporal (schedule) isolation",
+    "graceful_degradation": [
+      {"mode": "Single ADIRU Loss", "action": "Switch to remaining ADIRU, amber DEGRADED advisory, cross-compare disabled"},
+      {"mode": "Single Bus Loss", "action": "Switch to alternate bus, coast last valid 10s then INVALID, DEGRADED advisory"},
+      {"mode": "Display Channel Loss", "action": "PFD/ND reversion (Ctrl+Shift+R), combined layout, DEGRADED advisory"},
+      {"mode": "Partition Overrun", "action": "3 consecutive overruns -> partition restart, DEGRADED advisory"},
+      {"mode": "ARINC 661 Server Failure", "action": "Display Management partition restart, framebuffer cleared to black, ATT FAIL if attitude lost"}
+    ],
+    "monitoring": {
+      "CBIT": "Platform Services partition: heartbeat monitoring, timing overruns, memory checksums, sensor health, temperature/voltage",
+      "PBIT": "Power-up: CPU registers, RAM march test, Flash CRC, display memory, ARINC 661 self-test, bus loopback, timer accuracy",
+      "Health_Reporting": "Failures -> Alerting System (priority per severity) + Maintenance Bus (ARINC 429 label 350) + NVRAM log (1000 entries)"
+    }
+  },
+  "development_assurance": {
+    "dal_allocation": {"Display Management": "A", "Flight Data": "A", "Navigation Display": "A", "Engine Indication": "B", "Alerting System": "A", "Mode Management": "A", "Display Control": "B", "Platform Services": "A"},
+    "tool_qualification": {"Model-Based Design (Simulink)": "TQL-1", "Code Generator (Embedded Coder)": "TQL-1", "Compiler (Diab/GHS)": "TQL-1", "Static Analysis (Polyspace)": "TQL-1", "Coverage (LDRA)": "TQL-1", "Requirements (DOORS)": "TQL-1"},
+    "coverage_objectives": {"Statement": "100%", "Decision": "100%", "MC_DC": "100% (DAL A partitions)", "Function_Call": "100%"}
+  }
+}

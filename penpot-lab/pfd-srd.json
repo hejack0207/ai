@@ -1,0 +1,191 @@
+{
+  "document": {
+    "id": "PFD-SRD-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "PFD Primary Flight Display System Requirements Document",
+    "dal": "A",
+    "standard": "ARP4754A / DO-178C / CS-25",
+    "related_fha": "PFD-FHA-2024-001",
+    "related_ssa": "PFD-SSA-2024-001"
+  },
+  "system_overview": {
+    "system_name": "Primary Flight Display System (PFDS)",
+    "aircraft_application": "Transport Category (CS-25/CCAR-25)",
+    "function": "Provide primary flight reference for pitch, roll, airspeed, altitude, heading, navigation, engine indications, and alerting",
+    "interfaces": {
+      "ADIRU": "ARINC 429/664, 4 channels, 50Hz, pitch/roll/heading/airspeed/altitude/body rates",
+      "FCU": "ARINC 429/664, mode selections, SPD/HDG/ALT/VS targets, baro setting",
+      "FMC": "ARINC 429/664, flight plan, V-speeds, performance data, approach procedures",
+      "EICAS": "ARINC 429/664, engine parameters (N1/N2/EGT/FF/Vib/Oil), system status",
+      "TCAS": "ARINC 429, TA/RA alerts, traffic data",
+      "TAWS": "ARINC 429, terrain threat, altitude callouts, windshear",
+      "Display": "ARINC 661 Server, 1600x1200 ARGB8888, 60Hz, 8.4\"/10.1\" LCD",
+      "DCP": "Discrete/ARINC 429, range knob, mode buttons, cursor trackball, brightness/contrast/color-temp",
+      "Aural": "ARINC 429 label 350, discrete for stick shaker",
+      "Maintenance": "ARINC 429 label 350, Ethernet for log download"
+    },
+    "operating_conditions": {
+      "temperature": "-40°C to +70°C (operating), -55°C to +85°C (storage)",
+      "altitude": "0 to 50,000 ft",
+      "vibration": "RTCA DO-160G Section 8, Curve M",
+      "humidity": "95% RH at 38°C",
+      "EMI": "RTCA DO-160G Section 20/21, Category Z",
+      "power": "28 VDC ± 20%, 115 VAC 400Hz (display backlight)"
+    }
+  },
+  "system_functions": [
+    {
+      "id": "SF-001",
+      "title": "Attitude Reference",
+      "description": "Display aircraft attitude (pitch, roll, yaw) derived from ADIRU with integrity monitoring",
+      "safety_class": "DAL A",
+      "performance": "Accuracy ≤ 0.1°, latency ≤ 50ms, update rate ≥ 50Hz",
+      "failure_modes": ["Invalid data", "Frozen display", "Misleading attitude"],
+      "mitigation": "Cross-side comparison, validity flags, ATT FAIL annunciation"
+    },
+    {
+      "id": "SF-002",
+      "title": "Airspeed Display",
+      "description": "Display IAS, TAS, Mach, speed trend with color-coded bands and V-speed markers",
+      "safety_class": "DAL A",
+      "performance": "IAS accuracy ≤ 1kt, Mach ≤ 0.01, trend update 10Hz",
+      "failure_modes": ["Incorrect speed", "Missing V-speeds", "Wrong color bands"],
+      "mitigation": "FMC cross-check, PLI indication, stall warning integration"
+    },
+    {
+      "id": "SF-003",
+      "title": "Altitude Display",
+      "description": "Display barometric altitude, radio altitude, selected altitude, vertical speed with alerting",
+      "safety_class": "DAL A",
+      "performance": "Baro alt ≤ 20ft, radio alt ≤ 2ft (<500ft), VS ≤ 100fpm",
+      "failure_modes": ["Incorrect altitude", "Missing altitude alert", "Wrong DH/MDA"],
+      "mitigation": "Altitude alerting per CS-25.1322, cross-check with ADIRU"
+    },
+    {
+      "id": "SF-004",
+      "title": "Heading/Navigation Display",
+      "description": "Display magnetic/true heading, selected heading, HCDI, navigation map with TCAS/TAWS overlay",
+      "safety_class": "DAL A",
+      "performance": "Heading accuracy ≤ 1°, HCDI per CS-25.1327",
+      "failure_modes": ["Incorrect heading", "Missing deviation", "TCAS RA not displayed"],
+      "mitigation": "Cross-side comparison, TCAS RA preemption (≤200ms)"
+    },
+    {
+      "id": "SF-005",
+      "title": "Flight Mode Annunciation",
+      "description": "Display AFDS lateral/vertical/thrust/approach/land modes with color semantics",
+      "safety_class": "DAL A",
+      "performance": "Mode transition ≤ 1.5s, color semantics per ARINC 661",
+      "failure_modes": ["Mode confusion", "Missing mode", "Wrong color"],
+      "mitigation": "Dual-channel AFDS, mode transition animations, color coding"
+    },
+    {
+      "id": "SF-006",
+      "title": "Engine Indication",
+      "description": "Display N1/N2/EGT/FF/Vib/Oil P/T/Q with trend vectors and limit monitoring",
+      "safety_class": "DAL B",
+      "performance": "Update rate ≥ 10Hz, trend 30s prediction",
+      "failure_modes": ["Incorrect engine parameter", "Missing exceedance"],
+      "mitigation": "EICAS cross-check, limit monitoring with alerts"
+    },
+    {
+      "id": "SF-007",
+      "title": "Alerting and Warning",
+      "description": "Display warnings/cautions/advisories with priority, aural alerts, master lights",
+      "safety_class": "DAL A",
+      "performance": "Warning display ≤ 200ms, aural synchronized, max 11 messages",
+      "failure_modes": ["Missing warning", "Wrong priority", "Aural failure"],
+      "mitigation": "Priority arbiter, dedicated TCAS/TAWS paths, discrete master lights"
+    },
+    {
+      "id": "SF-008",
+      "title": "Display Management",
+      "description": "Manage day/night/twilight modes, brightness, color vision modes, reversion",
+      "safety_class": "DAL B (A for brightness/alerts)",
+      "performance": "Brightness 0.3-1000 cd/m², transition 500ms/2s",
+      "failure_modes": ["Unreadable display", "Wrong mode", "Reversion failure"],
+      "mitigation": "Ambient sensor with hysteresis, manual override, PFD/ND reversion"
+    },
+    {
+      "id": "SF-009",
+      "title": "Built-In Test",
+      "description": "PBIT ≤ 30s, CBIT continuous, failure reporting to crew and maintenance",
+      "safety_class": "DAL A",
+      "performance": "PBIT ≤ 30s, CBIT per minor frame, maintenance log 1000 entries",
+      "failure_modes": ["Undetected failure", "False alarm"],
+      "mitigation": "Comprehensive test coverage, maintenance code per ATA"
+    }
+  ],
+  "safety_requirements": [
+    {
+      "id": "SR-SAF-001",
+      "description": "No single failure shall cause loss of primary flight display function",
+      "dal": "A",
+      "verification": "FHA/SSA analysis, fault injection test"
+    },
+    {
+      "id": "SR-SAF-002",
+      "description": "End-to-end latency from sensor to display ≤ 100ms for safety-critical parameters",
+      "dal": "A",
+      "verification": "Timing analysis, high-speed camera measurement"
+    },
+    {
+      "id": "SR-SAF-003",
+      "description": "Display refresh shall be 60Hz synchronized to VSYNC with ≤ 1 frame jitter",
+      "dal": "A",
+      "verification": "Oscilloscope measurement, frame statistics"
+    },
+    {
+      "id": "SR-SAF-004",
+      "description": "Color coding shall be distinguishable under all lighting conditions and for color vision deficiencies",
+      "dal": "A",
+      "verification": "Photometer measurement, colorblind simulation test"
+    },
+    {
+      "id": "SR-SAF-005",
+      "description": "TCAS RA shall preempt ND mode within 200ms and display RA guidance",
+      "dal": "A",
+      "verification": "Integration test with TCAS simulator"
+    },
+    {
+      "id": "SR-SAF-006",
+      "description": "Stall warning shall activate within 200ms of trigger and include aural, visual, and tactile cues",
+      "dal": "A",
+      "verification": "Fault injection test with ADIRU/AOA simulator"
+    },
+    {
+      "id": "SR-SAF-007",
+      "description": "System shall support graceful degradation: single ADIRU loss, single bus loss, display channel loss",
+      "dal": "A",
+      "verification": "Fault injection test for each degradation mode"
+    },
+    {
+      "id": "SR-SAF-008",
+      "description": "All safety-critical software shall achieve MC/DC coverage per DO-178C",
+      "dal": "A",
+      "verification": "Structural coverage analysis report"
+    }
+  ],
+  "environmental_qualification": {
+    "temperature_altitude": "RTCA DO-160G Section 4, Category D1",
+    "humidity": "RTCA DO-160G Section 6, Category A",
+    "vibration": "RTCA DO-160G Section 8, Curve M",
+    "shock": "RTCA DO-160G Section 7, Category B",
+    "EMI": "RTCA DO-160G Section 20/21, Category Z",
+    "power_input": "RTCA DO-160G Section 16, Category Z",
+    "lightning": "RTCA DO-160G Section 22/23, Level 3",
+    "icing": "RTCA DO-160G Section 24, Category A (display only)"
+  },
+  "reliability_requirements": {
+    "mtbf": "≥ 20,000 hours (display unit), ≥ 50,000 hours (processor)",
+    "mttr": "≤ 30 minutes (LRU replacement)",
+    "availability": "≥ 0.9999 (dispatch reliability)"
+  },
+  "traceability": {
+    "fha_hazards": ["FHA-PFD-01", "FHA-PFD-12"],
+    "ssa_faults": ["SSA-PFD-001", "SSA-PFD-050"],
+    "srs_requirements": "PFD-SRS-2024-001",
+    "llr_requirements": "PFD-LLR-2024-001"
+  }
+}
