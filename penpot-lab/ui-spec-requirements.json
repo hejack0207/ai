@@ -1,0 +1,1379 @@
+{
+  "document": {
+    "id": "PFD-UI-SPEC-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "related_srs": "PFD-SRS-2024-001",
+    "title": "PFD Primary Flight Display UI/UX Design Specification"
+  },
+  "requirements": [
+    {
+      "id": "REQ-1.1",
+      "section": "1.1",
+      "title": "Design Objective",
+      "description": "Build PFD UI compliant with CCAR-25/CS-25, SAE ARP4102/ARP4103, ARINC 661/744A, SAE AS8034 ensuring situational awareness, decision accuracy, and operational efficiency across full flight envelope.",
+      "type": "functional",
+      "priority": "critical",
+      "verification": ["formal_verification", "eye_tracking_experiment"],
+      "traceability": ["CCAR-25", "CS-25", "ARP4102", "ARP4103", "ARINC_661", "ARINC_744A", "AS8034"]
+    },
+    {
+      "id": "REQ-1.2.1",
+      "section": "1.2",
+      "title": "Safety First Principle",
+      "description": "Critical information never obscured, misread probability < 1e-7.",
+      "type": "safety",
+      "priority": "critical",
+      "verification": ["formal_verification", "eye_tracking_experiment"],
+      "metric": "misread_probability < 1e-7"
+    },
+    {
+      "id": "REQ-1.2.2",
+      "section": "1.2",
+      "title": "Consistency Principle",
+      "description": "Unified symbols, colors, interactions, terminology across fleet.",
+      "type": "usability",
+      "priority": "high",
+      "verification": ["symbol_library_audit", "cross_type_consistency_test"]
+    },
+    {
+      "id": "REQ-1.2.3",
+      "section": "1.2",
+      "title": "Visibility Principle",
+      "description": "Key parameters within 3° FOV, contrast ratio >= 10:1.",
+      "type": "usability",
+      "priority": "critical",
+      "verification": ["photometer_measurement", "FOV_analysis"],
+      "metric": "contrast_ratio >= 10:1, FOV <= 3deg"
+    },
+    {
+      "id": "REQ-1.2.4",
+      "section": "1.2",
+      "title": "Minimalism Principle",
+      "description": "Non-critical info hidden by priority, reduce cognitive load.",
+      "type": "usability",
+      "priority": "high",
+      "verification": ["NASA_TLX", "task_completion_time"],
+      "metric": "NASA_TLX <= 40"
+    },
+    {
+      "id": "REQ-1.2.5",
+      "section": "1.2",
+      "title": "Fault Tolerance Principle",
+      "description": "Hazardous ops require double confirmation, undo mechanism, reversible state.",
+      "type": "safety",
+      "priority": "high",
+      "verification": ["operation_error_injection_test"]
+    },
+    {
+      "id": "REQ-1.2.6",
+      "section": "1.2",
+      "title": "Predictability Principle",
+      "description": "Mode transitions visualized, system state transparent, mode awareness accuracy >= 99%.",
+      "type": "usability",
+      "priority": "high",
+      "verification": ["mode_awareness_test"],
+      "metric": "mode_awareness_accuracy >= 99%"
+    },
+    {
+      "id": "REQ-1.3.1",
+      "section": "1.3",
+      "title": "Applicable Displays",
+      "description": "Support Captain PFD (PFD1) and First Officer PFD (PFD2).",
+      "type": "functional",
+      "priority": "critical"
+    },
+    {
+      "id": "REQ-1.3.2",
+      "section": "1.3",
+      "title": "Display Hardware",
+      "description": "8.4\" / 10.1\" high-brightness LCD, 1600x1200 pixels, ARGB8888.",
+      "type": "hardware",
+      "priority": "critical"
+    },
+    {
+      "id": "REQ-1.3.3",
+      "section": "1.3",
+      "title": "Display Modes",
+      "description": "Day/night/twilight three modes, brightness adaptive 0.3~1000 cd/m².",
+      "type": "functional",
+      "priority": "high"
+    },
+    {
+      "id": "REQ-2.1.1",
+      "section": "2.1",
+      "title": "Grid Layout",
+      "description": "Status bar 40px, FMA 120px, left sidebar 180px (speed tape), center ADI 600x600px core, right sidebar 180px (altitude/heading), bottom info bar 120px. Origin (0,0) top-left, X right, Y down. ADI center at (900, 500).",
+      "type": "layout",
+      "priority": "critical",
+      "verification": ["pixel_measurement"]
+    },
+    {
+      "id": "REQ-2.2.1",
+      "section": "2.2",
+      "title": "10.1\" Responsive Breakpoint",
+      "description": "Scale 1.0x, core area 600x600px, base font 14pt.",
+      "type": "layout",
+      "priority": "high"
+    },
+    {
+      "id": "REQ-2.2.2",
+      "section": "2.2",
+      "title": "8.4\" Responsive Breakpoint",
+      "description": "Scale 0.83x, core area 500x500px, base font 12pt.",
+      "type": "layout",
+      "priority": "high"
+    },
+    {
+      "id": "REQ-2.2.3",
+      "section": "2.2",
+      "title": "Degraded Mode Breakpoint",
+      "description": "Scale 0.5x (800x600), core area 300x300px, base font 10pt.",
+      "type": "layout",
+      "priority": "medium"
+    },
+    {
+      "id": "REQ-3.1.1",
+      "section": "3.1.1",
+      "title": "ADI Sky Region",
+      "description": "Upper hemisphere, radius 280px. Day: #0066CC, Night: #003366, filled.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.2",
+      "section": "3.1.1",
+      "title": "ADI Ground Region",
+      "description": "Lower hemisphere, radius 280px. Day: #8B4513, Night: #4A2511, filled.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.3",
+      "section": "3.1.1",
+      "title": "ADI Horizon Line",
+      "description": "Central horizontal line, length 560px, #FFFFFF, 3px width.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.1.4",
+      "section": "3.1.1",
+      "title": "ADI Pitch Scale",
+      "description": "±90°, major ticks every 2.5°, minor ticks every 1°, #FFFFFF, major 2px/minor 1px.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.5",
+      "section": "3.1.1",
+      "title": "ADI Roll Scale",
+      "description": "Top arc, ±180°, marks at 10°/20°/30°/45°/60°, #FFFFFF, 2px.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.6",
+      "section": "3.1.1",
+      "title": "ADI Roll Pointer",
+      "description": "Top triangle pointer indicating current roll angle, #FFFFFF, 3px.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.7",
+      "section": "3.1.1",
+      "title": "ADI Aircraft Symbol",
+      "description": "Fixed center, wingspan 120px, nose 20px, #FFFF00 (yellow), 3px solid.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.1.8",
+      "section": "3.1.1",
+      "title": "ADI Flight Director Cross",
+      "description": "Movable, ±20° pitch/roll command, #00FF00 (green), 4px.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.1.9",
+      "section": "3.1.1",
+      "title": "ADI Sideslip Indicator",
+      "description": "Bottom trapezoidal slider, ±β20°, #FFFF00, 2px.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.1.10",
+      "section": "3.1.2",
+      "title": "ADI Pitch Animation",
+      "description": "Sky/ground background translates with pitch angle, rotates with roll (aircraft symbol fixed).",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["animation_test"]
+    },
+    {
+      "id": "REQ-3.1.11",
+      "section": "3.1.2",
+      "title": "ADI Unusual Attitude Protection",
+      "description": "Pitch > ±30° or roll > ±60°: sky/ground saturation -50%, aircraft symbol 1.2x.",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["unusual_attitude_test"]
+    },
+    {
+      "id": "REQ-3.1.12",
+      "section": "3.1.2",
+      "title": "ADI Flight Director Smoothing",
+      "description": "Cross pointer uses 2nd-order critically damped interpolation (tau=150ms) to prevent jumps.",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["animation_test", "latency_test"]
+    },
+    {
+      "id": "REQ-3.1.13",
+      "section": "3.1.2",
+      "title": "ADI Failure Indication",
+      "description": "ADIRU failure: red diagonal hatch overlay + red \"ATT FAIL\" text, aircraft symbol grays out.",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["failure_injection_test"]
+    },
+    {
+      "id": "REQ-3.1.14",
+      "section": "3.1.3",
+      "title": "ADI Double-Click Calibration",
+      "description": "Double-click attitude area enters calibration mode (maintenance), border flashes yellow-green.",
+      "type": "interaction",
+      "priority": "low",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-3.1.15",
+      "section": "3.1.3",
+      "title": "ADI Flight Director Long-Press",
+      "description": "Long-press flight director cross shows AFDS mode detail popup after 300ms.",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-3.2.1",
+      "section": "3.2",
+      "title": "Speed Tape Width",
+      "description": "Left sidebar width 180px.",
+      "type": "layout",
+      "priority": "critical"
+    },
+    {
+      "id": "REQ-3.2.2",
+      "section": "3.2.2",
+      "title": "Speed Tape Red Upper Band",
+      "description": "Vne to Vmo/Mmo, structural limit, #FF0000, flashing 2Hz.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.2.3",
+      "section": "3.2.2",
+      "title": "Speed Tape Yellow Upper Band",
+      "description": "Vmo/Mmo to Vfe, flutter/flap limit, #FFB400.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.2.4",
+      "section": "3.2.2",
+      "title": "Speed Tape White Band",
+      "description": "Vfe to Vno, flap extended range, #FFFFFF.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.2.5",
+      "section": "3.2.2",
+      "title": "Speed Tape Green Band",
+      "description": "Vs1 to Vno, normal operating range, #00E600.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.2.6",
+      "section": "3.2.2",
+      "title": "Speed Tape Yellow Lower Band",
+      "description": "Vs0 to Vs1, pre-stall/takeoff config, #FFB400.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.2.7",
+      "section": "3.2.2",
+      "title": "Speed Tape Red Lower Band (PLI)",
+      "description": "< Vs0, stall protection boundary, #FF0000, pulsing animation.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.2.8",
+      "section": "3.2.3",
+      "title": "V-Speed Markers",
+      "description": "V1/VR/V2 (white, takeoff), Vref/Vls (green/amber, approach), Vfe (white, flaps), Vle (white, gear). Position: right side of speed tape.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.2.9",
+      "section": "3.2.4",
+      "title": "Speed Trend Vector",
+      "description": "Vertical line segment next to current IAS pointer, length = 10s predicted change. Green (accel), amber (decel >2kt/s), red (decel >5kt/s or near PLI). Update rate 10Hz.",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["animation_test", "update_rate_test"]
+    },
+    {
+      "id": "REQ-3.3.1",
+      "section": "3.3",
+      "title": "Altitude Tape Width",
+      "description": "Right sidebar width 180px.",
+      "type": "layout",
+      "priority": "critical"
+    },
+    {
+      "id": "REQ-3.3.2",
+      "section": "3.3.2",
+      "title": "Altitude Tape Scroll Range",
+      "description": "±5000ft view, 20ft/100ft ticks, smooth scroll interpolation 50ms.",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["animation_test", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.3.3",
+      "section": "3.3.2",
+      "title": "Current Altitude Pointer",
+      "description": "Yellow triangle pointing to value, fixed at visual center of tape.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.3.4",
+      "section": "3.3.2",
+      "title": "Selected Altitude (SEL ALT)",
+      "description": "Cyan dashed line across tape with numeric label, from FCU. Flashes on capture then steady.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.3.5",
+      "section": "3.3.2",
+      "title": "Decision Height (DH/DA)",
+      "description": "Amber line with \"DH\" label, shown in approach mode.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.3.6",
+      "section": "3.3.2",
+      "title": "Minimum Descent Altitude (MDA)",
+      "description": "White line with \"MDA\" label, non-precision approach.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.3.7",
+      "section": "3.3.2",
+      "title": "Radio Altitude",
+      "description": "Bottom numeric, displayed <2500ft. Green/amber/red graded.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.3.8",
+      "section": "3.3.2",
+      "title": "Vertical Speed Pointer",
+      "description": "Right side arc pointer, ±6000 fpm. Red marks at ±2000/±4000/±6000.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.3.9",
+      "section": "3.3.3",
+      "title": "Altitude Deviation > 900ft",
+      "description": "SEL ALT label amber flashing.",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["alert_test"]
+    },
+    {
+      "id": "REQ-3.3.10",
+      "section": "3.3.3",
+      "title": "Altitude Deviation > 300ft with VS Toward Deviation",
+      "description": "SEL ALT red flashing + vertical speed red arc, \"ALTITUDE\" aural.",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-3.3.11",
+      "section": "3.3.3",
+      "title": "Approaching DH (RA < DH+100ft)",
+      "description": "DH label green flashing, \"MINIMUMS\" aural.",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-3.3.12",
+      "section": "3.3.3",
+      "title": "Crossing DH Without Runway Visual",
+      "description": "DH label red flashing, \"DECIDE\" aural.",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-3.4.1",
+      "section": "3.4.1",
+      "title": "Heading Arc View",
+      "description": "Default arc segment view: current heading pointer (yellow triangle) fixed center, shows ±30° around current heading.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.4.2",
+      "section": "3.4.2",
+      "title": "Heading Full Circle (PLAN)",
+      "description": "Full 360° compass rose on PLAN mode or HDG button press, true north up. Aircraft symbol center, track vector, wind vector, waypoint projections.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["mode_test", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.4.3",
+      "section": "3.4.3",
+      "title": "Selected Heading (SEL HDG)",
+      "description": "Cyan dashed pointer + numeric label, #00FFFF.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.4.4",
+      "section": "3.4.3",
+      "title": "FPL Heading",
+      "description": "White thin line pointer, #FFFFFF.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.4.5",
+      "section": "3.4.3",
+      "title": "VOR/ILS Pointers",
+      "description": "Green/cyan single/double pointers, #00E600/#00FFFF.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.4.6",
+      "section": "3.4.3",
+      "title": "HCDI (Localizer Deviation)",
+      "description": "Localizer deviation scale, green/amber/red.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-3.4.7",
+      "section": "3.4.3",
+      "title": "Wind Vector",
+      "description": "Vector arrow, length proportional to wind speed, #00FFAA.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.4.8",
+      "section": "3.4.3",
+      "title": "Track Vector",
+      "description": "Dashed vector, length = 30s prediction, #00FFAA.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-3.5.1",
+      "section": "3.5.1",
+      "title": "FMA Layout Matrix",
+      "description": "3 rows x 5 columns: Lateral, Vertical, Thrust, Approach, Land modes.",
+      "type": "layout",
+      "priority": "critical",
+      "verification": ["layout_test"]
+    },
+    {
+      "id": "REQ-3.5.2",
+      "section": "3.5.2",
+      "title": "FMA Green (Active)",
+      "description": "Active mode, steady. Examples: NAV, CLB, LOC*.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.5.3",
+      "section": "3.5.2",
+      "title": "FMA White (Armed)",
+      "description": "Armed mode, steady. Examples: HDG, ALT, G/S.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-3.5.4",
+      "section": "3.5.2",
+      "title": "FMA Cyan (Capture)",
+      "description": "Capture state, flash 1Hz for 5s then green. Suffix * with cyan background pulse. Examples: LOC*, G/S*.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.5.5",
+      "section": "3.5.2",
+      "title": "FMA Amber (Degraded/Fault)",
+      "description": "Degraded/fault, flash 2Hz sustained. Examples: THR IDLE, FLARE FAIL.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.5.6",
+      "section": "3.5.2",
+      "title": "FMA Red (Failure/Disabled)",
+      "description": "Failure/disabled, flash 2Hz + red frame. Examples: A/T OFF, A/P OFF.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "animation_test"]
+    },
+    {
+      "id": "REQ-3.5.7",
+      "section": "3.5.3",
+      "title": "FMA Armed to Capture Animation",
+      "description": "Text slide-in + cyan background pulse (500ms) then steady green.",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["animation_test"]
+    },
+    {
+      "id": "REQ-3.5.8",
+      "section": "3.5.3",
+      "title": "FMA Active to Armed Animation",
+      "description": "Text fade-out (300ms) then new mode slide-in.",
+      "type": "behavior",
+      "priority": "medium",
+      "verification": ["animation_test"]
+    },
+    {
+      "id": "REQ-3.5.9",
+      "section": "3.5.3",
+      "title": "FMA Fault Degradation Animation",
+      "description": "Original mode red frame flash (1s) then new mode amber slide-in.",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["animation_test"]
+    },
+    {
+      "id": "REQ-3.5.10",
+      "section": "3.5.3",
+      "title": "FMA Total Transition Duration",
+      "description": "All transitions <= 1.5s to prevent mode blindness.",
+      "type": "performance",
+      "priority": "critical",
+      "metric": "transition_duration <= 1.5s",
+      "verification": ["animation_test", "timing_test"]
+    },
+    {
+      "id": "REQ-4.1.1",
+      "section": "4.1",
+      "title": "ND Mode Buttons",
+      "description": "DCP panel: [ROSE NAV] [ROSE VOR] [ROSE ILS] [PLAN] [MAP] mode button array.",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.1.2",
+      "section": "4.1",
+      "title": "ND Range Knob",
+      "description": "RANGE rotary: 10/20/40/80/160/320/640 NM.",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.1.3",
+      "section": "4.1",
+      "title": "ND Layer Switches",
+      "description": "[WXR] [STA] [WPT] [ARPT] [DATA] [POS] [TFC] layer toggles.",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.2.1",
+      "section": "4.2",
+      "title": "ND Layer Visibility Rules",
+      "description": "Route/waypoint visible in all modes. VOR/NDB/DME highlighted in ROSE VOR. Airport/runway highlighted in ROSE ILS. Weather/terrain only in MAP. TCAS in all except PLAN. Aircraft track in all except PLAN.",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["mode_test", "layer_test"]
+    },
+    {
+      "id": "REQ-4.3.1",
+      "section": "4.3",
+      "title": "Ownship Symbol",
+      "description": "Triangle 24x24px, yellow (#FFFF00), attitude-up/track-up selectable.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.2",
+      "section": "4.3",
+      "title": "Waypoint Symbol",
+      "description": "Diamond 16x16px, white. Active waypoint 1.5x green.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.3",
+      "section": "4.3",
+      "title": "VOR Symbol",
+      "description": "Circle with cross 20x20px, cyan. Frequency label adjacent.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.4",
+      "section": "4.3",
+      "title": "NDB Symbol",
+      "description": "Hollow diamond 18x18px, white.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-4.3.5",
+      "section": "4.3",
+      "title": "Airport Symbol",
+      "description": "Pentagon 22x22px, white. Green frame if approach available.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.6",
+      "section": "4.3",
+      "title": "Runway Symbol",
+      "description": "Rectangle to scale, white. ILS runway green identifier.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.7",
+      "section": "4.3",
+      "title": "TCAS TA Symbol",
+      "description": "Amber diamond 20x20px, with relative altitude label.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.8",
+      "section": "4.3",
+      "title": "TCAS RA Symbol",
+      "description": "Red square 24x24px, with vertical speed trend arrow.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-4.3.9",
+      "section": "4.3",
+      "title": "Terrain Red",
+      "description": "Solid fill grid, red. Terrain > aircraft altitude + 2000ft.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-4.3.10",
+      "section": "4.3",
+      "title": "Terrain Amber",
+      "description": "Solid fill grid, amber. Terrain > aircraft altitude + 1000ft.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-4.3.11",
+      "section": "4.3",
+      "title": "Weather Colors",
+      "description": "Four-level returns: green/yellow/red/magenta filled circles by echo intensity.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-4.4.1",
+      "section": "4.4",
+      "title": "ND Cursor Style",
+      "description": "White crosshair + coordinate label (lat/lon/distance/bearing/ETA).",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.4.2",
+      "section": "4.4",
+      "title": "ND Cursor Operations",
+      "description": "Trackball/touch move, press=confirm/select. Cursor smooth follow <=20ms.",
+      "type": "interaction",
+      "priority": "high",
+      "metric": "cursor_latency <= 20ms",
+      "verification": ["latency_test"]
+    },
+    {
+      "id": "REQ-4.4.3",
+      "section": "4.4",
+      "title": "ND Waypoint Click",
+      "description": "Click waypoint: popup detail card (name/type/freq/altitude limit/speed limit/in-out heading/ETOPS).",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.4.4",
+      "section": "4.4",
+      "title": "ND Airport Click",
+      "description": "Click airport: popup info (runways/approach charts/METAR/NOTAM/company flights).",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-4.4.5",
+      "section": "4.4",
+      "title": "ND Long-Press Blank",
+      "description": "Long-press 500ms blank: create user waypoint/distance marker.",
+      "type": "interaction",
+      "priority": "low",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-5.1.1",
+      "section": "5.1",
+      "title": "EICAS Layout Twin-Engine",
+      "description": "Dual engine layout side-by-side with N1 circular gauge, N2/EGT/FF/VIB digital+trend, oil P/T/Q below, thrust mode label [TO].",
+      "type": "layout",
+      "priority": "critical",
+      "verification": ["layout_test"]
+    },
+    {
+      "id": "REQ-5.2.1",
+      "section": "5.2",
+      "title": "N1 Gauge",
+      "description": "Circular 0-110%, 5% major/1% minor ticks. Redline 105%, amber arc 100-105%, green arc 30-100%, yellow triangle pointer.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-5.2.2",
+      "section": "5.2",
+      "title": "N2/N3 Display",
+      "description": "Digital + trend bar. Redline 110%, amber 105-110%, green 50-105%.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-5.2.3",
+      "section": "5.2",
+      "title": "EGT Gauge",
+      "description": "Circular 0-1000°C, 50°C major. Redline takeoff/continuous. Amber continuous-takeoff. Green start-continuous. Yellow triangle pointer.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-5.2.4",
+      "section": "5.2",
+      "title": "Fuel Flow/Oil Displays",
+      "description": "Digital + trend bars. Oil P/T/Q combined vertical bars with individual red/yellow/green arcs.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-5.2.5",
+      "section": "5.2",
+      "title": "Vibration Display",
+      "description": "Horizontal bar 0-5, 0.5 ticks. Redline 5.0, amber 4.0-5.0, green 0-4.0.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["geometry_measurement", "color_measurement"]
+    },
+    {
+      "id": "REQ-5.3.1",
+      "section": "5.3",
+      "title": "Trend Vector Rules",
+      "description": "Length = 30s prediction. Up=increase, down=decrease. Green normal, amber near amber arc, red near redline. Show if rate > threshold (N1>0.5%/30s, EGT>10°C/30s, FF>100kg/h/30s).",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["animation_test", "threshold_test"]
+    },
+    {
+      "id": "REQ-5.4.1",
+      "section": "5.4",
+      "title": "EICAS Message Priority",
+      "description": "Warning (red) > Caution (amber) > Advisory (white/green). Same priority by system priority.",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["priority_test"]
+    },
+    {
+      "id": "REQ-5.4.2",
+      "section": "5.4",
+      "title": "EICAS Max Display",
+      "description": "Max 11 messages, scroll if exceeded.",
+      "type": "behavior",
+      "priority": "medium",
+      "verification": ["capacity_test"]
+    },
+    {
+      "id": "REQ-5.4.3",
+      "section": "5.4",
+      "title": "EICAS Acknowledgment",
+      "description": "MASTER CAUTION/WARNING buttons, single/all clear.",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-6.1.1",
+      "section": "6.1",
+      "title": "Warning (Red) Visual",
+      "description": "Red full-screen flash 2Hz + red master warning light + aural. Examples: ENG FIRE, STALL, WINDSHEAR, GPWS PULL UP.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test", "flash_rate_test"]
+    },
+    {
+      "id": "REQ-6.1.2",
+      "section": "6.1",
+      "title": "Caution (Amber) Visual",
+      "description": "Amber local highlight/flash + master caution amber. Single/double chime. Examples: CONFIG, FUEL LO, HYD LO, TCAS TA.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-6.1.3",
+      "section": "6.1",
+      "title": "Advisory (White) Visual",
+      "description": "White text steady, no aural. Examples: APU RUN, DOOR OPEN, MODE CHANGE.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-6.1.4",
+      "section": "6.1",
+      "title": "Status (Green) Visual",
+      "description": "Green text steady, no aural. Examples: A/P ENGAGED, A/T ARM, VNAV PTH.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-6.2.1",
+      "section": "6.2.1",
+      "title": "Stall Warning UI",
+      "description": "Red full-screen top/bottom border flash 2Hz. Red centered \"STALL\" modal with \"PUSH FORWARD\" and \"THRUST MAX\" instructions. Stick shaker + \"STALL, STALL\" aural + red thrust command arrows.",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test", "animation_test"]
+    },
+    {
+      "id": "REQ-6.2.2",
+      "section": "6.2.1",
+      "title": "Stall Warning Trigger",
+      "description": "AOA > threshold OR PLI contact.",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["trigger_test"]
+    },
+    {
+      "id": "REQ-6.2.3",
+      "section": "6.2.2",
+      "title": "TCAS RA ND Auto-Switch",
+      "description": "Auto-switch ND to ROSE NAV 10NM. Red square intruder with vertical arrow. Vertical speed tape: red no-fly arc (CLIMB/DESCEND).",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["mode_test", "alert_test"]
+    },
+    {
+      "id": "REQ-6.2.4",
+      "section": "6.2.2",
+      "title": "TCAS RA Aural",
+      "description": "\"CLIMB, CLIMB NOW\" / \"DESCEND, DESCEND NOW\" / \"ADJUST VERTICAL SPEED\".",
+      "type": "behavior",
+      "priority": "critical",
+      "verification": ["aural_test"]
+    },
+    {
+      "id": "REQ-6.2.5",
+      "section": "6.2.3",
+      "title": "TAWS Caution",
+      "description": "Terrain amber fill + \"TERRAIN\" amber text. Aural: \"TERRAIN, TERRAIN\".",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-6.2.6",
+      "section": "6.2.3",
+      "title": "TAWS Warning",
+      "description": "Terrain red fill + \"TERRAIN\" red text + pull-up command. Aural: \"PULL UP, PULL UP\" / \"TERRAIN, PULL UP\".",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-6.2.7",
+      "section": "6.2.3",
+      "title": "TAWS Altitude Monitor",
+      "description": "\"TOO LOW TERRAIN/GEAR/FLAPS\" with corresponding aural.",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-6.2.8",
+      "section": "6.2.3",
+      "title": "Windshear Caution",
+      "description": "\"WINDSHEAR AHEAD\" amber text. Aural: \"WINDSHEAR AHEAD\".",
+      "type": "visual",
+      "priority": "high",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-6.2.9",
+      "section": "6.2.3",
+      "title": "Windshear Warning",
+      "description": "\"WINDSHEAR\" red text + TO/GA prompt. Aural: \"WINDSHEAR, WINDSHEAR, WINDSHEAR\".",
+      "type": "visual",
+      "priority": "critical",
+      "verification": ["alert_test", "aural_test"]
+    },
+    {
+      "id": "REQ-7.1.1",
+      "section": "7.1",
+      "title": "DCP Range Knob",
+      "description": "CW = increase range, CCW = decrease. 24 detents, range value live display.",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.1.2",
+      "section": "7.1",
+      "title": "DCP Mode Buttons",
+      "description": "Press = cycle modes, 3s long-press = default mode. Backlight indicates active mode.",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.1.3",
+      "section": "7.1",
+      "title": "DCP Cursor Trackball",
+      "description": "Move cursor, press = confirm/select. Cursor smooth follow <=20ms.",
+      "type": "interaction",
+      "priority": "high",
+      "metric": "cursor_latency <= 20ms",
+      "verification": ["latency_test"]
+    },
+    {
+      "id": "REQ-7.1.4",
+      "section": "7.1",
+      "title": "DCP Brightness Knob",
+      "description": "CW = brighter, CCW = dimmer. Live preview, auto/manual toggle.",
+      "type": "interaction",
+      "priority": "high",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.1.5",
+      "section": "7.1",
+      "title": "DCP Contrast Knob",
+      "description": "CW = increase, CCW = decrease. Live preview.",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.1.6",
+      "section": "7.1",
+      "title": "DCP Color Temp Button",
+      "description": "Cycle day/night/auto, long-press = reset default. Icon indicates current mode.",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.2.1",
+      "section": "7.2",
+      "title": "Touch Single Tap",
+      "description": "Select/confirm/popup detail. Equivalent to cursor press.",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.2.2",
+      "section": "7.2",
+      "title": "Touch Drag",
+      "description": "Move cursor/pan map (PLAN/MAP). Inertial scroll 300ms.",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test", "animation_test"]
+    },
+    {
+      "id": "REQ-7.2.3",
+      "section": "7.2",
+      "title": "Touch Pinch",
+      "description": "Zoom map range. Equivalent to range knob.",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.2.4",
+      "section": "7.2",
+      "title": "Touch Two-Finger Rotate",
+      "description": "Rotate map heading (PLAN mode). Toggle true-north-up/track-up.",
+      "type": "interaction",
+      "priority": "low",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.2.5",
+      "section": "7.2",
+      "title": "Touch Long-Press 500ms",
+      "description": "Context menu: create waypoint/measure distance/delete.",
+      "type": "interaction",
+      "priority": "low",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-7.3.1",
+      "section": "7.3",
+      "title": "Keyboard Shortcuts Maintenance",
+      "description": "F1-F5 = ND mode direct. Up/Down = range. Left/Right = cursor. Enter = confirm. Space = brightness auto/manual. Ctrl+D = day/night. Ctrl+Shift+R = PFD/ND reversion.",
+      "type": "interaction",
+      "priority": "low",
+      "verification": ["interaction_test"]
+    },
+    {
+      "id": "REQ-8.1.1",
+      "section": "8.1",
+      "title": "Visual State Machine",
+      "description": "Power-up self-test (PBIT) -> Normal (day/night/twilight auto) -> {High Workload (approach/landing, auto-hide), Degraded (single bus/ADIRU), Maintenance (ground)} -> Shutdown/Reset.",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["state_machine_test"]
+    },
+    {
+      "id": "REQ-8.2.1",
+      "section": "8.2",
+      "title": "Auto Brightness/Color Temp Curve",
+      "description": "0-1 lux: 5-15% brightness, 2000K night. 1-10: 15-40%, 2500K night. 10-100: 40-70%, 3500K twilight. 100-1000: 70-90%, 4500K day. 1000-10000: 90-100%, 6500K bright day. >10000: 100% locked, 6500K direct sun.",
+      "type": "behavior",
+      "priority": "high",
+      "verification": ["photometer_test", "color_temp_test"]
+    },
+    {
+      "id": "REQ-8.2.2",
+      "section": "8.2",
+      "title": "Brightness/Color Temp Transition",
+      "description": "Brightness change 500ms ease, color temp 2s linear. Manual override locks 30s then reverts to auto.",
+      "type": "behavior",
+      "priority": "medium",
+      "verification": ["animation_test", "timing_test"]
+    },
+    {
+      "id": "REQ-9.1.1",
+      "section": "9.1",
+      "title": "Colorblind Mode Red",
+      "description": "Dark red + diagonal hatch pattern for protan/deutan.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["colorblind_simulation_test"]
+    },
+    {
+      "id": "REQ-9.1.2",
+      "section": "9.1",
+      "title": "Colorblind Mode Green",
+      "description": "Teal + dot pattern for protan/deutan.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["colorblind_simulation_test"]
+    },
+    {
+      "id": "REQ-9.1.3",
+      "section": "9.1",
+      "title": "Colorblind Mode Amber",
+      "description": "Orange-yellow + bold border for achromatopsia.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["colorblind_simulation_test"]
+    },
+    {
+      "id": "REQ-9.1.4",
+      "section": "9.1",
+      "title": "Colorblind Mode Cyan",
+      "description": "Blue-violet + dashed border for tritan.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["colorblind_simulation_test"]
+    },
+    {
+      "id": "REQ-9.1.5",
+      "section": "9.1",
+      "title": "Colorblind Activation",
+      "description": "DCP long-press color temp button 5s -> menu select. Persisted to NVRAM across flights.",
+      "type": "interaction",
+      "priority": "medium",
+      "verification": ["interaction_test", "persistence_test"]
+    },
+    {
+      "id": "REQ-9.2.1",
+      "section": "9.2",
+      "title": "High Contrast Mode Trigger",
+      "description": "Ambient < 0.5 lux AND night mode.",
+      "type": "behavior",
+      "priority": "medium",
+      "verification": ["trigger_test"]
+    },
+    {
+      "id": "REQ-9.2.2",
+      "section": "9.2",
+      "title": "High Contrast Mode Effect",
+      "description": "White->#FFFFFF, Black->#000000, all colors saturation +20%, borders +1px.",
+      "type": "visual",
+      "priority": "medium",
+      "verification": ["color_measurement", "geometry_measurement"]
+    },
+    {
+      "id": "REQ-9.3.1",
+      "section": "9.3",
+      "title": "Large Font Mode Scaling",
+      "description": "Base font 1.25x/1.5x/2.0x selectable. Sidebars scale proportionally, core ADI unchanged.",
+      "type": "visual",
+      "priority": "low",
+      "verification": ["geometry_measurement", "layout_test"]
+    },
+    {
+      "id": "REQ-10.1",
+      "section": "10",
+      "title": "TC UI-ADI-001 ADI Geometry Accuracy",
+      "description": "ADIRU inject PIT=10.0°, ROLL=25.0°. Measure horizon tilt and roll pointer angle. Pitch error <=0.1°, roll error <=0.1°.",
+      "type": "test_case",
+      "priority": "critical",
+      "verification": ["geometry_measurement"]
+    },
+    {
+      "id": "REQ-10.2",
+      "section": "10",
+      "title": "TC UI-ASP-001 Speed Tape Band Boundaries",
+      "description": "Weight 500t/flaps 15°/takeoff config. Read PLI/Vls/V2/Vfe positions. Change weight/config. Verify bands follow FMC data <=200ms.",
+      "type": "test_case",
+      "priority": "critical",
+      "verification": ["boundary_test", "timing_test"]
+    },
+    {
+      "id": "REQ-10.3",
+      "section": "10",
+      "title": "TC UI-FMA-001 Mode Transition Animation",
+      "description": "AFDS active HDG/ALT/THR CLB. FCU select NAV/CLB/SPD. Record video, frame-analyze. Armed->capture <=500ms, capture->active <=1s, no dropped frames.",
+      "type": "test_case",
+      "priority": "critical",
+      "verification": ["animation_test", "timing_test"]
+    },
+    {
+      "id": "REQ-10.4",
+      "section": "10",
+      "title": "TC UI-ND-001 Layer Visibility Logic",
+      "description": "ND MAP mode, all layers on. Toggle each off, verify symbol disappears. Switch mode, verify default visibility. Layer toggle immediate <=50ms, mode switch restores defaults.",
+      "type": "test_case",
+      "priority": "high",
+      "verification": ["layer_test", "timing_test"]
+    },
+    {
+      "id": "REQ-10.5",
+      "section": "10",
+      "title": "TC UI-ALERT-001 TCAS RA Priority Preemption",
+      "description": "ND showing PLAN mode. Inject TCAS RA intruder. Verify auto-switch to ROSE NAV 10NM <=200ms. Verify red symbol + vertical speed red arc accurate.",
+      "type": "test_case",
+      "priority": "critical",
+      "verification": ["mode_test", "alert_test", "timing_test"]
+    },
+    {
+      "id": "REQ-10.6",
+      "section": "10",
+      "title": "TC UI-COLOR-001 Day/Night Color Calibration",
+      "description": "Standard light box D65/A. Spectroradiometer measure key color patches. Compare sRGB standard. DeltaE*ab <=3.0, Gamma 2.2±0.1, white point D65/2856K.",
+      "type": "test_case",
+      "priority": "high",
+      "verification": ["color_measurement"]
+    },
+    {
+      "id": "REQ-10.7",
+      "section": "10",
+      "title": "TC UI-RESP-001 Interaction Response Latency",
+      "description": "High-speed camera record knob/button ops. Measure action->visual feedback latency. Knob <=20ms, button <=50ms, touch <=30ms.",
+      "type": "test_case",
+      "priority": "critical",
+      "metric": "knob_latency <= 20ms, button_latency <= 50ms, touch_latency <= 30ms",
+      "verification": ["latency_test"]
+    },
+    {
+      "id": "REQ-10.8",
+      "section": "10",
+      "title": "TC UI-ACCESS-001 Colorblind Mode Effectiveness",
+      "description": "Colorblind mode on. Colorblind simulation filter capture. Verify red/green/amber distinguishable. Simulated colorblind identification accuracy >=95%.",
+      "type": "test_case",
+      "priority": "medium",
+      "metric": "colorblind_accuracy >= 95%",
+      "verification": ["colorblind_simulation_test"]
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "DEL-01",
+      "item": "UI Design Specification Document",
+      "format": "Markdown/PDF",
+      "version_control": "Git + DMS",
+      "notes": "Baseline management"
+    },
+    {
+      "id": "DEL-02",
+      "item": "Symbol Library Vector Files",
+      "format": "SVG (ARINC 661)",
+      "version_control": "Git LFS",
+      "notes": "All state variants included"
+    },
+    {
+      "id": "DEL-03",
+      "item": "Color Configuration Profiles",
+      "format": "JSON + ICC Profile",
+      "version_control": "Git",
+      "notes": "Day/night/twilight/colorblind/high-contrast"
+    },
+    {
+      "id": "DEL-04",
+      "item": "Font Files",
+      "format": "TTF/OTF (ARINC 661 standard)",
+      "version_control": "Artifact repository",
+      "notes": "Multilingual subsets"
+    },
+    {
+      "id": "DEL-05",
+      "item": "Animation Prototypes",
+      "format": "Lottie JSON / After Effects",
+      "version_control": "Design collaboration platform",
+      "notes": "Developer reference implementation"
+    },
+    {
+      "id": "DEL-06",
+      "item": "Interaction Prototypes",
+      "format": "Figma/Sketch source",
+      "version_control": "Design collaboration platform",
+      "notes": "All state transitions"
+    },
+    {
+      "id": "DEL-07",
+      "item": "UI Automation Test Scripts",
+      "format": "Python + pytest + OpenCV",
+      "version_control": "Git",
+      "notes": "CI/CD integrated"
+    },
+    {
+      "id": "DEL-08",
+      "item": "Photometer Test Reports",
+      "format": "PDF",
+      "version_control": "DMS",
+      "notes": "Airworthiness evidence"
+    }
+  ],
+  "version_history": [
+    {
+      "version": "0.1",
+      "date": "2024-10-15",
+      "changes": "Initial draft: layout architecture, core area design",
+      "author": "UI Architect",
+      "review_status": "Internal review passed"
+    },
+    {
+      "version": "0.5",
+      "date": "2024-10-30",
+      "changes": "Added ND, EICAS, alerts, interaction chapters",
+      "author": "UI Engineer",
+      "review_status": "PDR baseline"
+    },
+    {
+      "version": "0.9",
+      "date": "2024-11-10",
+      "changes": "Refined color specs, accessibility, test cases",
+      "author": "Human Factors Expert",
+      "review_status": "CDR baseline"
+    },
+    {
+      "version": "1.0",
+      "date": "2024-11-13",
+      "changes": "Official release, baseline frozen",
+      "author": "Project Manager",
+      "review_status": "TRR passed"
+    }
+  ]
+}
