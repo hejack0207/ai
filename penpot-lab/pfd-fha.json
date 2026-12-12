@@ -1,0 +1,277 @@
+{
+  "document": {
+    "id": "PFD-FHA-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "PFD Primary Flight Display Functional Hazard Assessment",
+    "dal": "A",
+    "standard": "ARP4761 / CS-25.1309 / DO-178C",
+    "related_srd": "PFD-SRD-2024-001",
+    "related_ssa": "PFD-SSA-2024-001"
+  },
+  "methodology": {
+    "approach": "Top-down functional hazard analysis per ARP4761",
+    "classification": "Catastrophic / Hazardous / Major / Minor / No Effect",
+    "criteria": {
+      "Catastrophic": "Multiple fatalities, hull loss",
+      "Hazardous": "Serious/fatal injury to small number, major aircraft damage",
+      "Major": "Significant injury, significant aircraft damage",
+      "Minor": "Minor injury, minor aircraft damage",
+      "No Effect": "No effect on safety"
+    }
+  },
+  "hazards": [
+    {
+      "id": "FHA-PFD-01",
+      "function": "Attitude Display",
+      "failure_condition": "Loss or misleading attitude display (pitch/roll)",
+      "phase": "All phases, critical in IMC, unusual attitudes",
+      "effect": "Spatial disorientation, loss of control, CFIT",
+      "classification": "Catastrophic",
+      "fha_rationale": "Loss of primary attitude reference in IMC leads to spatial disorientation within seconds. Pilot cannot maintain controlled flight without reliable attitude.",
+      "mitigation": [
+        "Dual ADIRU with cross-comparison",
+        "ATT FAIL annunciation within 200ms",
+        "Unusual attitude protection (UAP)",
+        "Standby attitude indicator (independent)"
+      ],
+      "safety_objective": "Probability < 1x10^-9 per flight hour",
+      "allocated_to": ["SRS-PFD-002", "SRS-PFD-003", "SRS-PFD-004", "SR-SAF-001", "SR-SAF-006"]
+    },
+    {
+      "id": "FHA-PFD-02",
+      "function": "Airspeed Display",
+      "failure_condition": "Loss or misleading airspeed display (IAS/Mach)",
+      "phase": "All phases, critical at high speed/low speed margins",
+      "effect": "Stall or overspeed, structural failure, loss of control",
+      "classification": "Hazardous",
+      "fha_rationale": "Incorrect airspeed leads to stall (low speed) or overspeed (high speed). Both can cause loss of control or structural failure.",
+      "mitigation": [
+        "PLI (Protected Low Speed Indicator) always visible",
+        "Stall warning system independent of display",
+        "Speed trend vector for early detection",
+        "FMC V-speed cross-check",
+        "Stick shaker independent"
+      ],
+      "safety_objective": "Probability < 1x10^-7 per flight hour",
+      "allocated_to": ["SRS-PFD-005", "SRS-PFD-006", "SR-SAF-006"]
+    },
+    {
+      "id": "FHA-PFD-03",
+      "function": "Altitude Display",
+      "failure_condition": "Loss or misleading altitude display (baro/radio/selected)",
+      "phase": "All phases, critical in approach/landing",
+      "effect": "CFIT, altitude deviation, separation loss",
+      "classification": "Hazardous",
+      "fha_rationale": "Incorrect altitude leads to CFIT or loss of separation. Critical during approach where DH/MDA must be accurately displayed.",
+      "mitigation": [
+        "Altitude alerting per CS-25.1322",
+        "Radio altitude independent of baro",
+        "DH/MDA aural callouts",
+        "GPWS/TAWS independent terrain warning"
+      ],
+      "safety_objective": "Probability < 1x10^-7 per flight hour",
+      "allocated_to": ["SRS-PFD-007", "SRS-PFD-008", "SR-SAF-006"]
+    },
+    {
+      "id": "FHA-PFD-04",
+      "function": "Heading/Navigation Display",
+      "failure_condition": "Loss or misleading heading/navigation display",
+      "phase": "All phases, critical in approach/landing",
+      "effect": "Navigation error, runway misalignment, CFIT",
+      "classification": "Major",
+      "fha_rationale": "Incorrect heading leads to navigation errors. Can be mitigated by cross-check with standby compass and FMC.",
+      "mitigation": [
+        "Cross-side ADIRU comparison",
+        "Standby magnetic compass",
+        "FMC position cross-check",
+        "TCAS RA preemption overrides ND"
+      ],
+      "safety_objective": "Probability < 1x10^-5 per flight hour",
+      "allocated_to": ["SRS-PFD-009", "SRS-PFD-011", "SRS-PFD-012", "SRS-PFD-013"]
+    },
+    {
+      "id": "FHA-PFD-05",
+      "function": "Flight Mode Annunciation",
+      "failure_condition": "Loss or misleading FMA (mode confusion)",
+      "phase": "All phases, critical in approach/landing",
+      "effect": "Inappropriate control inputs, mode confusion, unstable approach",
+      "classification": "Hazardous",
+      "fha_rationale": "Mode confusion is a leading cause of approach and landing accidents. Pilot must know active/armed modes.",
+      "mitigation": [
+        "Color semantics (green/white/cyan/amber/red)",
+        "Mode transition animations ≤1.5s",
+        "Dual-channel AFDS with cross-check",
+        "FMA long-press detail popup"
+      ],
+      "safety_objective": "Probability < 1x10^-7 per flight hour",
+      "allocated_to": ["SRS-PFD-010", "SR-SAF-005"]
+    },
+    {
+      "id": "FHA-PFD-06",
+      "function": "TCAS RA Display",
+      "failure_condition": "Failure to display TCAS RA or incorrect RA guidance",
+      "phase": "All phases",
+      "effect": "Mid-air collision",
+      "classification": "Catastrophic",
+      "fha_rationale": "TCAS RA is last resort for collision avoidance. Failure to display or incorrect guidance defeats the safety net.",
+      "mitigation": [
+        "TCAS RA preempts ND within 200ms",
+        "Dedicated high-priority path bypassing normal processing",
+        "RA aural independent of display",
+        "Vertical speed tape red no-fly arc"
+      ],
+      "safety_objective": "Probability < 1x10^-9 per flight hour",
+      "allocated_to": ["SRS-PFD-013", "SRS-PFD-015", "SR-SAF-005"]
+    },
+    {
+      "id": "FHA-PFD-07",
+      "function": "Engine Indication",
+      "failure_condition": "Loss or misleading engine parameter display",
+      "phase": "All phases",
+      "effect": "Delayed engine failure recognition, exceedance",
+      "classification": "Major",
+      "fha_rationale": "Engine parameter loss delays failure recognition. EICAS provides cross-check. Exceedance alerts independent.",
+      "mitigation": [
+        "EICAS cross-check",
+        "Limit monitoring with independent alerts",
+        "Trend vectors for early detection"
+      ],
+      "safety_objective": "Probability < 1x10^-5 per flight hour",
+      "allocated_to": ["SRS-PFD-014"]
+    },
+    {
+      "id": "FHA-PFD-07b",
+      "function": "Engine Indication - Exceedance",
+      "failure_condition": "Failure to alert on engine exceedance (N1/EGT/Oil)",
+      "phase": "All phases",
+      "effect": "Engine damage, fire, loss of thrust",
+      "classification": "Hazardous",
+      "fha_rationale": "Unalerted exceedance can lead to engine failure or fire.",
+      "mitigation": [
+        "Independent limit monitoring in Alerting System",
+        "Redline/amber arc visual + master caution",
+        "EICAS exceedance flagging"
+      ],
+      "safety_objective": "Probability < 1x10^-7 per flight hour",
+      "allocated_to": ["SRS-PFD-014", "SRS-PFD-015"]
+    },
+    {
+      "id": "FHA-PFD-08",
+      "function": "Alerting and Warning",
+      "failure_condition": "Loss of warning/caution display, wrong priority, missing aural",
+      "phase": "All phases",
+      "effect": "Delayed/no response to critical failures",
+      "classification": "Hazardous",
+      "fha_rationale": "Wrong priority or missing alerts delay critical pilot response. Master lights provide backup.",
+      "mitigation": [
+        "Priority arbiter (Warning > Caution > Advisory > Status)",
+        "Dedicated TCAS/TAWS/Stall paths",
+        "Master Warning/Caution lights (discrete)",
+        "Aural alerts independent of display"
+      ],
+      "safety_objective": "Probability < 1x10^-7 per flight hour",
+      "allocated_to": ["SRS-PFD-015", "SRS-PFD-016", "SRS-PFD-017", "SRS-PFD-018", "SR-SAF-005"]
+    },
+    {
+      "id": "FHA-PFD-09",
+      "function": "Stall Warning",
+      "failure_condition": "Failure to activate stall warning (visual/aural/tactile)",
+      "phase": "All phases, critical at low speed/high AOA",
+      "effect": "Stall, loss of control",
+      "classification": "Catastrophic",
+      "fha_rationale": "Stall warning is primary protection against stall. Must activate within 200ms with multi-modal cues.",
+      "mitigation": [
+        "Dual trigger: AOA threshold + PLI contact",
+        "Multi-modal: visual (red border/modal) + aural (STALL STALL) + tactile (stick shaker)",
+        "Independent of display processor",
+        "Recovery detection with hysteresis"
+      ],
+      "safety_objective": "Probability < 1x10^-9 per flight hour",
+      "allocated_to": ["SRS-PFD-016", "SR-SAF-006"]
+    },
+    {
+      "id": "FHA-PFD-10",
+      "function": "TAWS/GPWS",
+      "failure_condition": "Failure to display terrain warning or incorrect guidance",
+      "phase": "All phases, critical near terrain",
+      "effect": "CFIT",
+      "classification": "Catastrophic",
+      "fha_rationale": "TAWS is primary CFIT protection. PULL UP command must be displayed and aural.",
+      "mitigation": [
+        "Dedicated TAWS path to Alerting System",
+        "Terrain display: amber caution / red warning",
+        "PULL UP aural + visual command",
+        "GPWS modes: terrain, gear, flaps, windshear"
+      ],
+      "safety_objective": "Probability < 1x10^-9 per flight hour",
+      "allocated_to": ["SRS-PFD-017"]
+    },
+    {
+      "id": "FHA-PFD-11",
+      "function": "Windshear Detection",
+      "failure_condition": "Failure to detect or display windshear warning",
+      "phase": "Takeoff, approach, landing",
+      "effect": "Loss of control during windshear encounter",
+      "classification": "Hazardous",
+      "fha_rationale": "Windshear requires immediate TO/GA response. Warning must be timely and clear.",
+      "mitigation": [
+        "Predictive (caution) and reactive (warning) detection",
+        "TO/GA prompt with warning",
+        "Aural: WINDSHEAR WINDSHEAR WINDSHEAR"
+      ],
+      "safety_objective": "Probability < 1x10^-7 per flight hour",
+      "allocated_to": ["SRS-PFD-018"]
+    },
+    {
+      "id": "FHA-PFD-12",
+      "function": "Display Management (Brightness/Mode/Reversion)",
+      "failure_condition": "Unreadable display (too dim/bright), wrong day/night mode, reversion failure",
+      "phase": "All phases",
+      "effect": "Inability to read primary flight data",
+      "classification": "Major (Hazardous for alert visibility)",
+      "fha_rationale": "Unreadable display prevents use of all PFD functions. Alert visibility must be maintained in all conditions.",
+      "mitigation": [
+        "Ambient light sensor with hysteresis",
+        "Manual brightness override (30s lock)",
+        "High contrast mode auto-trigger < 0.5 lux",
+        "PFD/ND reversion (Ctrl+Shift+R)",
+        "Alert colors maintained in all modes"
+      ],
+      "safety_objective": "Probability < 1x10^-5 per flight hour (display readable), < 1x10^-7 (alert visible)",
+      "allocated_to": ["SRS-PFD-024", "SRS-PFD-026", "SRS-PFD-027", "SRS-PFD-028", "SR-SAF-004", "SR-SAF-007"]
+    }
+  ],
+  "traceability_matrix": {
+    "hazard_to_srs": {
+      "FHA-PFD-01": ["SRS-PFD-002", "SRS-PFD-003", "SRS-PFD-004"],
+      "FHA-PFD-02": ["SRS-PFD-005", "SRS-PFD-006"],
+      "FHA-PFD-03": ["SRS-PFD-007", "SRS-PFD-008"],
+      "FHA-PFD-04": ["SRS-PFD-009", "SRS-PFD-011", "SRS-PFD-012", "SRS-PFD-013"],
+      "FHA-PFD-05": ["SRS-PFD-010"],
+      "FHA-PFD-06": ["SRS-PFD-013", "SRS-PFD-015"],
+      "FHA-PFD-07": ["SRS-PFD-014"],
+      "FHA-PFD-07b": ["SRS-PFD-014", "SRS-PFD-015"],
+      "FHA-PFD-08": ["SRS-PFD-015", "SRS-PFD-016", "SRS-PFD-017", "SRS-PFD-018"],
+      "FHA-PFD-09": ["SRS-PFD-016"],
+      "FHA-PFD-10": ["SRS-PFD-017"],
+      "FHA-PFD-11": ["SRS-PFD-018"],
+      "FHA-PFD-12": ["SRS-PFD-024", "SRS-PFD-026", "SRS-PFD-027", "SRS-PFD-028"]
+    },
+    "hazard_to_safety_objectives": {
+      "FHA-PFD-01": "SR-SAF-001, SR-SAF-006",
+      "FHA-PFD-02": "SR-SAF-006",
+      "FHA-PFD-03": "SR-SAF-006",
+      "FHA-PFD-04": "SRS-PFD-009, SRS-PFD-011",
+      "FHA-PFD-05": "SR-SAF-005",
+      "FHA-PFD-06": "SR-SAF-005",
+      "FHA-PFD-07": "SRS-PFD-014",
+      "FHA-PFD-07b": "SRS-PFD-014, SRS-PFD-015",
+      "FHA-PFD-08": "SR-SAF-005",
+      "FHA-PFD-09": "SR-SAF-006",
+      "FHA-PFD-10": "SR-SAF-005, SR-SAF-006",
+      "FHA-PFD-11": "SR-SAF-005",
+      "FHA-PFD-12": "SR-SAF-004, SR-SAF-007"
+    }
+  }
+}
