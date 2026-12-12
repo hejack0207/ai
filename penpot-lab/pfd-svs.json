@@ -1,0 +1,120 @@
+{
+  "document": {
+    "id": "PFD-SVS-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "Software Verification Standards - PFD Primary Flight Display",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_srs": "PFD-SRS-2024-001"
+  },
+  "verification_approach": {
+    "requirements_based_testing": {
+      "description": "All requirements verified by test. Test cases derived from SRS verification_criteria.",
+      "coverage_goal": "100% of SRS requirements traced to at least one test case",
+      "pass_fail_criteria": "Each test case has explicit pass/fail criteria from SRS"
+    },
+    "structural_coverage": {
+      "statement": "100%",
+      "decision": "100%",
+      "mc_dc": "100% (DAL A)",
+      "function_call": "100%",
+      "tool": "LDRA / VectorCAST qualified per DO-330",
+      "justification": "Uncovered code requires justification and SQA approval"
+    },
+    "robustness_testing": {
+      "boundary_values": "All input ranges tested at min, max, min-1, max+1, nominal",
+      "equivalence_partitioning": "Valid/invalid partitions for each input",
+      "error_injection": "Invalid data, missing data, out-of-range, timing violations",
+      "stress_timing": "Maximum rate inputs, simultaneous failures, resource exhaustion"
+    }
+  },
+  "verification_levels": {
+    "unit_test": {
+      "scope": "Individual functions / generated code modules",
+      "environment": "Host (x86-64) with mock RTOS",
+      "coverage": "MC/DC per module",
+      "automation": "Automated via CI on every commit",
+      "entry": "Code review complete, static analysis clean",
+      "exit": "All unit tests pass, MC/DC 100%, no high/medium findings"
+    },
+    "component_integration_test": {
+      "scope": "Component internal interfaces, data flows",
+      "environment": "Target hardware board",
+      "coverage": "Interface coverage per SDS",
+      "automation": "Automated test harness",
+      "entry": "Unit tests passed",
+      "exit": "All component integration tests pass"
+    },
+    "subsystem_integration_test": {
+      "scope": "Subsystem external interfaces (ADIRU, FCU, FMC, EICAS, TCAS, Display, DCP)",
+      "environment": "Target hardware with I/O simulators",
+      "coverage": "Interface coverage per ICD",
+      "automation": "Semi-automated with stimulus scripts",
+      "entry": "Component integration tests passed",
+      "exit": "All subsystem tests pass, timing verified"
+    },
+    "system_test": {
+      "scope": "Full PFD system on target processor with RTOS",
+      "environment": "Iron Bird / HIL simulator with real avionics bus",
+      "coverage": "Requirements coverage per SRS",
+      "automation": "Test procedures executed per VTP",
+      "entry": "Subsystem tests passed, VTP approved",
+      "exit": "All system tests pass, requirements coverage 100%"
+    },
+    "aircraft_integration_test": {
+      "scope": "PFD integrated with aircraft avionics",
+      "environment": "Flight test aircraft",
+      "coverage": "Operational scenarios per CS-25",
+      "automation": "Manual execution per flight test plan",
+      "entry": "System tests passed, flight test readiness",
+      "exit": "Flight test reports, anomaly resolution"
+    }
+  },
+  "test_categories": {
+    "functional": "Verify each SRS requirement per verification_criteria",
+    "interface": "Verify ICD compliance (ARINC 429/664 labels, ARINC 661 SVD, DCP discrete)",
+    "performance": "Latency <= 100ms, frame rate 60Hz, CPU <= 70%, memory <= 80%",
+    "timing": "Determinism, jitter, scheduling compliance, interrupt latency",
+    "robustness": "Boundary, error injection, fault tolerance, degradation",
+    "safety": "Failure condition simulation, alert prioritization, BIT effectiveness",
+    "security": "Not applicable (closed system, no external network)",
+    "human_factors": "Display readability, color conformance, alert recognition, mode awareness"
+  },
+  "test_environment": {
+    "host": "Linux x86-64, CI/CD pipeline",
+    "target": "PFD processor board with RTOS",
+    "simulators": ["ADIRU Stimulator", "FCU Simulator", "FMC Simulator", "EICAS Simulator", "TCAS/TAWS Simulator", "Display Capture/Analysis", "DCP Simulator", "Ambient Light Simulator"],
+    "tools": ["LDRA (coverage)", "VectorCAST (unit test)", "Polyspace (static analysis)", "Wireshark (bus analysis)", "Oscilloscope (timing)", "Photometer/Colorimeter (display)"],
+    "automation_framework": "Python/pytest + custom hardware abstraction layer"
+  },
+  "anomaly_handling": {
+    "classification": {
+      "Critical": "Safety impact, DAL A requirement failure, system crash",
+      "High": "DAL A requirement failure without safety impact",
+      "Medium": "DAL B/C requirement failure, performance degradation",
+      "Low": "Cosmetic, documentation"
+    },
+    "process": "Record -> Assess -> Root Cause -> Fix -> Regression -> Verify -> Close",
+    "regression": "Full regression suite for Critical/High; affected area for Medium/Low"
+  },
+  "coverage_analysis": {
+    "collection": "Instrumented builds on target hardware",
+    "analysis": "Merge coverage from all test levels",
+    "reporting": "Per module, per requirement, per test level",
+    "uncovered_code": "Justification required for each uncovered element"
+  },
+  "verification_records": {
+    "required": [
+      "Test Procedures (VTP)",
+      "Test Cases with pass/fail criteria",
+      "Test Results (actual vs expected)",
+      "Coverage Analysis Reports",
+      "Anomaly Reports",
+      "Regression Test Records",
+      "Tool Qualification Evidence"
+    ],
+    "retention": "Life of program + 10 years"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "document": {
+    "id": "PFD-SDS-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "Software Design Standards - PFD Primary Flight Display",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C, ARINC 661",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_sddp": "PFD-SDDP-2024-001"
+  },
+  "design_principles": {
+    "modularity": "High cohesion, low coupling. Components aligned with SRS functional allocation.",
+    "partitioning": "Spatial and temporal partitioning per ARINC 653. DAL A partition for flight-critical functions.",
+    "determinism": "Fixed-time execution, no dynamic memory allocation after initialization, bounded loops.",
+    "robustness": "Defensive programming, input validation, error detection/containment, fail-safe defaults.",
+    "traceability": "Every design element traced to SRS requirement. Bidirectional traceability maintained."
+  },
+  "architectural_design": {
+    "top_level_structure": {
+      "partitions": [
+        {"name": "Display Management", "dal": "A", "components": ["ARINC 661 Server", "Symbol Rendering", "Frame Composition", "VSYNC Sync"]},
+        {"name": "Flight Data Processing", "dal": "A", "components": ["ADIRU Interface", "Attitude Computation", "Airspeed Computation", "Altitude Computation", "Heading Computation"]},
+        {"name": "Navigation Display", "dal": "A", "components": ["ND Mode Manager", "Layer Manager", "Symbol Manager", "Map Projection", "TCAS/TAWS Overlay"]},
+        {"name": "Engine Indication", "dal": "B", "components": ["EICAS Interface", "Engine Parameter Processing", "Trend Computation", "Limit Monitoring"]},
+        {"name": "Alerting System", "dal": "A", "components": ["Alert Manager", "Priority Arbiter", "Aural Interface", "Visual Annunciation", "BIT Manager"]},
+        {"name": "Mode Management", "dal": "A", "components": ["FCU Interface", "FMA Processor", "AFDS Mode Logic", "State Machine"]},
+        {"name": "Display Control", "dal": "B", "components": ["DCP Interface", "Brightness Control", "Color Mode Manager", "Contrast Control"]},
+        {"name": "Platform Services", "dal": "A", "components": ["RTOS Abstraction", "Time Services", "Memory Management", "Communication Services", "Health Monitoring"]}
+      ]
+    },
+    "scheduling": {
+      "major_frame": "16.67ms (60Hz)",
+      "minor_frames": "4 x 4.167ms",
+      "partition_slots": [
+        {"partition": "Display Management", "budget": "6ms", "frequency": "60Hz"},
+        {"partition": "Flight Data Processing", "budget": "4ms", "frequency": "50Hz"},
+        {"partition": "Navigation Display", "budget": "3ms", "frequency": "30Hz"},
+        {"partition": "Engine Indication", "budget": "1ms", "frequency": "10Hz"},
+        {"partition": "Alerting System", "budget": "1ms", "frequency": "60Hz"},
+        {"partition": "Mode Management", "budget": "1ms", "frequency": "20Hz"},
+        {"partition": "Display Control", "budget": "0.5ms", "frequency": "10Hz"},
+        {"partition": "Platform Services", "budget": "0.5ms", "frequency": "60Hz"}
+      ]
+    },
+    "memory_map": {
+      "code": "0x00000000 - 0x00FFFFFF (16MB)",
+      "ro_data": "0x01000000 - 0x01FFFFFF (16MB)",
+      "rw_data": "0x02000000 - 0x02FFFFFF (16MB)",
+      "stack": "0x03000000 - 0x030FFFFF (1MB per partition)",
+      "heap": "None (static allocation only)",
+      "nvram": "0x04000000 - 0x0400FFFF (64KB)",
+      "framebuffer": "0x05000000 - 0x05FFFFFF (16MB, double-buffered)",
+      "shared_memory": "0x06000000 - 0x06FFFFFF (16MB, inter-partition)"
+    }
+  },
+  "detailed_design_standards": {
+    "component_structure": {
+      "interface": "Public header with function prototypes, data types, error codes",
+      "private": "Static functions and data not exposed",
+      "initialization": "Single init function called at partition start",
+      "cyclic": "Single periodic function per minor frame slot",
+      "shutdown": "Single cleanup function"
+    },
+    "data_flow": {
+      "principle": "Unidirectional data flow where possible. Producer-consumer via shared memory with sequence counters.",
+      "validation": "All inputs validated at partition boundary. Range, rate-of-change, validity flags checked.",
+      "timestamping": "All sensor data timestamped at source. Age checked before use (max 2 frames)."
+    },
+    "error_handling": {
+      "categories": ["Transient (retry)", "Permanent (fail-safe)", "Configuration (alert maintenance)"],
+      "strategy": "Detect -> Contain -> Report -> Recover/Degrade",
+      "reporting": "All errors logged to health monitor with timestamp, partition, error code, context"
+    },
+    "interfaces": {
+      "external": "ARINC 429/664 via platform communication services. Defined in ICD documents.",
+      "internal": "Shared memory with double-buffering and sequence locks. ARINC 661 server API for display.",
+      "discrete": "DCP via GPIO/interrupt. Debounced and validated."
+    }
+  },
+  "arinc_661_design": {
+    "server_structure": {
+      "layers": ["Base Layer (kernel, widgets)", "Widget Layer (standard widgets)", "Application Layer (PFD-specific widgets)"],
+      "widgets": [
+        {"name": "PFD_Attitude", "type": "Custom", "description": "Sky/ground, horizon, pitch scale, roll scale, aircraft symbol, flight director"},
+        {"name": "PFD_SpeedTape", "type": "Custom", "description": "Vertical tape with color bands, V-speeds, trend vector"},
+        {"name": "PFD_AltitudeTape", "type": "Custom", "description": "Vertical tape with pointers, SEL ALT, DH/MDA, VS"},
+        {"name": "PFD_Heading", "type": "Custom", "description": "Arc/Full compass, pointers, wind, track"},
+        {"name": "PFD_FMA", "type": "Custom", "description": "3x5 mode matrix with color semantics"},
+        {"name": "ND_Map", "type": "Custom", "description": "Plan/Rose modes, layers, symbols, cursor"},
+        {"name": "EICAS_Engine", "type": "Custom", "description": "Circular gauges, digital readouts, trends"},
+        {"name": "Alert_Annunciator", "type": "Custom", "description": "Prioritized message list, master lights"}
+      ]
+    },
+    "symbol_definition": "All symbols in SVD (Server Definition File) per ARINC 661. Vector graphics (SVG source), raster fallback. State variants: normal, highlighted, failed, dimmed.",
+    "animation": "Declarative animations in SVD: transitions, flashing, pulsing. Max 60fps. GPU accelerated where available."
+  },
+  "design_representation": {
+    "architecture": "SysML block definition diagrams + internal block diagrams",
+    "behavior": "State machines (Stateflow) for mode logic, alerting, BIT",
+    "data_flow": "Data flow diagrams for sensor processing pipelines",
+    "interfaces": "ICD documents (ARINC 429/664 labels, ARINC 661 SVD)",
+    "traceability": "DOORS/Jama trace links: SRS requirement -> Design element -> Code module"
+  },
+  "design_reviews": {
+    "preliminary_design_review": "At PDR: Architecture, partitioning, scheduling, memory map, interface allocation",
+    "critical_design_review": "At CDR: Detailed design, algorithms, state machines, ARINC 661 widgets, error handling"
+  }
+}

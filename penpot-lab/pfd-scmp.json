@@ -1,0 +1,106 @@
+{
+  "document": {
+    "id": "PFD-SCMP-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "Software Configuration Management Plan - PFD Primary Flight Display",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_sddp": "PFD-SDDP-2024-001"
+  },
+  "cm_organization": {
+    "cm_manager": "TBD",
+    "cm_team": 1,
+    "responsibilities": ["Configuration identification", "Change control", "Status accounting", "Configuration audits", "Release management"]
+  },
+  "configuration_identification": {
+    "cis": [
+      {"ci_id": "CI-PFD-SRS", "name": "Software Requirements Specification", "type": "Document", "format": "JSON/PDF", "baseline": "PDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SDS", "name": "Software Design Standards", "type": "Document", "format": "PDF", "baseline": "PDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SCS", "name": "Software Coding Standards", "type": "Document", "format": "PDF", "baseline": "PDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SDD", "name": "Software Design Description", "type": "Document", "format": "JSON/PDF", "baseline": "CDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SRC", "name": "Source Code", "type": "Code", "format": "C/Simulink", "baseline": "CDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SVS", "name": "Software Verification Standards", "type": "Document", "format": "PDF", "baseline": "CDR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-VTP", "name": "Verification Test Procedures", "type": "Document", "format": "JSON/PDF", "baseline": "TRR", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-TEST", "name": "Test Cases and Results", "type": "Test", "format": "JSON/CSV", "baseline": "FCA", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-COV", "name": "Coverage Analysis Reports", "type": "Report", "format": "HTML/PDF", "baseline": "FCA", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-BIN", "name": "Executable Binary", "type": "Binary", "format": "ELF", "baseline": "FCA", "repository": "Git LFS", "branch": "releases"},
+      {"ci_id": "CI-PFD-PDI", "name": "Parameter Data Items", "type": "Data", "format": "JSON", "baseline": "FCA", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-SCI", "name": "Software Configuration Index", "type": "Document", "format": "JSON/PDF", "baseline": "PCA", "repository": "Git", "branch": "main"},
+      {"ci_id": "CI-PFD-ARINC661", "name": "ARINC 661 Server Definition File", "type": "Data", "format": "XML/SVD", "baseline": "CDR", "repository": "Git LFS", "branch": "main"}
+    ],
+    "identification_scheme": "CI-PFD-<TYPE>-<NNN>-<VERSION>",
+    "versioning": "Semantic versioning (MAJOR.MINOR.PATCH) for code; Document revision (1.0, 1.1, 2.0) for documents"
+  },
+  "change_control": {
+    "process": "All changes via Change Request (CR) in Jira/GitLab",
+    "phases": {
+      "pre_pdr": "Informal - developer commits directly to feature branches, PR review",
+      "post_pdr": "Formal - CR required, CCB approval, impact analysis, SQA sign-off",
+      "post_cdr": "Strict - CR + CCB + certification impact analysis, possible re-verification",
+      "post_fca": "Emergency only - CR + CCB + Program Manager + Certification Authority notification"
+    },
+    "ccb": {
+      "members": ["Project Manager (Chair)", "Software Lead", "Systems Lead", "SQA Lead", "Certification Rep", "CM Manager"],
+      "meeting_frequency": "Weekly during active development; ad-hoc for urgent",
+      "decision_criteria": ["Safety impact", "Schedule impact", "Cost impact", "Certification impact", "Technical merit"]
+    },
+    "cr_fields": ["CR_ID", "Title", "Description", "Reason", "Affected_CIs", "Impact_Analysis", "Safety_Assessment", "Proposed_Solution", "Test_Plan", "Schedule", "Approval_Status", "Implementation_Status", "Verification_Status"]
+  },
+  "status_accounting": {
+    "reports": [
+      {"report": "Daily Build Status", "audience": "Development Team", "content": ["Build success/fail", "New defects", "Open CRs"]},
+      {"report": "Weekly CM Status", "audience": "Project Manager, Software Lead", "content": ["CI versions", "Open CRs by status", "Baseline status"]},
+      {"report": "Milestone CM Summary", "audience": "Review Board", "content": ["Baseline contents", "Changes since last baseline", "Open CRs", "SCI draft"]}
+    ],
+    "tracking_tool": "Jira/GitLab with Git integration"
+  },
+  "configuration_audits": {
+    "fca": {
+      "timing": "After all verification complete",
+      "scope": ["All requirements verified", "All test procedures executed", "Coverage 100% MC/DC", "All anomalies resolved", "All CIs match approved baseline"],
+      "team": ["SQA", "CM", "Verification Lead", "Certification Rep"],
+      "output": "FCA Report with findings and recommendations"
+    },
+    "pca": {
+      "timing": "After FCA closure",
+      "scope": ["All CIs identified in SCI", "CI versions match delivered configuration", "Delivery media verified", "All documents complete"],
+      "team": ["SQA", "CM", "Certification Rep"],
+      "output": "PCA Report, final SCI"
+    }
+  },
+  "release_management": {
+    "release_types": [
+      {"type": "Internal Development", "frequency": "Daily", "criteria": "Build passes static analysis, unit tests", "distribution": "Dev team only"},
+      {"type": "Integration", "frequency": "Per integration stage", "criteria": "Component tests passed", "distribution": "Integration test team"},
+      {"type": "Milestone", "frequency": "SRR, PDR, CDR, TRR", "criteria": "Milestone exit criteria met", "distribution": "Review board, Certification"},
+      {"type": "Certification", "frequency": "FCA, PCA", "criteria": "All verification complete, anomalies resolved", "distribution": "Certification authority"}
+    ],
+    "release_process": "Tag in Git (vX.Y.Z-milestone), build from tag, sign binaries, package with release notes, SCI excerpt"
+  },
+  "tool_management": {
+    "tools_under_cm": [
+      {"tool": "Git", "version": "2.x", "purpose": "Version control", "cm_control": "Yes"},
+      {"tool": "Jira/GitLab", "version": "Current", "purpose": "Issue/CR tracking", "cm_control": "Yes"},
+      {"tool": "Simulink/Stateflow", "version": "R2024a", "purpose": "Model-based design", "cm_control": "Yes"},
+      {"tool": "Embedded Coder", "version": "R2024a", "purpose": "Code generation", "cm_control": "Yes"},
+      {"tool": "Compiler (Diab/GHS)", "version": "Qualified version", "purpose": "Compilation", "cm_control": "Yes"},
+      {"tool": "RTOS (VxWorks 653)", "version": "Certified version", "purpose": "Runtime", "cm_control": "Yes"},
+      {"tool": "Static Analysis (Polyspace)", "version": "Qualified version", "purpose": "Static analysis", "cm_control": "Yes"},
+      {"tool": "Coverage (LDRA)", "version": "Qualified version", "purpose": "Coverage analysis", "cm_control": "Yes"}
+    ],
+    "tool_baselines": "Tool versions frozen at PDR; changes require CCB + tool re-qualification"
+  },
+  "archive_and_backup": {
+    "repository": "Git (primary) + GitLab/GitHub (mirror)",
+    "backup_frequency": "Daily incremental, weekly full",
+    "retention": "Life of program + 10 years",
+    "offsite": "Geographically separated backup"
+  },
+  "vendor_cm": {
+    "rtos": "Vendor delivers certified baseline; project maintains patch branch if needed",
+    "tools": "Vendor qualification kits archived; project-specific supplements under CM",
+    "hardware": "Display unit, processor - hardware CI managed per DO-254 coordination"
+  }
+}

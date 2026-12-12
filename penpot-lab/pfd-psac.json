@@ -1,0 +1,123 @@
+{
+  "document": {
+    "id": "PFD-PSAC-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "Plan for Software Aspects of Certification - PFD Primary Flight Display",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C",
+    "related_srs": "PFD-SRS-2024-001",
+    "related_fha": "PFD-FHA-2024-001",
+    "related_ssa": "PFD-SSA-2024-001"
+  },
+  "project_overview": {
+    "system_name": "Primary Flight Display (PFD)",
+    "aircraft_type": "Transport Category (CS-25/CCAR-25)",
+    "software_level": "DAL A",
+    "development_approach": "Model-based design with ARINC 661 server",
+    "target_hardware": "Display Unit: 8.4\"/10.1\" LCD, 1600x1200, ARGB8888; Processing: Multi-core ARM, DAL A RTOS",
+    "interfaces": ["ADIRU (ARINC 429/664)", "FCU (ARINC 429/664)", "FMC (ARINC 429/664)", "EICAS (ARINC 429/664)", "TCAS/TAWS (ARINC 429/664)", "Display (ARINC 661)", "DCP (Discrete/ARINC 429)", "Maintenance (ARINC 429/664)"]
+  },
+  "psac_sections": {
+    "3.1_system_overview": {
+      "description": "PFD provides primary flight reference including attitude, airspeed, altitude, heading, navigation, engine indications, and alerting per CS-25.1322, CS-25.1335, CS-25.1581.",
+      "functions": ["Attitude reference", "Airspeed/altitude display", "Navigation display", "Engine indication", "Alerting/warning", "Mode annunciation", "Display management"]
+    },
+    "3.2_software_levels": {
+      "description": "All PFD software functions assigned DAL A per FHA-PFD-2024-001. No partitioning of DAL levels within PFD application.",
+      "levels": {"DAL_A": ["All PFD functions"], "DAL_B": ["None"], "DAL_C": ["None"], "DAL_D": ["None"]}
+    },
+    "3.3_development_processes": {
+      "planning": ["PSAC (this document)", "SDDP - Software Development Plan", "SQAP - Software Quality Assurance Plan", "SCMP - Software Configuration Management Plan"],
+      "development": ["SRS - Software Requirements Standards", "SDS - Software Design Standards", "SCS - Software Coding Standards", "SDD - Software Design Description"],
+      "verification": ["SVS - Software Verification Standards", "VTP - Verification Test Procedures", "Test Cases", "Test Results", "Coverage Analysis"],
+      "configuration": ["SCI - Software Configuration Index", "SCM - Configuration Management Records"],
+      "quality": ["SQA Records", "Process Assurance Records", "Tool Qualification Records"]
+    },
+    "3.4_development_environment": {
+      "requirements_tool": "DOORS Next / Jama Connect (qualified per DO-330)",
+      "design_tool": "Simulink/Stateflow with DO-178C qualification kit (qualified per DO-330)",
+      "code_generator": "Embedded Coder (qualified per DO-330 Tool Qualification)",
+      "compiler": "Wind River Diab Compiler / Green Hills (qualified for target)",
+      "rtos": "Wind River VxWorks 653 / LynxOS-178 (DAL A certified)",
+      "static_analysis": "Polyspace / LDRA (qualified per DO-330)",
+      "coverage": "LDRA / VectorCAST (MC/DC qualified)",
+      "version_control": "Git with signed commits, branch protection, traceability hooks",
+      "ci_cd": "Jenkins/GitLab CI with automated build, static analysis, unit test, coverage"
+    },
+    "3.5_verification_approach": {
+      "requirements_based_testing": "100% requirements coverage with test cases traced to SRS. Each requirement has pass/fail criteria.",
+      "structural_coverage": {
+        "statement": "100%",
+        "decision": "100%",
+        "mc_dc": "100% (DAL A)",
+        "function_call": "100%"
+      },
+      "robustness_testing": "Boundary value analysis, equivalence partitioning, error injection, timing/stress testing",
+      "integration_testing": "Incremental: unit -> subsystem -> system -> aircraft integration",
+      "regression_testing": "Automated regression suite on every commit; full regression at milestones",
+      "hardware_in_loop": "HIL simulation with real ADIRU/FCU/FMC stimulators",
+      "flight_test": "Development flight test per CS-25 Appendix"
+    },
+    "3.6_tool_qualification": {
+      "tql_1_criteria": "Tool output part of certification evidence; tool error could affect safety",
+      "qualified_tools": [
+        {"tool": "Requirements Management (DOORS/Jama)", "tql": "TQL-1", "qualification": "DO-330 Tool Qualification Kit"},
+        {"tool": "Model-Based Design (Simulink/Stateflow)", "tql": "TQL-1", "qualification": "DO-330 MathWorks Qualification Kit"},
+        {"tool": "Code Generator (Embedded Coder)", "tql": "TQL-1", "qualification": "DO-330 MathWorks Qualification Kit"},
+        {"tool": "Compiler (Diab/GHS)", "tql": "TQL-1", "qualification": "Vendor DO-178C Qualification Kit"},
+        {"tool": "Static Analysis (Polyspace/LDRA)", "tql": "TQL-1", "qualification": "DO-330 Vendor Qualification Kit"},
+        {"tool": "Coverage Analyzer (LDRA/VectorCAST)", "tql": "TQL-1", "qualification": "DO-330 Vendor Qualification Kit"}
+      ]
+    },
+    "3.7_reuse_previously_developed": {
+      "description": "No previously developed software reused. All software newly developed for this program.",
+      "reused_components": []
+    },
+    "3.8_parameter_data_items": {
+      "description": "Configuration parameters stored in NVRAM: display brightness curves, color vision mode, contrast settings, unit preferences. All parameters verified per DO-178C Section 11.20.",
+      "items": [
+        {"id": "PDI-001", "name": "Brightness_Curve", "type": "float[10]", "criticality": "DAL B", "verification": "Range check, monotonicity"},
+        {"id": "PDI-002", "name": "Color_Vision_Mode", "type": "enum", "criticality": "DAL C", "verification": "Valid enum value"},
+        {"id": "PDI-003", "name": "Contrast_Settings", "type": "uint8[3]", "criticality": "DAL C", "verification": "Range check"},
+        {"id": "PDI-004", "name": "Unit_Preferences", "type": "bitfield", "criticality": "DAL C", "verification": "Valid combination"}
+      ]
+    },
+    "3.9_configuration_management": {
+      "tool": "Git with Git LFS for binaries",
+      "branching_strategy": "main (release), develop (integration), feature/* (features), hotfix/* (urgent fixes)",
+      "baselines": ["SRR - System Requirements Review", "PDR - Preliminary Design Review", "CDR - Critical Design Review", "TRR - Test Readiness Review", "FCA - Functional Configuration Audit", "PCA - Physical Configuration Audit"],
+      "change_control": "All changes via CR/CCB after PDR. Emergency fixes via hotfix branch with expedited review."
+    },
+    "3.10_quality_assurance": {
+      "sqap": "SQAP-PFD-2024-001",
+      "audits": ["Process audit at SRR, PDR, CDR, TRR", "Product audit at FCA/PCA", "Tool qualification audit"],
+      "metrics": ["Requirements volatility", "Defect density", "Coverage trends", "Schedule variance"]
+    },
+    "3.11_liaison": {
+      "certification_authority": "CAAC / EASA",
+      "meetings": ["SRR", "PDR", "CDR", "TRR", "FCA", "PCA"],
+      "deliverables_per_milestone": {
+        "SRR": ["PSAC", "SDDP", "SQAP", "SCMP", "FHA (draft)"],
+        "PDR": ["SRS", "SDD (preliminary)", "SDS", "SCS", "SVS", "FHA (final)", "SSA (preliminary)"],
+        "CDR": ["SDD (complete)", "Source code (complete)", "VTP", "SSA (final)"],
+        "TRR": ["Test procedures (approved)", "Test environment ready", "Coverage analysis plan"],
+        "FCA": ["All verification complete", "Coverage 100% MC/DC", "All anomalies resolved"],
+        "PCA": ["SCI final", "All configuration items identified", "Delivery package ready"]
+      }
+    }
+  },
+  "schedule_milestones": [
+    {"milestone": "SRR", "target_date": "2024-12", "exit_criteria": ["PSAC approved", "FHA draft reviewed", "Plans baselined"]},
+    {"milestone": "PDR", "target_date": "2025-03", "exit_criteria": ["SRS baselined", "Preliminary SDD reviewed", "Standards baselined", "FHA finalized"]},
+    {"milestone": "CDR", "target_date": "2025-06", "exit_criteria": ["SDD complete", "Code complete", "VTP drafted", "SSA finalized"]},
+    {"milestone": "TRR", "target_date": "2025-09", "exit_criteria": ["Test procedures approved", "Test env qualified", "Regression suite passing"]},
+    {"milestone": "FCA", "target_date": "2025-12", "exit_criteria": ["All tests passed", "MC/DC 100%", "No open high-severity anomalies"]},
+    {"milestone": "PCA", "target_date": "2026-01", "exit_criteria": ["SCI final", "All CIs delivered", "Certification package ready"]}
+  ],
+  "resources": {
+    "personnel": {"software_engineers": 12, "verification_engineers": 8, "sqa": 2, "config_manager": 1, "tool_qualification": 2},
+    "facilities": ["Development labs", "Integration test benches", "HIL simulator", "Flight test aircraft"],
+    "budget_ref": "Program Budget Rev 3"
+  }
+}

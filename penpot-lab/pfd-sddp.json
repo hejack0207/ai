@@ -1,0 +1,126 @@
+{
+  "document": {
+    "id": "PFD-SDDP-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "Software Development Plan - PFD Primary Flight Display",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_srs": "PFD-SRS-2024-001"
+  },
+  "project_organization": {
+    "project_manager": "TBD",
+    "software_lead": "TBD",
+    "verification_lead": "TBD",
+    "sqa_lead": "TBD",
+    "config_manager": "TBD",
+    "team_structure": {
+      "requirements_team": 3,
+      "design_team": 4,
+      "coding_team": 5,
+      "verification_team": 8,
+      "tools_team": 2
+    }
+  },
+  "development_processes": {
+    "requirements_process": {
+      "description": "High-level requirements -> Low-level requirements -> Derived requirements",
+      "activities": [
+        "Capture system requirements from FHA/SSA",
+        "Develop SRS with traceability to FHA",
+        "Review SRS for completeness, correctness, consistency",
+        "Baseline SRS at PDR",
+        "Manage changes via CR/CCB after PDR"
+      ],
+      "entry_criteria": ["FHA preliminary complete", "System requirements available"],
+      "exit_criteria": ["SRS baselined", "All requirements traceable to FHA", "No TBDs", "Review records complete"]
+    },
+    "design_process": {
+      "description": "Architectural design -> Detailed design -> Interface design",
+      "activities": [
+        "Define software architecture (partitioning, scheduling, memory map)",
+        "Decompose into software components with interfaces",
+        "Define data flows and control flows",
+        "Specify detailed algorithms for each component",
+        "Define ARINC 661 server interface and symbol mapping",
+        "Develop SDD with traceability to SRS",
+        "Review SDD at CDR"
+      ],
+      "entry_criteria": ["SRS baselined", "Hardware interface specs available"],
+      "exit_criteria": ["SDD baselined", "Architecture review complete", "Interface control documents signed", "All SRS requirements allocated to design elements"]
+    },
+    "coding_process": {
+      "description": "Model-based code generation with manual coding for platform adaptation",
+      "activities": [
+        "Implement components in Simulink/Stateflow per SCS",
+        "Generate C code via Embedded Coder",
+        "Write platform adaptation layer (RTOS abstraction, drivers)",
+        "Static analysis on generated + manual code",
+        "Code review per SCS checklist",
+        "Unit test development in parallel"
+      ],
+      "entry_criteria": ["SDD baselined", "SCS approved", "Tools qualified"],
+      "exit_criteria": ["Source code complete", "Static analysis clean (no high/medium)", "Code review records", "Unit test procedures drafted", "Traceability code<->design<->requirements"]
+    },
+    "integration_process": {
+      "description": "Incremental integration: component -> subsystem -> system -> aircraft",
+      "stages": [
+        {"stage": "Component Integration", "description": "Individual components compiled and linked, interface tested", "environment": "Host-based simulation"},
+        {"stage": "Subsystem Integration", "description": "Related components integrated (e.g., attitude subsystem: ADIRU interface + processing + display)", "environment": "Target hardware board"},
+        {"stage": "System Integration", "description": "All subsystems integrated on target processor with RTOS", "environment": "Target hardware with I/O simulators"},
+        {"stage": "Aircraft Integration", "description": "PFD integrated with aircraft avionics bus", "environment": "Iron Bird / Flight test aircraft"}
+      ],
+      "entry_criteria": ["Unit tests passed", "Component integration tests passed"],
+      "exit_criteria": ["All integration tests passed", "Interface timing verified", "No unresolved interface defects"]
+    }
+  },
+  "standards_compliance": {
+    "requirements_standard": "DO-178C Section 6.3, ARP4754A",
+    "design_standard": "DO-178C Section 6.4, ARINC 661",
+    "coding_standard": "MISRA C:2012 + DO-178C supplements (naming, commenting, complexity)",
+    "verification_standard": "DO-178C Section 6.5, DO-330 for tool qualification",
+    "configuration_standard": "DO-178C Section 7, CMMI-DEV Maturity Level 3"
+  },
+  "schedule_and_milestones": {
+    "milestones": [
+      {"name": "Project Kickoff", "date": "2024-11", "deliverables": ["Project charter", "Team assignments"]},
+      {"name": "SRR", "date": "2024-12", "deliverables": ["PSAC", "SDDP", "SQAP", "SCMP", "FHA draft"]},
+      {"name": "SRS Draft", "date": "2025-01", "deliverables": ["SRS v0.9"]},
+      {"name": "PDR", "date": "2025-03", "deliverables": ["SRS v1.0 baselined", "SDD preliminary", "Standards baselined"]},
+      {"name": "SDD Draft", "date": "2025-04", "deliverables": ["SDD v0.9"]},
+      {"name": "CDR", "date": "2025-06", "deliverables": ["SDD v1.0 baselined", "Source code complete", "VTP draft"]},
+      {"name": "Code Complete", "date": "2025-07", "deliverables": ["All source code", "Static analysis reports", "Unit test results"]},
+      {"name": "Integration Complete", "date": "2025-08", "deliverables": ["Integration test reports"]},
+      {"name": "TRR", "date": "2025-09", "deliverables": ["Test procedures approved", "Test environment ready"]},
+      {"name": "System Test Complete", "date": "2025-11", "deliverables": ["All test cases executed", "Coverage analysis complete"]},
+      {"name": "FCA", "date": "2025-12", "deliverables": ["All verification complete", "Anomalies resolved"]},
+      {"name": "PCA", "date": "2026-01", "deliverables": ["SCI final", "Certification package"]}
+    ]
+  },
+  "risk_management": {
+    "risks": [
+      {"id": "RSK-001", "description": "Tool qualification delays", "probability": "Medium", "impact": "High", "mitigation": "Start qualification early; have fallback manual processes"},
+      {"id": "RSK-002", "description": "RTOS certification delays", "probability": "Low", "impact": "High", "mitigation": "Use pre-certified RTOS; engage vendor early"},
+      {"id": "RSK-003", "description": "Requirements volatility after PDR", "probability": "Medium", "impact": "Medium", "mitigation": "Strict CCB process; impact analysis for all changes"},
+      {"id": "RSK-004", "description": "MC/DC coverage gaps in generated code", "probability": "Medium", "impact": "High", "mitigation": "Model coverage analysis early; add model test cases"},
+      {"id": "RSK-005", "description": "Integration timing issues on target", "probability": "High", "impact": "Medium", "mitigation": "Early target integration; timing analysis from design phase"}
+    ]
+  },
+  "deliverables": [
+    {"id": "DEL-SDDP-001", "name": "PSAC", "phase": "Planning", "review": "SRR"},
+    {"id": "DEL-SDDP-002", "name": "SDDP", "phase": "Planning", "review": "SRR"},
+    {"id": "DEL-SDDP-003", "name": "SQAP", "phase": "Planning", "review": "SRR"},
+    {"id": "DEL-SDDP-004", "name": "SCMP", "phase": "Planning", "review": "SRR"},
+    {"id": "DEL-SDDP-005", "name": "SRS", "phase": "Requirements", "review": "PDR"},
+    {"id": "DEL-SDDP-006", "name": "SDS", "phase": "Design", "review": "PDR"},
+    {"id": "DEL-SDDP-007", "name": "SCS", "phase": "Design", "review": "PDR"},
+    {"id": "DEL-SDDP-008", "name": "SDD", "phase": "Design", "review": "CDR"},
+    {"id": "DEL-SDDP-009", "name": "SVS", "phase": "Verification", "review": "CDR"},
+    {"id": "DEL-SDDP-010", "name": "VTP", "phase": "Verification", "review": "TRR"},
+    {"id": "DEL-SDDP-011", "name": "Test Cases/Results", "phase": "Verification", "review": "FCA"},
+    {"id": "DEL-SDDP-012", "name": "Coverage Analysis Report", "phase": "Verification", "review": "FCA"},
+    {"id": "DEL-SDDP-013", "name": "SCI", "phase": "Configuration", "review": "PCA"},
+    {"id": "DEL-SDDP-014", "name": "SQA Records", "phase": "Quality", "review": "FCA/PCA"}
+  ]
+}

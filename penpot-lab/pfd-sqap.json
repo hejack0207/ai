@@ -1,0 +1,115 @@
+{
+  "document": {
+    "id": "PFD-SQAP-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "Software Quality Assurance Plan - PFD Primary Flight Display",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_sddp": "PFD-SDDP-2024-001"
+  },
+  "sqa_organization": {
+    "independence": "SQA reports to Program Manager, independent from development team",
+    "personnel": {"sqa_lead": 1, "sqa_engineers": 2, "auditors": 2},
+    "authority": "Stop-work authority for critical quality issues; escalation to Program Manager"
+  },
+  "assurance_activities": {
+    "process_assurance": {
+      "description": "Verify development processes comply with PSAC, SDDP, and DO-178C",
+      "activities": [
+        {"activity": "Process audits at SRR, PDR, CDR, TRR", "frequency": "Per milestone", "criteria": "PSAC/SDDP compliance"},
+        {"activity": "In-process reviews: requirements, design, code", "frequency": "Per phase", "criteria": "Standards compliance, traceability"},
+        {"activity": "Tool qualification evidence review", "frequency": "Once per tool", "criteria": "DO-330 compliance"},
+        {"activity": "Configuration management audits", "frequency": "Quarterly + milestones", "criteria": "SCMP compliance"}
+      ]
+    },
+    "product_assurance": {
+      "description": "Verify software products meet requirements and standards",
+      "activities": [
+        {"activity": "Requirements reviews (completeness, correctness, testability)", "phase": "Requirements", "criteria": "SRS standards, FHA traceability"},
+        {"activity": "Design reviews (architecture, detailed, interface)", "phase": "Design", "criteria": "SDD standards, SRS allocation"},
+        {"activity": "Code reviews (MISRA C, DO-178C supplements, complexity)", "phase": "Coding", "criteria": "SCS compliance, no high/medium static analysis findings"},
+        {"activity": "Test procedure reviews", "phase": "Verification", "criteria": "SVS compliance, requirements coverage"},
+        {"activity": "Test execution witnessing", "phase": "Verification", "criteria": "VTP compliance, anomaly handling"},
+        {"activity": "Coverage analysis review (MC/DC 100%)", "phase": "Verification", "criteria": "DO-178C Section 6.4.4"}
+      ]
+    },
+    "configuration_assurance": {
+      "description": "Verify CM processes and baseline integrity",
+      "activities": [
+        {"activity": "Baseline audits at PDR, CDR, TRR, FCA, PCA", "frequency": "Per milestone", "criteria": "SCMP, all CIs identified"},
+        {"activity": "Change request review and approval tracking", "frequency": "Continuous", "criteria": "CCB process, impact analysis"},
+        {"activity": "SCI verification at PCA", "frequency": "Once", "criteria": "All CIs match delivered configuration"}
+      ]
+    }
+  },
+  "reviews_and_audits": {
+    "formal_reviews": [
+      {"review": "SRR - System Requirements Review", "participants": ["SQA", "Systems", "Software", "Certification"], "artifacts": ["PSAC", "SDDP", "SQAP", "SCMP", "FHA draft"]},
+      {"review": "PDR - Preliminary Design Review", "participants": ["SQA", "Systems", "Software", "Certification"], "artifacts": ["SRS", "Preliminary SDD", "SDS", "SCS", "FHA final"]},
+      {"review": "CDR - Critical Design Review", "participants": ["SQA", "Systems", "Software", "Certification"], "artifacts": ["SDD complete", "Source code", "VTP draft", "SSA final"]},
+      {"review": "TRR - Test Readiness Review", "participants": ["SQA", "Verification", "Certification"], "artifacts": ["VTP approved", "Test env qualified", "Regression passing"]},
+      {"review": "FCA - Functional Configuration Audit", "participants": ["SQA", "Config Mgmt", "Certification"], "artifacts": ["All test results", "Coverage reports", "Anomaly reports"]},
+      {"review": "PCA - Physical Configuration Audit", "participants": ["SQA", "Config Mgmt", "Certification"], "artifacts": ["SCI final", "Delivery package"]}
+    ],
+    "in_process_reviews": [
+      {"review": "Requirements Walkthrough", "frequency": "Per SRS section", "participants": ["SQA", "Requirements Eng", "Systems Eng"]},
+      {"review": "Design Walkthrough", "frequency": "Per SDD component", "participants": ["SQA", "Design Eng", "Architect"]},
+      {"review": "Code Inspection", "frequency": "Per module", "participants": ["SQA", "Coder", "Peer Reviewer"]},
+      {"review": "Test Case Review", "frequency": "Per test procedure", "participants": ["SQA", "Test Eng", "Requirements Eng"]}
+    ],
+    "audits": [
+      {"audit": "Process Audit", "scope": "PSAC/SDDP compliance", "frequency": "Quarterly", "team": ["SQA Lead", "Auditor"]},
+      {"audit": "Tool Qualification Audit", "scope": "DO-330 evidence", "frequency": "Per tool", "team": ["SQA Lead", "Tools Eng"]},
+      {"audit": "CM Audit", "scope": "SCMP compliance", "frequency": "Semi-annual", "team": ["SQA Lead", "CM"]}
+    ]
+  },
+  "metrics_and_reporting": {
+    "process_metrics": [
+      {"metric": "Requirements Volatility", "definition": "(Added + Deleted + Changed) / Total Requirements", "threshold": "< 5% after PDR", "reporting": "Monthly"},
+      {"metric": "Defect Density", "definition": "Open defects per KLOC", "threshold": "< 0.5 high/medium per KLOC", "reporting": "Weekly during test"},
+      {"metric": "Test Coverage", "definition": "Requirements covered / Total requirements", "threshold": "100% at TRR", "reporting": "Weekly"},
+      {"metric": "Structural Coverage", "definition": "Statement/Decision/MC/DC coverage", "threshold": "100% MC/DC at FCA", "reporting": "Weekly during test"},
+      {"metric": "Schedule Variance", "definition": "Planned vs Actual milestone dates", "threshold": "< 10%", "reporting": "Monthly"},
+      {"metric": "Anomaly Aging", "definition": "Days open for high/medium severity", "threshold": "< 30 days high, < 60 days medium", "reporting": "Weekly"}
+    ],
+    "reports": [
+      {"report": "Monthly SQA Status Report", "audience": "Program Manager, Certification", "content": ["Metrics", "Audit findings", "Open issues", "Risks"]},
+      {"report": "Milestone SQA Summary", "audience": "Review Board", "content": ["Compliance status", "Open anomalies", "Recommendations"]},
+      {"report": "Anomaly Trend Report", "audience": "Software Lead, Verification Lead", "content": ["Open by severity", "Closure rate", "Root cause analysis"]},
+      {"report": "Final SQA Certification Report", "audience": "Certification Authority", "content": ["All activities complete", "All findings resolved", "Compliance statement"]}
+    ]
+  },
+  "anomaly_management": {
+    "process": "All anomalies recorded in tracking system (Jira/GitLab). Classification: Critical/High/Medium/Low. Critical/High require root cause analysis and fix verification.",
+    "severity_definitions": {
+      "Critical": "Safety impact, DAL A requirement failure, data corruption, system crash",
+      "High": "DAL A requirement failure without safety impact, DAL B requirement failure",
+      "Medium": "DAL C requirement failure, performance degradation, usability issue",
+      "Low": "Cosmetic, documentation, enhancement"
+    },
+    "escalation": "Critical: 24h fix or stop-work. High: 5 days. Medium: 30 days. Low: next release.",
+    "closure": "Fix verified by independent test; SQA approves closure for Critical/High"
+  },
+  "tool_qualification_assurance": {
+    "process": "All tools used for certification evidence qualified per DO-330",
+    "activities": [
+      {"tool_category": "Requirements Management", "tql": "TQL-1", "evidence": ["Tool Qualification Plan", "Tool Operational Requirements", "Tool Verification Cases", "Tool Verification Results"]},
+      {"tool_category": "Model-Based Design / Code Generation", "tql": "TQL-1", "evidence": ["Tool Qualification Plan", "Tool Operational Requirements", "Tool Verification Cases", "Tool Verification Results"]},
+      {"tool_category": "Compiler / Linker", "tql": "TQL-1", "evidence": ["Vendor Qualification Kit", "Project-specific verification"]},
+      {"tool_category": "Static Analysis", "tql": "TQL-1", "evidence": ["Tool Qualification Plan", "Rule set verification", "False positive/negative analysis"]},
+      {"tool_category": "Coverage Analysis", "tql": "TQL-1", "evidence": ["Tool Qualification Plan", "MC/DC algorithm verification"]}
+    ]
+  },
+  "subcontractor_supplier_management": {
+    "rtos_vendor": "Pre-certified RTOS (VxWorks 653 / LynxOS-178). Acceptance: Vendor certification kit review, project-specific verification.",
+    "tool_vendors": "Qualification kits reviewed. Project-specific supplement where needed.",
+    "hardware_suppliers": "Display unit, processor board - DO-254 hardware assurance coordination."
+  },
+  "records_management": {
+    "retention": "Life of aircraft + 10 years per regulatory requirement",
+    "storage": "Controlled document management system with backup",
+    "access": "SQA controls access; read-only for auditors"
+  }
+}

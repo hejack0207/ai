@@ -1,0 +1,123 @@
+{
+  "document": {
+    "id": "PFD-SCS-2024-001",
+    "version": "1.0",
+    "date": "2024-11",
+    "title": "Software Coding Standards - PFD Primary Flight Display",
+    "dal": "A",
+    "standard": "DO-178C / ED-12C, MISRA C:2012",
+    "related_psac": "PFD-PSAC-2024-001",
+    "related_sds": "PFD-SDS-2024-001"
+  },
+  "language": {
+    "primary": "C (C99 subset)",
+    "generated_from": "Simulink/Stateflow via Embedded Coder",
+    "manual_code": "Platform adaptation layer, RTOS abstraction, drivers",
+    "standard": "MISRA C:2012 Amendment 1 + DO-178C supplements"
+  },
+  "naming_conventions": {
+    "files": "ModuleName.c / ModuleName.h (PascalCase, max 31 chars)",
+    "functions": "ModuleName_ActionObject (e.g., Attitude_ComputePitch)",
+    "variables": "snake_case with module prefix (e.g., attitude_pitch_deg)",
+    "constants": "UPPER_SNAKE with module prefix (e.g., ATTITUDE_MAX_PITCH_DEG)",
+    "types": "PascalCase with _t suffix (e.g., AttitudeData_t)",
+    "enums": "PascalCase with _e suffix (e.g., AttitudeValidity_e)",
+    "macros": "UPPER_SNAKE with MODULE_ prefix (e.g., ATTITUDE_DEG_TO_RAD)",
+    "struct_members": "snake_case",
+    "defensive": "No abbreviations except standard SI units (deg, rad, kt, ft, fpm, hz, hz)"
+  },
+  "misra_rules": {
+    "mandatory": "All mandatory rules enforced - zero violations",
+    "required": "All required rules enforced - zero violations without formal deviation",
+    "advisory": "Advisory rules followed where practical; deviations documented",
+    "tool_enforcement": "Polyspace / LDRA configured with MISRA C:2012 profile",
+    "deviation_process": "Deviation request -> Technical review -> SQA approval -> Document in code"
+  },
+  "specific_rules": {
+    "control_flow": [
+      "No goto (Rule 15.1)",
+      "No recursion (Rule 17.2)",
+      "All loops bounded with compile-time determinable max iterations (Rule 21.1)",
+      "Switch statements: all cases covered, default case present (Rule 16.4)",
+      "If-else-if chains: final else required (Rule 15.7)"
+    ],
+    "data_types": [
+      "Use fixed-width types from stdint.h (uint8_t, int16_t, float32_t) (Rule 10.1)",
+      "No implicit conversions changing signedness or precision (Rule 10.3)",
+      "Explicit casts for all conversions (Rule 10.5)",
+      "No bit-fields except for hardware register mapping (Rule 19.2)"
+    ],
+    "pointers_arrays": [
+      "No pointer arithmetic except for array indexing (Rule 18.1)",
+      "No variable-length arrays (Rule 18.8)",
+      "Array bounds checked before access (Rule 18.1)",
+      "Null pointer checks before dereference (Rule 18.1)"
+    ],
+    "functions": [
+      "Max 60 lines per function (excl. comments)",
+      "Max 5 parameters per function",
+      "Max cyclomatic complexity 10",
+      "Single exit point preferred",
+      "Function prototypes in header, static for internal",
+      "Const correctness: pointer params const where applicable"
+    ],
+    "memory": [
+      "No dynamic allocation after initialization (malloc/free forbidden)",
+      "All objects static or stack with bounded size",
+      "Stack usage analyzed: max 80% of partition stack",
+      "No memory leaks - verified by static analysis"
+    ],
+    "initialization": [
+      "All variables initialized at declaration (Rule 9.1)",
+      "Structs initialized with designated initializers",
+      "Arrays initialized explicitly",
+      "No uninitialized reads"
+    ],
+    "preprocessor": [
+      "No #define for constants - use const/enum (Rule 19.4)",
+      "No conditional compilation in .c files - only in headers for platform adaptation",
+      "Include guards on all headers (#pragma once preferred)",
+      "No recursive includes"
+    ],
+    "comments": [
+      "File header: purpose, author, version, DAL, traceability",
+      "Function header: purpose, inputs, outputs, pre/post conditions, DAL",
+      "Complex algorithms: inline explanation",
+      "MISRA deviations: /* MISRA DEVIATION: rule - justification */",
+      "No dead code (commented out) - use version control"
+    ]
+  },
+  "generated_code_standards": {
+    "model_settings": [
+      "Reusable functions for subsystems",
+      "No global data stores - use signal routing",
+      "Single tasking, periodic execution",
+      "Integer optimization for fixed-point where applicable",
+      "No custom storage classes except for NVRAM"
+    ],
+    "review": "Generated code reviewed for: naming compliance, MISRA compliance, traceability to model"
+  },
+  "platform_adaptation": {
+    "rtos_abstraction": "All RTOS calls wrapped in Platform_* functions",
+    "time_services": "Platform_GetTimeUs(), Platform_GetCycleCount()",
+    "memory_services": "Platform_MemCpy, Platform_MemSet (validated)",
+    "communication": "Platform_SendARINC429, Platform_ReceiveARINC664",
+    "health": "Platform_ReportError, Platform_WatchdogKick"
+  },
+  "code_review": {
+    "checklist": [
+      "MISRA compliance (tool + manual)",
+      "Traceability to design element",
+      "Function complexity <= 10",
+      "Stack usage within budget",
+      "Error handling complete",
+      "Initialization complete",
+      "Const correctness",
+      "No forbidden constructs",
+      "Comments accurate and sufficient",
+      "Naming convention compliance"
+    ],
+    "roles": "Author + Peer Reviewer + SQA witness",
+    "record": "Review record in tracking system with findings and closure"
+  }
+}
